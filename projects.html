@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Digital Library</title>
+  <meta name="description" content="Browse student projects, source code, and project documentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-5);
+    }
+    .project-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-border-light);
+    }
+    .project-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-secondary));
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+    .project-tag {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      font-size: var(--font-xs);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+    }
+    .project-content {
+      padding: var(--space-5);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-title {
+      font-size: var(--font-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-description {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-3);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-meta {
+      display: flex;
+      gap: var(--space-2);
+      font-size: var(--font-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+    .project-actions {
+      display: flex;
+      gap: var(--space-2);
+    }
+    .star-rating {
+      color: var(--color-warning);
+      font-size: var(--font-sm);
+    }
+    @media (max-width: 640px) {
+      .project-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item active"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Projects</span>
+        </nav>
+        <div class="page-header">
+          <h1>Student Projects</h1>
+          <p class="page-subtitle">Explore academic projects with source code and documentation</p>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Projects injected via JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* Auth */
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            location.reload();
+          }
+        });
+      }
+
+      const projects = [
+        { title: "Student Management System", category: "Java", description: "A desktop application to manage student records, grades, and attendance using Java and MySQL.", stars: 4.5, icon: "fa-brands fa-java", color: "blue" },
+        { title: "E-Commerce Website", category: "Web Development", description: "Responsive online store with product catalog, cart, and payment integration using HTML, CSS, JS, and PHP.", stars: 4.8, icon: "fa-solid fa-code", color: "cyan" },
+        { title: "AI Chatbot", category: "Python", description: "An intelligent chatbot using Python and NLP to answer student queries about courses and resources.", stars: 4.7, icon: "fa-brands fa-python", color: "blue" },
+        { title: "Library Management System", category: "C++", description: "Console-based library system for book issuance, returns, and inventory management.", stars: 4.3, icon: "fa-solid fa-book", color: "cyan" },
+        { title: "Portfolio Website", category: "Web Development", description: "Personal portfolio with projects, skills, and contact form using modern CSS and JavaScript.", stars: 4.6, icon: "fa-solid fa-code", color: "blue" },
+        { title: "Expense Tracker", category: "Python", description: "GUI application to track daily expenses with charts and monthly reports using Python and SQLite.", stars: 4.4, icon: "fa-brands fa-python", color: "cyan" },
+      ];
+
+      const grid = document.getElementById("projectsGrid");
+      if (grid) {
+        grid.innerHTML = projects.map(p => `
+          <article class="project-card slide-up">
+            <div class="project-thumb">
+              <div class="project-tag">${p.category}</div>
+            </div>
+            <div class="project-content">
+              <h4 class="project-title">${p.title}</h4>
+              <p class="project-description">${p.description}</p>
+              <div class="project-meta">
+                <div style="display:flex; align-items:center; gap:var(--space-1); color:var(--color-text-secondary);">
+                  <i class="${p.icon}" style="color:var(--color-${p.color});"></i>
+                  <span>${p.category}</span>
+                </div>
+                <div class="star-rating" title="${p.stars} rating">
+                  ${Math.floor(p.stars) > 0 ? '★'.repeat(Math.floor(p.stars)) : ''}
+                  ${p.stars % 1 >= 0.5 ? '☆' : ''}
+                  <span style="font-size:var(--font-xs); margin-left:var(--space-1);">${p.stars}</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary" style="flex:1;">View Project</button>
+                <button class="btn btn-ghost" style="flex:1;"><i class="fa-solid fa-download"></i></button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+    })();
+  </script>
+</body>
+</html>

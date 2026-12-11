@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Library — Knowledge Without Limits</title>
+  <meta name="description" content="Comprehensive student-focused Digital Learning Library with notes, PDFs, videos, lab experiments, coding practice, and projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      padding: var(--space-12) var(--space-8);
+      overflow: hidden;
+      margin-bottom: var(--space-12);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.5rem 1rem;
+      background: var(--color-blue-glow);
+      color: var(--color-primary-blue);
+      border-radius: var(--radius-full);
+      font-size: var(--font-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero h1 {
+      font-size: var(--font-4xl);
+      margin-bottom: var(--space-4);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: var(--font-lg);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+      line-height: 1.7;
+    }
+
+    .hero-search {
+      position: relative;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .hero-search .input {
+      padding: 1rem 4rem 1rem 1.5rem;
+      font-size: var(--font-base);
+      border-radius: var(--radius-full);
+    }
+
+    .hero-search button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .hero-search button:hover {
+      background: #1D4ED8;
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: var(--space-8);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: var(--space-6);
+      opacity: 0.9;
+    }
+
+    .hero-stat .value {
+      font-size: var(--font-2xl);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      display: block;
+    }
+
+    .hero-stat .label {
+      font-size: var(--font-xs);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, var(--color-cyan-glow) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, var(--color-blue-glow) 0%, transparent 25%);
+    }
+
+    /* Quick Access */
+    .quick-access-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      font-size: var(--font-xl);
+      font-weight: 700;
+    }
+
+    .quick-access-title svg {
+      color: var(--color-primary-blue);
+    }
+
+    /* Subject Categories */
+    .subject-category {
+      margin-bottom: var(--space-12);
+    }
+
+    /* Featured Resources */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-6);
+    }
+
+    /* Announcements */
+    .announcement-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: flex;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+
+    .announcement-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-tertiary);
+      color: var(--color-primary-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .announcement-content h4 {
+      font-size: var(--font-base);
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+
+    .announcement-content p {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .announcement-time {
+      font-size: var(--font-xs);
+      color: var(--color-text-muted);
+    }
+
+    /* Recommended */
+    .recommended-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .recommended-thumb {
+      width: 120px;
+      height: 100%;
+      background: var(--color-bg-tertiary);
+    }
+
+    .recommended-content {
+      padding: var(--space-4);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recommended-title {
+      font-size: var(--font-base);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .recommended-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recommended-meta {
+      font-size: var(--font-xs);
+      color: var(--color-text-muted);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-12);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: var(--space-8) var(--space-4);
+      }
+
+      .hero h1 {
+        font-size: var(--font-3xl);
+      }
+
+      .hero-stats {
+        position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: var(--space-8);
+        flex-wrap: wrap;
+      }
+
+      .hero-search .input {
+        padding: 0.875rem 3.5rem 0.875rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <div class="mobile-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search resources..." />
+      </div>
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop Header -->
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+
+      <nav class="desktop-nav">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+
+          <li class="nav-dropdown">
+            <a href="#" class="nav-link"><i class="fa-solid fa-building"></i> Departments</a>
+            <div class="dropdown-menu">
+              <h4>Departments</h4>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-laptop-code"></i> Computer Science</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-microchip"></i> Information Technology</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-microchip"></i> Electronics & Comm.</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-gear"></i> Mechanical</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-hard-hat"></i> Civil</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-plus"></i> + Add Department</a>
+            </div>
+          </li>
+
+          <li class="nav-dropdown">
+            <a href="#" class="nav-link"><i class="fa-solid fa-book"></i> Subjects</a>
+            <div class="dropdown-menu">
+              <h4>Popular Subjects</h4>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-code"></i> Python Programming</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-code"></i> Java Programming</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-database"></i> DBMS</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-network-wired"></i> Computer Networks</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-robot"></i> AI & Machine Learning</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-cloud"></i> Cloud Computing</a>
+            </div>
+          </li>
+
+          <li class="nav-dropdown">
+            <a href="#" class="nav-link"><i class="fa-solid fa-book-open"></i> Digital Library</a>
+            <div class="dropdown-menu">
+              <h4>Resources</h4>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-file-pdf"></i> Notes & PDFs</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-book"></i> E-books</a>
+              <a href="#" class="dropdown-link"><i class="fa-solid fa-play"></i> Video Lectures</a>
+            </div>
+          </li>
+
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-flask"></i> Lab Experiments</a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Coding Practice</a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-folder-open"></i> Projects</a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon search-btn" id="desktopSearchBtn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">
+          <span>Login / Register</span>
+        </button>
+        <div class="user-avatar" id="userAvatar" title="My Profile" style="display:none;">
+          <span>U</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="#" class="sidebar-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"></path></svg><span class="item-label">Dashboard</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M3 14h18m-7-4v8m0 0L8 14m4-4L16 6m-5 5v-6a1 1 0 10-2 0v6m0 0V10m0 10a1 1 0 001-1h-4a1 1 0 011-1h2a1 1 0 111 1v3a1 1 0 01-1 1H6a1 1 0 01-1-1V2a1 1 0 011-1h2a1 1 0 011 1v3a1 1 0 00-1 1H3z"></path></svg><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.545L17 12.96L17 19.345L12 17.415L7 19.345L7 12.96L12 6.545ZM12 17.415L7 12.96L12 6.545L17 12.96L12 17.415Z"></path></svg><span class="item-label">Subjects & Modules</span></a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.545L17 12.96L17 19.345L12 17.415L7 19.345L7 12.96L12 6.545ZM12 17.415L7 12.96L12 6.545L17 12.96L12 17.415Z"></path></svg><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span class="item-label">Video Lectures</span></a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17v6m-3-3h6M19.4 15A1.6 1.6 0 0020.5 13V11c0-1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v2c0 1 .9 2 2 2h1.5c.45 0 .85-.23 1.1-.6.36-.54.5-1.21.3-1.88l-.5-1.6c-.19-.62-1.02-.62-1.21 0l-.5 1.6c-.2.67-.06 1.34.3 1.88.24.37.65.6 1.1.6H19c1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v1.5c0 .26.11.51.29.7.53.55 1.28.84 2.11.84z"></path></svg><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="21"></line><line x1="18" y1="3" x2="18" y2="21"></line><path d="M20.53 13.53a1 1 0 01-1.41-1.41l-5.66 5.66a2 2 0 01-2.83 0L6.34 16.12a1 1 0 01-1.42 0 1 1 0 010-1.42l5.66-5.66a1 1 0 011.41 0z"></path></svg><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg><span class="item-label">Projects</span></a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></path></svg><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></path><path d="M23 21v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2"></path><circle cx="17" cy="7" r="4"></path></svg><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path><path d="M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="18 6 23 11 18 16"></polyline></svg><span class="item-label">Help & Support</span></a>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Admin</div>
+        <a href="#" class="sidebar-item admin-link" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><circle cx="12" cy="13" r="3"></path></svg><span class="item-label">Admin Dashboard</span><span class="admin-badge">Admin</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <!-- Hero -->
+      <section class="hero fade-in">
+        <div class="hero-decoration"></div>
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <i class="fa-solid fa-sparkles"></i> Welcome to Digital Library
+          </div>
+          <h1>Explore Knowledge Without Limits</h1>
+          <p>A comprehensive digital learning platform for CSE students. Access notes, PDFs, e-books, video lectures, lab experiments, coding practice, and projects — all in one organized place.</p>
+          <div class="hero-search">
+            <input type="text" class="input" placeholder="Search subjects, notes, videos, experiments..." />
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="value">14+</span><span class="label">Subjects</span></div>
+          <div class="hero-stat"><span class="value">500+</span><span class="label">Resources</span></div>
+          <div class="hero-stat"><span class="value">120+</span><span class="label">Experiments</span></div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <div class="stats-grid slide-up">
+        <div class="stat-card">
+          <div class="stat-icon cyan"><i class="fa-solid fa-book-open"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">500+</div>
+            <div class="stat-label">Study Materials</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-video"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">200+</div>
+            <div class="stat-label">Video Lectures</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-flask"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">120+</div>
+            <div class="stat-label">Lab Experiments</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan"><i class="fa-solid fa-laptop-code"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Languages</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Access -->
+      <section class="section">
+        <div class="quick-access-title slide-up">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15A1.6 1.6 0 0020.5 13V11c0-1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v2c0 1 .9 2 2 2h1.5c.45 0 .85-.23 1.1-.6.36-.54.5-1.21.3-1.88l-.5-1.6c-.19-.62-1.02-.62-1.21 0l-.5 1.6c-.2.67-.06 1.34.3 1.88.24.37.65.6 1.1.6H19c1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v1.5c0 .26.11.51.29.7.53.55 1.28.84 2.11.84z"></path></svg>
+          Quick Access
+        </div>
+        <div class="grid grid-cols-4 gap-6">
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon blue"><i class="fa-solid fa-file-pdf"></i></div>
+            <div>
+              <h3>Notes & PDFs</h3>
+              <p>Lecture notes & materials</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon cyan"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <h3>E-books</h3>
+              <p>Digital textbooks</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon blue"><i class="fa-solid fa-play"></i></div>
+            <div>
+              <h3>Video Lectures</h3>
+              <p>Recorded classes</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon cyan"><i class="fa-solid fa-flask"></i></div>
+            <div>
+              <h3>Lab Experiments</h3>
+              <p>Practical experiments</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon blue"><i class="fa-solid fa-laptop-code"></i></div>
+            <div>
+              <h3>Coding Practice</h3>
+              <p>Online code editor</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#" class="quick-card slide-up">
+            <div class="quick-icon cyan"><i class="fa-solid fa-folder-open"></i></div>
+            <div>
+              <h3>Projects</h3>
+              <p>Student projects</p>
+            </div>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Subject Categories -->
+      <section class="section subject-category">
+        <div class="section-header slide-up">
+          <h2>Explore Subjects</h2>
+          <p>Browse Computer Science & Engineering subjects organized by semester</p>
+        </div>
+        <div class="grid grid-cols-4 gap-6" id="subjectsGrid">
+          <!-- Subjects injected via JS -->
+        </div>
+      </section>
+
+      <!-- Featured Resources -->
+      <section class="section">
+        <div class="section-header slide-up">
+          <h2>Featured Resources</h2>
+          <p>Handpicked learning materials for you</p>
+        </div>
+        <div class="featured-grid" id="featuredGrid">
+          <!-- Resources injected via JS -->
+        </div>
+      </section>
+
+      <!-- Announcements -->
+      <section class="section">
+        <div class="section-header slide-up">
+          <h2>Announcements</h2>
+          <p>Latest academic notifications</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6" id="announcementsGrid">
+          <!-- Announcements injected via JS -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+            <p class="footer-tagline">Knowledge Without Limits — A premier digital learning platform for students worldwide.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Subjects</a></li>
+              <li><a href="#">Library</a></li>
+              <li><a href="#">Lab Experiments</a></li>
+              <li><a href="#">Coding Practice</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Notes & PDFs</a></li>
+              <li><a href="#">E-books</a></li>
+              <li><a href="#">Video Lectures</a></li>
+              <li><a href="#">Projects</a></li>
+              <li><a href="#">Downloads</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Digital Library. All rights reserved.</p>
+          <div style="display:flex; gap: var(--space-4);">
+            <a href="#" style="color:var(--color-text-muted);">Twitter</a>
+            <a href="#" style="color:var(--color-text-muted);">GitHub</a>
+            <a href="#" style="color:var(--color-text-muted);">LinkedIn</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

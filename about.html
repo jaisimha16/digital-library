@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Digital Library</title>
+  <meta name="description" content="Learn about Digital Library — a comprehensive student-focused Digital Learning Library." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-12);
+    }
+    .about-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+    .about-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-light);
+    }
+    .about-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: var(--color-blue-glow);
+      color: var(--color-primary-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: var(--space-4);
+    }
+    .about-card h3 {
+      font-size: var(--font-lg);
+      margin-bottom: var(--space-2);
+    }
+    .about-card p {
+      color: var(--color-text-secondary);
+      font-size: var(--font-sm);
+      line-height: 1.6;
+    }
+    .mission {
+      background: linear-gradient(135deg, var(--color-primary-blue), var(--color-cyan-accent));
+      border-radius: var(--radius-lg);
+      padding: var(--space-10);
+      color: #fff;
+      margin-bottom: var(--space-12);
+    }
+    .mission h2 {
+      color: #fff;
+      margin-bottom: var(--space-3);
+      font-size: var(--font-2xl);
+    }
+    .mission p {
+      opacity: 0.95;
+      font-size: var(--font-lg);
+      line-height: 1.7;
+      max-width: 700px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-6);
+    }
+    .team-member {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-align: center;
+    }
+    .team-avatar {
+      width: 100%;
+      height: 200px;
+      background: var(--color-bg-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--color-text-muted);
+    }
+    .team-info {
+      padding: var(--space-5);
+    }
+    .team-info h3 {
+      font-size: var(--font-base);
+      margin-bottom: var(--space-1);
+    }
+    .team-info p {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>About Us</span>
+        </nav>
+        <div class="page-header">
+          <h1>About Digital Library</h1>
+          <p class="page-subtitle">A premium digital learning platform for students worldwide</p>
+        </div>
+      </div>
+
+      <div class="mission slide-up">
+        <h2>Our Mission</h2>
+        <p>To make quality education accessible to every student. Digital Library is a comprehensive, student-focused platform that centralizes study materials, notes, PDFs, e-books, video lectures, lab experiments, coding practice, and projects — all in one organized, easy-to-use environment.</p>
+      </div>
+
+      <div class="section-header slide-up" style="text-align:left;">
+        <h2>What We Offer</h2>
+        <p>A complete academic ecosystem designed for undergraduate learners</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>Notes & PDFs</h3>
+          <p>Lecture notes, handwritten notes, previous year question papers, e-books, and lab manuals — read online or download.</p>
+        </div>
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-play"></i></div>
+          <h3>Video Lectures</h3>
+          <p>Recorded classes, tutorials, and practical demonstrations organized by subject, module, and chapter.</p>
+        </div>
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-flask"></i></div>
+          <h3>Lab Experiments</h3>
+          <p>Practical experiments with theory, procedures, source code, PDF manuals, and video demonstrations.</p>
+        </div>
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Coding Practice</h3>
+          <p>Browser-based code editor with syntax highlighting for Python, C, C++, Java, JavaScript, HTML, CSS, and SQL.</p>
+        </div>
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-folder-open"></i></div>
+          <h3>Student Projects</h3>
+          <p>Academic projects with source code and documentation across multiple domains and difficulty levels.</p>
+        </div>
+        <div class="about-card slide-up">
+          <div class="about-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Secure & Accessible</h3>
+          <p>Built with privacy and accessibility in mind. Light and dark modes, responsive design, and intuitive navigation.</p>
+        </div>
+      </div>
+
+      <div class="section-header slide-up" style="text-align:left; margin-top:var(--space-12);">
+        <h2>Core Subjects</h2>
+        <p>Computer Science & Engineering curriculum</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 slide-up">
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-brands fa-python"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Python</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-brands fa-java"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Java</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-database"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">DBMS</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-network-wired"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Networks</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-robot"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">AI & ML</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-cloud"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Cloud</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-shield-halved"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Cyber Security</div>
+        </div>
+        <div class="card text-center" style="padding:var(--space-4);">
+          <div class="subject-icon" style="width:40px;height:40px;font-size:1.25rem; margin:0 auto var(--space-3);"><i class="fa-solid fa-code"></i></div>
+          <div style="font-size:var(--font-sm); font-weight:600;">Web Dev</div>
+        </div>
+      </div>
+
+      <div class="section-header slide-up" style="text-align:left; margin-top:var(--space-12);">
+        <h2>Our Team</h2>
+        <p>Dedicated educators and developers building the future of digital learning</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-member slide-up">
+          <div class="team-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="team-info">
+            <h3>Dr. Sarah Chen</h3>
+            <p>Academic Director</p>
+          </div>
+        </div>
+        <div class="team-member slide-up">
+          <div class="team-avatar"><i class="fa-solid fa-user-tie"></i></div>
+          <div class="team-info">
+            <h3>Michael Roberts</h3>
+            <p>Lead Developer</p>
+          </div>
+        </div>
+        <div class="team-member slide-up">
+          <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="team-info">
+            <h3>Emily Watson</h3>
+            <p>Content Curator</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            location.reload();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

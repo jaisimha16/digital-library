@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .profile-wrap {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .profile-sidebar-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      position: sticky;
+      top: var(--space-8);
+    }
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--color-primary-blue), var(--color-cyan-accent));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 auto var(--space-4);
+      box-shadow: var(--shadow-md);
+    }
+    .profile-name {
+      text-align: center;
+      font-size: var(--font-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    .profile-email {
+      text-align: center;
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    .profile-stat {
+      text-align: center;
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .profile-stat:last-child { border-bottom: none; }
+    .profile-stat .value {
+      font-size: var(--font-2xl);
+      font-weight: 700;
+      color: var(--color-primary-blue);
+    }
+    .profile-stat .label {
+      font-size: var(--font-xs);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-logout {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      margin-top: var(--space-6);
+      transition: all var(--transition-fast);
+    }
+    .btn-logout:hover {
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      border-color: var(--color-error);
+    }
+    .profile-content h2 {
+      font-size: var(--font-2xl);
+      margin-bottom: var(--space-6);
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-5);
+    }
+    .setting-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+    .setting-card h3 {
+      font-size: var(--font-base);
+      margin-bottom: var(--space-4);
+    }
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .setting-item:last-child { border-bottom: none; }
+    .setting-item label {
+      font-size: var(--font-sm);
+      color: var(--color-text-primary);
+    }
+    .setting-item span {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+    }
+    .theme-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: var(--color-border);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+    .theme-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform var(--transition-base);
+    }
+    [data-theme="dark"] .theme-switch::after { transform: translateX(22px); }
+    [data-theme="dark"] .theme-switch { background: var(--color-primary-blue); }
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .activity-item {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-tertiary);
+      color: var(--color-primary-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-sm);
+      flex-shrink: 0;
+    }
+    .activity-content h4 {
+      font-size: var(--font-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    .activity-content p {
+      font-size: var(--font-xs);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    @media (max-width: 768px) {
+      .profile-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item active"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item active"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>My Profile</span>
+        </nav>
+        <div class="page-header">
+          <h1>My Profile</h1>
+          <p class="page-subtitle">Manage your account and learning preferences</p>
+        </div>
+      </div>
+
+      <div class="profile-wrap">
+        <aside class="profile-sidebar-card">
+          <div class="profile-avatar">U</div>
+          <div class="profile-name" id="profileName">Student</div>
+          <div class="profile-email" id="profileEmail">student@college.edu</div>
+          <div class="profile-stat">
+            <div class="value">12</div>
+            <div class="label">Resources Viewed</div>
+          </div>
+          <div class="profile-stat">
+            <div class="value">4</div>
+            <div class="label">Subjects Enrolled</div>
+          </div>
+          <div class="profile-stat">
+            <div class="value">85%</div>
+            <div class="label">Course Progress</div>
+          </div>
+          <button class="btn-logout" id="btnLogout">Sign Out</button>
+        </aside>
+
+        <div class="profile-content">
+          <h2>Account Settings</h2>
+          <div class="settings-grid">
+            <div class="setting-card slide-up">
+              <h3>Personal Information</h3>
+              <div class="setting-item">
+                <label>Full Name</label>
+                <span id="settingName">Student User</span>
+              </div>
+              <div class="setting-item">
+                <label>Email</label>
+                <span id="settingEmail">student@college.edu</span>
+              </div>
+              <div class="setting-item">
+                <label>Member Since</label>
+                <span>Dec 2026</span>
+              </div>
+              <div class="setting-item">
+                <label>Role</label>
+                <span style="color:var(--color-primary-blue); font-weight:600;">Student</span>
+              </div>
+            </div>
+
+            <div class="setting-card slide-up">
+              <h3>Preferences</h3>
+              <div class="setting-item">
+                <label>Theme</label>
+                <div class="theme-switch" id="profileThemeSwitch" aria-label="Toggle theme"></div>
+              </div>
+              <div class="setting-item">
+                <label>Email Notifications</label>
+                <span style="color:var(--color-success);">Enabled</span>
+              </div>
+              <div class="setting-item">
+                <label>Push Notifications</label>
+                <span style="color:var(--color-success);">Enabled</span>
+              </div>
+              <div class="setting-item">
+                <label>Language</label>
+                <span>English (US)</span>
+              </div>
+            </div>
+
+            <div class="setting-card slide-up">
+              <h3>Learning Progress</h3>
+              <div class="setting-item">
+                <label>Chapters Completed</label>
+                <span style="color:var(--color-primary-blue); font-weight:600;">24 / 120</span>
+              </div>
+              <div class="setting-item">
+                <label>Bookmarks</label>
+                <span style="color:var(--color-primary-blue); font-weight:600;">8</span>
+              </div>
+              <div class="setting-item">
+                <label>Last Active</label>
+                <span>Today, 10:30 AM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header slide-up" style="text-align:left; margin-top:var(--space-12); margin-bottom:var(--space-4);">
+            <h2>Recent Activity</h2>
+          </div>
+
+          <div class="activity-list slide-up">
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fa-solid fa-file-pdf"></i></div>
+              <div class="activity-content">
+                <h4>Viewed: Python Basics PDF</h4>
+                <p>Python Programming • 2 hours ago</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fa-solid fa-play"></i></div>
+              <div class="activity-content">
+                <h4>Watched: DBMS Normalization</h4>
+                <p>Database Management Systems • 5 hours ago</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fa-solid fa-flask"></i></div>
+              <div class="activity-content">
+                <h4>Completed: EXP-01 Python Hello World</h4>
+                <p>Lab Experiments • Yesterday</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <div class="activity-content">
+                <h4>Practiced: Java OOP Concepts</h4>
+                <p>Coding Practice • 2 days ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* Auth */
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      const isLoggedIn = localStorage.getItem("dl-logged-in") === "true";
+      const userName = localStorage.getItem("dl-user-name") || "Student";
+      const userEmail = localStorage.getItem("dl-user-email") || "student@college.edu";
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = userName.charAt(0).toUpperCase();
+      }
+
+      // Fill profile
+      document.getElementById("profileName").textContent = userName;
+      document.getElementById("profileEmail").textContent = userEmail;
+      document.getElementById("settingName").textContent = userName;
+      document.getElementById("settingEmail").textContent = userEmail;
+
+      // Theme switch in profile
+      const profileSwitch = document.getElementById("profileThemeSwitch");
+      const html = document.documentElement;
+      profileSwitch.addEventListener("click", () => {
+        const isDark = html.hasAttribute("data-theme");
+        html.setAttribute("data-theme", isDark ? "" : "dark");
+        localStorage.setItem("dl-theme", isDark ? "light" : "dark");
+        // sync header toggles
+        document.querySelectorAll(".theme-toggle").forEach(t => {
+          const sun = t.querySelector(".sun-icon");
+          const moon = t.querySelector(".moon-icon");
+          if (sun && moon) {
+            if (!isDark) { sun.style.display = "none"; moon.style.display = "block"; }
+            else { sun.style.display = "block"; moon.style.display = "none"; }
+          }
+        });
+      });
+
+      // Logout
+      document.getElementById("btnLogout").addEventListener("click", () => {
+        localStorage.removeItem("dl-logged-in");
+        localStorage.removeItem("dl-user-name");
+        localStorage.removeItem("dl-user-email");
+        location.href = "login.html";
+      });
+    })();
+  </script>
+</body>
+</html>

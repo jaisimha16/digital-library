@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Digital Library</title>
+  <meta name="description" content="Get in touch with Digital Library support team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-10);
+      align-items: start;
+    }
+    .contact-form {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+    .form-group label {
+      display: block;
+      font-size: var(--font-sm);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      transition: all var(--transition-fast);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    .info-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: flex;
+      gap: var(--space-4);
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-blue-glow);
+      color: var(--color-primary-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .info-content h4 {
+      font-size: var(--font-base);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    .info-content p {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    .success-msg {
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: none;
+      margin-top: var(--space-4);
+    }
+    @media (max-width: 768px) {
+      .contact-wrap { grid-template-columns: 1fr; gap: var(--space-6); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Contact</span>
+        </nav>
+        <div class="page-header">
+          <h1>Contact Us</h1>
+          <p class="page-subtitle">Have questions? We'd love to hear from you</p>
+        </div>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-form slide-up">
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select required>
+                <option value="">Select a subject</option>
+                <option>General Inquiry</option>
+                <option>Technical Support</option>
+                <option>Content Request</option>
+                <option>Partnership</option>
+                <option>Feedback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+          <div class="success-msg" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i> Thank you! Your message has been sent. We'll get back to you soon.
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <div class="info-card slide-up">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-content">
+              <h4>Email</h4>
+              <p>support@digitallibrary.academy</p>
+            </div>
+          </div>
+          <div class="info-card slide-up">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-content">
+              <h4>Phone</h4>
+              <p>+1 (555) 123-4567</p>
+            </div>
+          </div>
+          <div class="info-card slide-up">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-content">
+              <h4>Address</h4>
+              <p>Digital Library Campus,<br>Tech Park, Building A</p>
+            </div>
+          </div>
+          <div class="info-card slide-up">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="info-content">
+              <h4>Hours</h4>
+              <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* Auth */
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            location.reload();
+          }
+        });
+      }
+
+      /* Contact form */
+      const form = document.getElementById("contactForm");
+      const success = document.getElementById("formSuccess");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        form.style.display = "none";
+        success.style.display = "block";
+        if (typeof showToast === "function") showToast("Message sent successfully!", "success");
+      });
+    })();
+  </script>
+</body>
+</html>

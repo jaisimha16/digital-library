@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library | Digital Library</title>
+  <meta name="description" content="Browse notes, PDFs, e-books, and study materials organized by subject, module, and chapter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .library-toolbar {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .library-filters {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-secondary);
+      font-size: var(--font-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--color-primary-blue);
+      color: #fff;
+      border-color: var(--color-primary-blue);
+    }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-5);
+    }
+    .resource-type-pdf { color: #ef4444; }
+    .resource-type-video { color: #2563eb; }
+    .resource-type-ebook { color: #059669; }
+    .resource-type-lab { color: #ca8a04; }
+    .pdf-viewer-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: var(--z-modal);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+    .pdf-viewer-modal.active {
+      display: flex;
+    }
+    .pdf-viewer-window {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+    }
+    .pdf-viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg-tertiary);
+    }
+    .pdf-viewer-body {
+      flex: 1;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+    .pdf-placeholder {
+      text-align: center;
+      color: var(--color-text-secondary);
+    }
+    .pdf-placeholder i {
+      font-size: 4rem;
+      margin-bottom: var(--space-4);
+      opacity: 0.5;
+    }
+    @media (max-width: 640px) {
+      .library-toolbar { flex-direction: column; align-items: stretch; }
+      .library-filters { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item active"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Digital Library</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Notes & PDFs</span>
+        </nav>
+        <div class="page-header">
+          <h1>Study Materials</h1>
+          <p class="page-subtitle">Browse notes, PDFs, e-books, and reference materials by subject and chapter</p>
+        </div>
+      </div>
+
+      <div class="library-toolbar slide-up">
+        <div class="library-filters">
+          <button class="filter-chip active">All Resources</button>
+          <button class="filter-chip">Lecture Notes</button>
+          <button class="filter-chip">Handwritten Notes</button>
+          <button class="filter-chip">Previous Year Papers</button>
+          <button class="filter-chip">E-books</button>
+          <button class="filter-chip">Assignments</button>
+          <button class="filter-chip">Lab Manuals</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-2);">
+          <input type="text" class="input" style="width:260px;" placeholder="Search resources..." />
+          <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Export</button>
+        </div>
+      </div>
+
+      <div class="resources-grid" id="resourcesGrid">
+        <!-- Resources injected via JS -->
+      </div>
+
+      <!-- Empty state (shown when no results) -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>No resources found</h3>
+        <p>Try adjusting your search or filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PDF Viewer Modal -->
+  <div class="pdf-viewer-modal" id="pdfModal">
+    <div class="pdf-viewer-window">
+      <div class="pdf-viewer-header">
+        <div>
+          <h3 style="font-size:var(--font-base); font-weight:600; margin:0;" id="pdfTitle">Document</h3>
+          <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin:0;" id="pdfMeta">Loading...</p>
+        </div>
+        <button class="btn-icon" id="closePdf" style="color:var(--color-text-muted);"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="pdf-viewer-body">
+        <div class="pdf-placeholder" id="pdfPlaceholder">
+          <i class="fa-solid fa-file-pdf"></i>
+          <p>PDF viewer integration coming soon.<br>Use the download button to open locally.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* Auth */
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            location.reload();
+          }
+        });
+      }
+
+      const resources = [
+        { title: "Python Programming - Basics", type: "PDF", category: "Lecture Notes", subject: "Python Programming", size: "2.4 MB", pages: 48, typeClass: "resource-type-pdf", icon: "fa-solid fa-file-pdf" },
+        { title: "Data Structures - Arrays", type: "Video", category: "Tutorial", subject: "DSA", size: "15:30", pages: "", typeClass: "resource-type-video", icon: "fa-solid fa-play" },
+        { title: "DBMS Normalization", type: "E-book", category: "Reference Material", subject: "DBMS", size: "5.1 MB", pages: 112, typeClass: "resource-type-ebook", icon: "fa-solid fa-book" },
+        { title: "OS Process Scheduling", type: "Lab Manual", category: "Lab Manuals", subject: "Operating Systems", size: "1.8 MB", pages: 24, typeClass: "resource-type-lab", icon: "fa-solid fa-flask" },
+        { title: "Java OOP Concepts", type: "PDF", category: "Lecture Notes", subject: "Java Programming", size: "3.2 MB", pages: 62, typeClass: "resource-type-pdf", icon: "fa-solid fa-file-pdf" },
+        { title: "Computer Networks - TCP/IP", type: "Video", category: "Lecture Recording", subject: "Computer Networks", size: "22:45", pages: "", typeClass: "resource-type-video", icon: "fa-solid fa-play" },
+        { title: "C++ STL Guide", type: "E-book", category: "Reference Material", subject: "C and C++", size: "4.8 MB", pages: 88, typeClass: "resource-type-ebook", icon: "fa-solid fa-book" },
+        { title: "AI - Neural Networks", type: "PDF", category: "Lecture Notes", subject: "AI & Machine Learning", size: "6.3 MB", pages: 94, typeClass: "resource-type-pdf", icon: "fa-solid fa-file-pdf" },
+      ];
+
+      const grid = document.getElementById("resourcesGrid");
+      const empty = document.getElementById("emptyState");
+
+      function render(items) {
+        if (!grid) return;
+        if (items.length === 0) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = items.map(r => `
+          <article class="resource-card slide-up">
+            <div class="resource-thumb">
+              <div class="resource-type ${r.typeClass}">
+                <i class="${r.icon}"></i>
+              </div>
+            </div>
+            <div class="resource-content">
+              <div class="resource-meta">
+                <span>${r.type}</span>
+                <span class="dot"></span>
+                <span>${r.category}</span>
+              </div>
+              <h4 class="resource-title">${r.title}</h4>
+              <p class="resource-description">${r.subject} — ${r.category}</p>
+              <div class="resource-actions">
+                <button class="btn btn-primary view-resource" data-title="${r.title}" data-meta="${r.size} • ${r.pages > 0 ? r.pages + ' pages' : ''}">${r.type === "Video" ? "Watch" : "View"}</button>
+                <button class="btn btn-ghost"><i class="fa-solid fa-download"></i></button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        // Wire view buttons
+        grid.querySelectorAll(".view-resource").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const modal = document.getElementById("pdfModal");
+            document.getElementById("pdfTitle").textContent = btn.getAttribute("data-title");
+            document.getElementById("pdfMeta").textContent = btn.getAttribute("data-meta");
+            modal.classList.add("active");
+          });
+        });
+      }
+
+      render(resources);
+
+      // Search filter
+      const searchInput = document.querySelector(".library-toolbar input");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          const term = e.target.value.toLowerCase();
+          render(resources.filter(r => r.title.toLowerCase().includes(term) || r.subject.toLowerCase().includes(term)));
+        });
+      }
+
+      // Filter chips
+      document.querySelectorAll(".filter-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+        });
+      });
+
+      // PDF modal close
+      const pdfModal = document.getElementById("pdfModal");
+      const closePdf = document.getElementById("closePdf");
+      closePdf.addEventListener("click", () => pdfModal.classList.remove("active"));
+      pdfModal.addEventListener("click", (e) => { if (e.target === pdfModal) pdfModal.classList.remove("active"); });
+
+      // Download toasts
+      document.querySelectorAll(".btn-ghost").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (typeof showToast === "function") showToast("Download started", "success");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

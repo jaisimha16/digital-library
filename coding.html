@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Practice | Digital Library</title>
+  <meta name="description" content="Browser-based online code editor with syntax highlighting for Python, C, C++, Java, JavaScript, HTML, CSS, and SQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .page-header-actions {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .editor-wrap {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      height: 700px;
+    }
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-tertiary);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .lang-select {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      font-size: var(--font-sm);
+      min-width: 150px;
+      cursor: pointer;
+    }
+    .lang-select:focus {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-left: auto;
+    }
+    .btn-run {
+      background: var(--color-primary-blue);
+      color: #fff;
+      border: 1px solid transparent;
+      padding: 0.5625rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: var(--font-sm);
+      cursor: not-allowed;
+      opacity: 0.6;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .btn-run:not([disabled]) {
+      cursor: pointer;
+      opacity: 1;
+    }
+    .btn-run:not([disabled]):hover {
+      background: #1D4ED8;
+      box-shadow: var(--shadow-md);
+    }
+    .btn-run[disabled] {
+      cursor: not-allowed;
+    }
+    .editor-notice {
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-warning-bg);
+      color: var(--color-warning);
+      font-size: var(--font-xs);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 500;
+    }
+    .editor-split {
+      display: flex;
+      flex: 1;
+      height: 100%;
+    }
+    .editor-pane {
+      flex: 1;
+      border-right: 1px solid var(--color-border);
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .editor-pane:last-child {
+      border-right: none;
+    }
+    .editor-pane-header {
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-bg-tertiary);
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--font-xs);
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    #editor-container, #output-container {
+      position: relative;
+      height: calc(100% - 40px);
+      width: 100%;
+    }
+    .output-content {
+      padding: var(--space-4);
+      font-family: "Fira Code", "Consolas", "Monaco", monospace;
+      font-size: var(--font-sm);
+      color: var(--color-text-primary);
+      background: #0F172A;
+      height: 100%;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+    .output-line {
+      margin-bottom: var(--space-1);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .output-line.error { color: var(--color-error); }
+    .output-line.success { color: var(--color-success); }
+    .output-line.info { color: var(--color-info); }
+    .output-line.warn { color: var(--color-warning); }
+
+    /* Sample problems */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-4);
+    }
+    .problem-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      transition: all var(--transition-base);
+    }
+    .problem-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-light);
+    }
+    .problem-card h4 {
+      font-size: var(--font-base);
+      margin-bottom: var(--space-2);
+    }
+    .problem-card p {
+      font-size: var(--font-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-3);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .problem-meta {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+      font-size: var(--font-xs);
+      color: var(--color-text-muted);
+    }
+    .difficulty {
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .diff-easy { background: var(--color-success-bg); color: var(--color-success); }
+    .diff-medium { background: var(--color-warning-bg); color: var(--color-warning); }
+    .diff-hard { background: var(--color-error-bg); color: var(--color-error); }
+    .lang-tags {
+      display: flex;
+      gap: var(--space-1);
+      flex-wrap: wrap;
+    }
+    .lang-tag {
+      font-size: var(--font-xs);
+      color: var(--color-primary-blue);
+      background: var(--color-blue-glow);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Preview for HTML/JS */
+    .preview-wrap {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      height: 200px;
+      overflow: hidden;
+      margin-top: var(--space-4);
+    }
+
+    @media (max-width: 768px) {
+      .editor-wrap { height: 500px; }
+      .page-header-actions { flex-direction: column; align-items: stretch; }
+      .editor-actions { margin-left: 0; width: 100%; justify-content: space-between; }
+      .btn-run { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item active"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Coding Practice</span>
+        </nav>
+        <div class="page-header">
+          <h1>Online Coding Environment</h1>
+          <p class="page-subtitle">Write, edit, and practice code in your browser. Supports multiple languages with syntax highlighting.</p>
+        </div>
+      </div>
+
+      <div class="page-header-actions slide-up">
+        <div class="lang-group">
+          <label for="languageSelect" style="font-size:var(--font-sm); color:var(--color-text-secondary); font-weight:500;">Language</label>
+          <select id="languageSelect" class="lang-select">
+            <option value="python">Python</option>
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+            <option value="javascript">JavaScript</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="sql">SQL</option>
+          </select>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-icon" id="btnClear" title="Clear editor"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn btn-icon" id="btnCopy" title="Copy code"><i class="fa-solid fa-copy"></i></button>
+          <button class="btn btn-icon" id="btnDownload" title="Download code"><i class="fa-solid fa-download"></i></button>
+          <button class="btn btn-run disabled" id="btnRun" disabled>
+            <i class="fa-solid fa-play"></i> Run
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-notice slide-up">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Secure code execution will be available after backend integration. HTML/CSS/JavaScript preview works locally.</span>
+      </div>
+
+      <div class="editor-wrap slide-up">
+        <div class="editor-toolbar">
+          <span style="font-size:var(--font-xs); font-weight:600; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Editor</span>
+        </div>
+        <div class="editor-split">
+          <div class="editor-pane">
+            <div class="editor-pane-header">Code Editor</div>
+            <div id="editor-container"></div>
+          </div>
+          <div class="editor-pane">
+            <div class="editor-pane-header">Output / Console</div>
+            <div id="output-container">
+              <div class="output-content" id="outputDisplay">
+                <div class="output-line info">Welcome to the Coding Environment.</div>
+                <div class="output-line info">Select a language and start typing code.</div>
+                <div class="output-line info">Click <b>Run</b> to execute (backend required for most languages).</div>
+                <div class="output-line info">HTML/CSS/JavaScript can be previewed locally below.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Preview for HTML/CSS/JS -->
+      <div id="previewSection" style="display:none;" class="slide-up">
+        <div class="page-header-actions" style="margin-bottom:var(--space-4);">
+          <h3 style="font-size:var(--font-lg); margin:0; flex:1;">Live Preview</h3>
+        </div>
+        <div class="preview-wrap" id="previewFrameWrap">
+          <iframe id="previewFrame" src="about:blank" style="width:100%; height:100%; border:none;" title="Live preview"></iframe>
+        </div>
+      </div>
+
+      <!-- Sample Problems -->
+      <section class="section" style="margin-top:var(--space-12);">
+        <div class="section-header slide-up">
+          <h2>Practice Problems</h2>
+          <p>Beginner-friendly coding exercises organized by language and difficulty</p>
+        </div>
+        <div class="problems-grid" id="problemsGrid">
+          <!-- Problems injected via JS -->
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Monaco Editor via CDN -->
+  <script>
+    // Monaco Editor configuration via CDN
+    const MonacoEnvironment = {
+      getWorkerUrl: function (moduleId, label) {
+        if (label === 'json') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/json/json.worker.js';
+        if (label === 'css') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/css/css.worker.js';
+        if (label === 'html') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/html/html.worker.js';
+        if (label === 'typescript' || label === 'javascript') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/typescript/ts.worker.js';
+        return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/editor/editor.worker.js';
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/editor/editor.main.css" />
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* ---- Auth ---- */
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            location.reload();
+          }
+        });
+      }
+
+      /* ---- Monaco Editor ---- */
+      let editor = null;
+      let monacoReady = false;
+
+      function initMonaco() {
+        require(["vs/editor/editor.main"], function () {
+          const container = document.getElementById("editor-container");
+          const lang = document.getElementById("languageSelect").value;
+
+          const modelValue = getSampleCode(lang);
+
+          editor = monaco.editor.create(container, {
+            value: modelValue,
+            language: lang,
+            theme: document.documentElement.hasAttribute("data-theme") ? "vs-dark" : "vs",
+            automaticLayout: true,
+            lineNumbers: "on",
+            minimap: { enabled: true },
+            fontSize: 14,
+            fontFamily: "'Fira Code', 'Consolas', 'Monaco', monospace",
+            wordWrap: "on",
+            quickSuggestions: true,
+            suggestOnTriggerCharacters: true,
+            acceptSuggestionOnCommitCharacter: true,
+            acceptSuggestionOnEnter: "on",
+            tabSize: 2,
+            insertSpaces: true,
+            scrollBeyondLastLine: false,
+          });
+
+          monacoReady = true;
+
+          // Load saved code if logged in
+          if (localStorage.getItem("dl-logged-in") === "true") {
+            const saved = localStorage.getItem("dl-code-" + lang);
+            if (saved) editor.setValue(saved);
+          }
+
+          // Auto-save on change
+          editor.onDidChangeModelContent(() => {
+            if (localStorage.getItem("dl-logged-in") === "true") {
+              localStorage.setItem("dl-code-" + lang, editor.getValue());
+            }
+            updatePreview();
+          });
+        });
+      }
+
+      // Language -> Monaco language id + sample code
+      function getSampleCode(lang) {
+        const samples = {
+          python: `# Welcome to Python\n\ndef greet(name):\n    """Simple greeting function"""\n    return f"Hello, {name}! Welcome to Digital Library."\n\nif __name__ == "__main__":\n    print(greet("Student"))\n`,
+          c: `#include <stdio.h>\n\nint main() {\n    printf("Hello, Digital Library!\\n");\n    return 0;\n}`,
+          cpp: `#include <iostream>\n\nint main() {\n    std::cout << "Hello, Digital Library!" << std::endl;\n    return 0;\n}`,
+          java: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Digital Library!");\n    }\n}`,
+          javascript: `// Welcome to JavaScript\n\ngreet = (name) => \`Hello, ${name}! Welcome to Digital Library.\`;\n\nconsole.log(greet("Student"));`,
+          html: `<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <title>My Page</title>\n</head>\n<body>\n    <h1>Hello, Digital Library!</h1>\n    <p>This is a live HTML preview.</p>\n</body>\n</html>`,
+          css: `/* Welcome to CSS */\nbody {\n    font-family: 'Inter', sans-serif;\n    background: #f8fafc;\n    color: #0f172a;\n}\n\nh1 {\n    color: #2563eb;\n}`,
+          sql: `-- Welcome to SQL\nSELECT * FROM students;\nSELECT name, email FROM students WHERE active = 1;\n`,
+        };
+        return samples[lang] || samples.python;
+      }
+
+      function getMonacoLanguage(lang) {
+        const map = {
+          python: "python",
+          c: "c",
+          cpp: "cpp",
+          java: "java",
+          javascript: "javascript",
+          html: "html",
+          css: "css",
+          sql: "sql",
+        };
+        return map[lang] || "text";
+      }
+
+      /* ---- Run Button (disabled / backend notice) ---- */
+      const btnRun = document.getElementById("btnRun");
+      btnRun.addEventListener("click", () => {
+        const output = document.getElementById("outputDisplay");
+        output.innerHTML = `
+          <div class="output-line warn">[Notice] Secure code execution is not available in this frontend-only version.</div>
+          <div class="output-line info">Your code is ready in the editor.</div>
+          <div class="output-line info">Backend integration is required to execute Python, C, C++, Java, and SQL securely.</div>
+          <div class="output-line info">HTML/CSS/JavaScript preview is shown below when available.</div>
+        `;
+        output.scrollTop = output.scrollHeight;
+      });
+
+      /* ---- Clear / Copy / Download ---- */
+      document.getElementById("btnClear").addEventListener("click", () => {
+        if (editor) {
+          editor.setValue("");
+          editor.focus();
+        }
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!editor) return;
+        const code = editor.getValue();
+        navigator.clipboard.writeText(code).then(() => {
+          if (typeof showToast === "function") showToast("Code copied to clipboard", "success");
+        });
+      });
+
+      document.getElementById("btnDownload").addEventListener("click", () => {
+        if (!editor) return;
+        const lang = document.getElementById("languageSelect").value;
+        const ext = { python: "py", c: "c", cpp: "cpp", java: "java", javascript: "js", html: "html", css: "css", sql: "sql" }[lang] || "txt";
+        const code = editor.getValue();
+        const blob = new Blob([code], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `code.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      /* ---- Language Switch ---- */
+      document.getElementById("languageSelect").addEventListener("change", () => {
+        if (!monacoReady) return;
+        const lang = document.getElementById("languageSelect").value;
+        const model = editor.getModel();
+        monaco.editor.setModelLanguage(model, getMonacoLanguage(lang));
+        editor.setValue(getSampleCode(lang));
+        editor.focus();
+        updatePreview();
+      });
+
+      /* ---- Theme Sync ---- */
+      const html = document.documentElement;
+      const themeToggles = document.querySelectorAll(".theme-toggle");
+      themeToggles.forEach(t => {
+        t.addEventListener("click", () => {
+          setTimeout(() => {
+            if (editor) {
+              editor.updateOptions({ theme: html.hasAttribute("data-theme") ? "vs-dark" : "vs" });
+            }
+          }, 100);
+        });
+      });
+
+      /* ---- Live Preview (HTML/CSS/JS) ---- */
+      const previewSection = document.getElementById("previewSection");
+      const previewFrame = document.getElementById("previewFrame");
+
+      function updatePreview() {
+        const lang = document.getElementById("languageSelect").value;
+        if (lang === "html" || lang === "css" || lang === "javascript") {
+          previewSection.style.display = "block";
+          const code = editor ? editor.getValue() : "";
+          let htmlContent = code;
+
+          if (lang === "css") {
+            htmlContent = `<html><head><style>${code}</style></head><body><h1>CSS Preview</h1><p>Your styles are applied above.</p></body></html>`;
+          } else if (lang === "javascript") {
+            htmlContent = `<html><head><title>JS Preview</title></head><body><h1>JavaScript Preview</h1><script>${code}</script></body></html>`;
+          }
+
+          const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+          iframeDoc.open();
+          iframeDoc.write(htmlContent);
+          iframeDoc.close();
+        } else {
+          previewSection.style.display = "none";
+        }
+      }
+
+      /* ---- Sample Problems ---- */
+      const problems = [
+        { title: "Hello World", lang: "python", difficulty: "easy", desc: "Print a greeting message to the console.", tags: ["python", "beginner"] },
+        { title: "Add Two Numbers", lang: "c", difficulty: "easy", desc: "Read two integers and print their sum.", tags: ["c", "basics"] },
+        { title: "Fibonacci Series", lang: "cpp", difficulty: "medium", desc: "Generate the first N Fibonacci numbers.", tags: ["cpp", "loops"] },
+        { title: "Palindrome Check", lang: "java", difficulty: "easy", desc: "Check if a string is a palindrome.", tags: ["java", "strings"] },
+        { title: "DOM Manipulation", lang: "javascript", difficulty: "medium", desc: "Change element text on button click.", tags: ["javascript", "dom"] },
+        { title: "SQL Select Query", lang: "sql", difficulty: "easy", desc: "Select all records from a table.", tags: ["sql", "queries"] },
+        { title: "Responsive Card", lang: "html", difficulty: "medium", desc: "Build a responsive card using HTML/CSS.", tags: ["html", "css", "layout"] },
+        { title: "Prime Number", lang: "python", difficulty: "medium", desc: "Check if a number is prime.", tags: ["python", "math"] },
+      ];
+
+      const problemsGrid = document.getElementById("problemsGrid");
+      if (problemsGrid) {
+        problemsGrid.innerHTML = problems.map(p => `
+          <div class="problem-card slide-up">
+            <div class="problem-meta">
+              <span class="difficulty diff-${p.difficulty}">${p.difficulty}</span>
+              ${p.tags.map(t => `<span class="lang-tag">${t}</span>`).join("")}
+            </div>
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+            <button class="btn btn-primary" style="width:100%; padding:0.5rem;">Load in Editor</button>
+          </div>
+        `).join("");
+
+        // Wire load buttons
+        problemsGrid.querySelectorAll("button").forEach((btn, idx) => {
+          btn.addEventListener("click", () => {
+            if (!monacoReady) return;
+            const p = problems[idx];
+            const langSel = document.getElementById("languageSelect");
+            langSel.value = p.lang;
+            langSel.dispatchEvent(new Event("change"));
+          });
+        });
+      }
+
+      /* ---- Initialize ---- */
+      document.addEventListener("DOMContentLoaded", initMonaco);
+    })();
+  </script>
+</body>
+</html>

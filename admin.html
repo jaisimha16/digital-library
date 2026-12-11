@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Digital Library</title>
+  <meta name="description" content="Administrative panel to manage departments, subjects, resources, users, and announcements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .admin-wrap {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: var(--space-8);
+    }
+    .admin-sidebar-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      position: sticky;
+      top: var(--space-8);
+      height: fit-content;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-brand .logo-text {
+      font-size: var(--font-lg);
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      font-size: var(--font-sm);
+      font-weight: 500;
+      margin-bottom: var(--space-1);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+    .admin-nav-item:hover {
+      background: var(--color-hover-bg);
+      color: var(--color-text-primary);
+    }
+    .admin-nav-item.active {
+      background: var(--color-blue-glow);
+      color: var(--color-primary-blue);
+    }
+    .admin-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .admin-nav-item .label { overflow: hidden; }
+    .admin-content h2 {
+      font-size: var(--font-2xl);
+      margin-bottom: var(--space-6);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      overflow-x: auto;
+      padding-bottom: var(--space-4);
+      scrollbar-width: none;
+    }
+    .admin-tabs::-webkit-scrollbar { display: none; }
+    .admin-tab {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-secondary);
+      font-size: var(--font-sm);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+    .admin-tab:hover { background: var(--color-hover-bg); }
+    .admin-tab.active {
+      background: var(--color-primary-blue);
+      color: #fff;
+      border-color: var(--color-primary-blue);
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; animation: fadeIn var(--transition-base); }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    .admin-table-wrap {
+      overflow-x: auto;
+    }
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+    .form-group label {
+      display: block;
+      font-size: var(--font-sm);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+    }
+    .btn-row {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .empty-admin {
+      text-align: center;
+      padding: var(--space-12);
+      color: var(--color-text-secondary);
+    }
+    @media (max-width: 768px) {
+      .admin-wrap { grid-template-columns: 1fr; }
+      .admin-sidebar-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="mobile-header" id="mobileHeader">
+    <div class="mobile-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 8L2 20l10-12 10 12-10-12z" />
+          <circle cx="12" cy="16" r="2" fill="currentColor" />
+          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+    </div>
+    <div class="mobile-actions">
+      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 8L2 20l10-12 10 12-10-12z" />
+            <circle cx="12" cy="16" r="2" fill="currentColor" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn-ghost" id="loginBtn">Login / Register</button>
+        <div class="user-avatar" id="userAvatar" style="display:none;"><span>U</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="index.html" class="sidebar-item"><span class="item-label">Dashboard</span></a>
+        <a href="subjects.html" class="sidebar-item"><span class="item-label">Departments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Subjects & Modules</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Study Materials</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Notes</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">PDFs</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">E-books</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Video Lectures</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learning</div>
+        <a href="#" class="sidebar-item"><span class="item-label">Lab Experiments</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Coding Practice</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Projects</span></a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <a href="#" class="sidebar-item"><span class="item-label">My Profile</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Bookmarks</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Recent Activity</span></a>
+        <a href="#" class="sidebar-item"><span class="item-label">Help & Support</span></a>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Admin</div>
+        <a href="admin.html" class="sidebar-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><circle cx="12" cy="13" r="3"></path></svg><span class="item-label">Admin Dashboard</span><span class="admin-badge">Admin</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Admin Dashboard</span>
+        </nav>
+        <div class="page-header">
+          <h1>Admin Panel</h1>
+          <p class="page-subtitle">Manage departments, subjects, resources, users, and announcements</p>
+        </div>
+      </div>
+
+      <div class="admin-wrap">
+        <aside class="admin-sidebar-card">
+          <div class="admin-brand">
+            <div class="logo-icon" style="width:28px;height:28px;">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 8L2 20l10-12 10 12-10-12z" />
+                <circle cx="12" cy="16" r="2" fill="currentColor" />
+                <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+                <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="logo-text">Admin</div>
+          </div>
+          <div class="admin-nav-item active" data-target="tab-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span class="label">Overview</span></div>
+          <div class="admin-nav-item" data-target="tab-departments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span class="label">Departments</span></div>
+          <div class="admin-nav-item" data-target="tab-subjects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.545L17 12.96L17 19.345L12 17.415L7 19.345L7 12.96L12 6.545Z"></path></svg><span class="label">Subjects</span></div>
+          <div class="admin-nav-item" data-target="tab-resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="label">Resources</span></div>
+          <div class="admin-nav-item" data-target="tab-users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></path><path d="M23 21v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2"></path><circle cx="17" cy="7" r="4"></path></svg><span class="label">Users</span></div>
+          <div class="admin-nav-item" data-target="tab-announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a2 2 0 012 2v3a2 2 0 002 2v3a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h5zM3 3a2 2 0 002 2v11H2V5a2 2 0 012-2zm18 0h-5V5a2 2 0 00-2-2H3a2 2 0 00-2 2v14a2 2 0 002 2h10v-9a2 2 0 012-2h6a2 2 0 012 2v9"></path></svg><span class="label">Announcements</span></div>
+          <div class="admin-nav-item" data-target="tab-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></path><path d="M19.4 15A1.6 1.6 0 0020.5 13V11c0-1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v2c0 1 .9 2 2 2h1.5c.45 0 .85-.23 1.1-.6.36-.54.5-1.21.3-1.88l-.5-1.6c-.19-.62-1.02-.62-1.21 0l-.5 1.6c-.2.67-.06 1.34.3 1.88.24.37.65.6 1.1.6H19c1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v1.5c0 .26.11.51.29.7.53.55 1.28.84 2.11.84z"></path></svg><span class="label">Settings</span></div>
+        </aside>
+
+        <div class="admin-content">
+          <!-- Overview -->
+          <div id="tab-overview" class="admin-panel active">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon blue"><i class="fa-solid fa-building"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">1</div>
+                  <div class="stat-label">Departments</div>
+                </div>
+              </div>
+              <div class="stat-card slide-up">
+                <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">14</div>
+                  <div class="stat-label">Subjects</div>
+                </div>
+              </div>
+              <div class="stat-card slide-up">
+                <div class="stat-icon cyan"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">500+</div>
+                  <div class="stat-label">Resources</div>
+                </div>
+              </div>
+              <div class="stat-card slide-up">
+                <div class="stat-icon cyan"><i class="fa-solid fa-user"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">12</div>
+                  <div class="stat-label">Registered Users</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap slide-up">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Resource</th>
+                    <th>Subject</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Python Basics Notes</td>
+                    <td>Python Programming</td>
+                    <td>Lecture Notes</td>
+                    <td>2.4 MB</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>DBMS Normalization</td>
+                    <td>DBMS</td>
+                    <td>Reference</td>
+                    <td>5.1 MB</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>OS Process Scheduling</td>
+                    <td>Operating Systems</td>
+                    <td>Lab Manual</td>
+                    <td>1.8 MB</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Departments -->
+          <div id="tab-departments" class="admin-panel">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon blue"><i class="fa-solid fa-plus"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">1</div>
+                  <div class="stat-label">Total Departments</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-up">
+              <h3 style="margin-bottom:var(--space-4);">Manage Departments</h3>
+              <form id="deptForm">
+                <div class="form-group">
+                  <label>Department Name</label>
+                  <input type="text" placeholder="e.g., Information Technology" />
+                </div>
+                <div class="form-group">
+                  <label>Department Code</label>
+                  <input type="text" placeholder="e.g., IT" />
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Add Department</button>
+                  <button type="button" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+            </div>
+            <div class="admin-table-wrap slide-up" style="margin-top:var(--space-8);">
+              <table class="data-table">
+                <thead><tr><th>Department</th><th>Code</th><th>Subjects</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Computer Science & Engineering</td>
+                    <td>CSE</td>
+                    <td>14</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subjects -->
+          <div id="tab-subjects" class="admin-panel">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon blue"><i class="fa-solid fa-plus"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">14</div>
+                  <div class="stat-label">Total Subjects</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-up">
+              <h3 style="margin-bottom:var(--space-4);">Add Subject</h3>
+              <form id="subjForm">
+                <div class="form-group">
+                  <label>Department</label>
+                  <select><option>Computer Science & Engineering</option></select>
+                </div>
+                <div class="form-group">
+                  <label>Semester</label>
+                  <select><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
+                </div>
+                <div class="form-group">
+                  <label>Subject Name</label>
+                  <input type="text" placeholder="e.g., Data Science" />
+                </div>
+                <div class="form-group">
+                  <label>Subject Code</label>
+                  <input type="text" placeholder="e.g., CS301" />
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Add Subject</button>
+                  <button type="button" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div id="tab-resources" class="admin-panel">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon blue"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">500+</div>
+                  <div class="stat-label">Total Resources</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-up">
+              <h3 style="margin-bottom:var(--space-4);">Upload Resource</h3>
+              <form id="resForm">
+                <div class="form-group">
+                  <label>Resource Title</label>
+                  <input type="text" placeholder="e.g., Python Lecture Notes" />
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select>
+                    <option>Lecture Notes</option>
+                    <option>Handwritten Notes</option>
+                    <option>Previous Year Papers</option>
+                    <option>E-books</option>
+                    <option>Assignments</option>
+                    <option>Lab Manuals</option>
+                    <option>Reference Materials</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Subject</label>
+                  <select><option>Select Subject</option></select>
+                </div>
+                <div class="form-group">
+                  <label>File Upload</label>
+                  <input type="file" />
+                  <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin-top:var(--space-2);">Supported: PDF, MP4, DOC. Max 50MB.</p>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Upload Resource</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Users -->
+          <div id="tab-users" class="admin-panel">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon cyan"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">12</div>
+                  <div class="stat-label">Registered Users</div>
+                </div>
+              </div>
+            </div>
+            <div class="admin-table-wrap slide-up">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td>Alice Smith</td><td>alice@college.edu</td><td>Student</td><td>Dec 1, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
+                  <tr><td>Bob Johnson</td><td>bob@college.edu</td><td>Student</td><td>Dec 3, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
+                  <tr><td>Dr. Sarah Chen</td><td>sarah@digitallibrary.academy</td><td>Faculty</td><td>Nov 28, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Announcements -->
+          <div id="tab-announcements" class="admin-panel">
+            <div class="admin-stats">
+              <div class="stat-card slide-up">
+                <div class="stat-icon cyan"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="stat-info">
+                  <div class="stat-value">4</div>
+                  <div class="stat-label">Active Announcements</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-up">
+              <h3 style="margin-bottom:var(--space-4);">Create Announcement</h3>
+              <form id="annForm">
+                <div class="form-group">
+                  <label>Title</label>
+                  <input type="text" placeholder="e.g., New AI Module Added" />
+                </div>
+                <div class="form-group">
+                  <label>Message</label>
+                  <textarea placeholder="Announcement details..." rows="3"></textarea>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Publish</button>
+                  <button type="button" class="btn btn-ghost">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div id="tab-settings" class="admin-panel">
+            <div class="slide-up">
+              <h3 style="margin-bottom:var(--space-4);">Website Settings</h3>
+              <div class="setting-card">
+                <h4>General</h4>
+                <div class="form-group">
+                  <label>Site Name</label>
+                  <input type="text" value="Digital Library" />
+                </div>
+                <div class="form-group">
+                  <label>Tagline</label>
+                  <input type="text" value="Knowledge Without Limits" />
+                </div>
+                <div class="form-group">
+                  <label>Default Theme</label>
+                  <select><option>Light</option><option>Dark</option><option>System</option></select>
+                </div>
+                <button type="button" class="btn btn-primary" style="margin-top:var(--space-4);">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      /* Auth guard */
+      if (localStorage.getItem("dl-logged-in") !== "true") {
+        location.href = "login.html";
+        return;
+      }
+
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      loginBtn.style.display = "none";
+      userAvatar.style.display = "flex";
+      userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+
+      /* Tab switching */
+      const tabs = document.querySelectorAll(".admin-tab");
+      const panels = document.querySelectorAll(".admin-panel");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-target");
+          tabs.forEach(t => t.classList.remove("active"));
+          panels.forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      });
+
+      /* Form submissions (demo) */
+      const forms = ["deptForm", "subjForm", "resForm", "annForm"];
+      forms.forEach(id => {
+        const form = document.getElementById(id);
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (typeof showToast === "function") showToast("Changes saved successfully (demo mode)", "success");
+            form.reset();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
