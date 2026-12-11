@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard | Digital Library</title>
   <meta name="description" content="Administrative panel to manage departments, subjects, resources, users, and announcements." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,14 +51,17 @@
       margin-bottom: var(--space-1);
       transition: all var(--transition-fast);
       cursor: pointer;
+      border: 1px solid transparent;
     }
     .admin-nav-item:hover {
       background: var(--color-hover-bg);
       color: var(--color-text-primary);
+      border-color: var(--color-border);
     }
     .admin-nav-item.active {
-      background: var(--color-blue-glow);
-      color: var(--color-primary-blue);
+      background-color: var(--color-violet-glow);
+      color: var(--color-primary-violet);
+      border-color: var(--color-border-violet);
     }
     .admin-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
     .admin-nav-item .label { overflow: hidden; }
@@ -88,9 +92,9 @@
     }
     .admin-tab:hover { background: var(--color-hover-bg); }
     .admin-tab.active {
-      background: var(--color-primary-blue);
+      background: var(--color-primary-violet);
       color: #fff;
-      border-color: var(--color-primary-blue);
+      border-color: var(--color-primary-violet);
     }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; animation: fadeIn var(--transition-base); }
@@ -146,14 +150,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -170,14 +180,20 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
       <div class="header-actions">
         <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
@@ -245,11 +261,17 @@
         <aside class="admin-sidebar-card">
           <div class="admin-brand">
             <div class="logo-icon" style="width:28px;height:28px;">
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+                <defs>
+                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8B5CF6" />
+                    <stop offset="100%" stop-color="#06B6D4" />
+                  </linearGradient>
+                </defs>
                 <path d="M12 8L2 20l10-12 10 12-10-12z" />
-                <circle cx="12" cy="16" r="2" fill="currentColor" />
-                <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-                <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+                <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+                <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+                <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
               </svg>
             </div>
             <div class="logo-text">Admin</div>
@@ -264,18 +286,17 @@
         </aside>
 
         <div class="admin-content">
-          <!-- Overview -->
           <div id="tab-overview" class="admin-panel active">
             <div class="admin-stats">
               <div class="stat-card slide-up">
-                <div class="stat-icon blue"><i class="fa-solid fa-building"></i></div>
+                <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
                 <div class="stat-info">
                   <div class="stat-value">1</div>
                   <div class="stat-label">Departments</div>
                 </div>
               </div>
               <div class="stat-card slide-up">
-                <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+                <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
                 <div class="stat-info">
                   <div class="stat-value">14</div>
                   <div class="stat-label">Subjects</div>
@@ -339,11 +360,10 @@
             </div>
           </div>
 
-          <!-- Departments -->
           <div id="tab-departments" class="admin-panel">
             <div class="admin-stats">
               <div class="stat-card slide-up">
-                <div class="stat-icon blue"><i class="fa-solid fa-plus"></i></div>
+                <div class="stat-icon"><i class="fa-solid fa-plus"></i></div>
                 <div class="stat-info">
                   <div class="stat-value">1</div>
                   <div class="stat-label">Total Departments</div>
@@ -383,11 +403,10 @@
             </div>
           </div>
 
-          <!-- Subjects -->
           <div id="tab-subjects" class="admin-panel">
             <div class="admin-stats">
               <div class="stat-card slide-up">
-                <div class="stat-icon blue"><i class="fa-solid fa-plus"></i></div>
+                <div class="stat-icon"><i class="fa-solid fa-plus"></i></div>
                 <div class="stat-info">
                   <div class="stat-value">14</div>
                   <div class="stat-label">Total Subjects</div>
@@ -421,11 +440,10 @@
             </div>
           </div>
 
-          <!-- Resources -->
           <div id="tab-resources" class="admin-panel">
             <div class="admin-stats">
               <div class="stat-card slide-up">
-                <div class="stat-icon blue"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                 <div class="stat-info">
                   <div class="stat-value">500+</div>
                   <div class="stat-label">Total Resources</div>
@@ -467,7 +485,6 @@
             </div>
           </div>
 
-          <!-- Users -->
           <div id="tab-users" class="admin-panel">
             <div class="admin-stats">
               <div class="stat-card slide-up">
@@ -490,7 +507,6 @@
             </div>
           </div>
 
-          <!-- Announcements -->
           <div id="tab-announcements" class="admin-panel">
             <div class="admin-stats">
               <div class="stat-card slide-up">
@@ -520,7 +536,6 @@
             </div>
           </div>
 
-          <!-- Settings -->
           <div id="tab-settings" class="admin-panel">
             <div class="slide-up">
               <h3 style="margin-bottom:var(--space-4);">Website Settings</h3>
@@ -550,7 +565,6 @@
   <script src="assets/js/main.js"></script>
   <script>
     (function () {
-      /* Auth guard */
       if (localStorage.getItem("dl-logged-in") !== "true") {
         location.href = "login.html";
         return;
@@ -562,7 +576,6 @@
       userAvatar.style.display = "flex";
       userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
 
-      /* Tab switching */
       const tabs = document.querySelectorAll(".admin-tab");
       const panels = document.querySelectorAll(".admin-panel");
       tabs.forEach(tab => {
@@ -575,7 +588,6 @@
         });
       });
 
-      /* Form submissions (demo) */
       const forms = ["deptForm", "subjForm", "resForm", "annForm"];
       forms.forEach(id => {
         const form = document.getElementById(id);

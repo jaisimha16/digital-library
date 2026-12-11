@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lab Experiments | Digital Library</title>
   <meta name="description" content="Browse practical lab experiments with theory, procedure, source code, PDF manuals, and video demonstrations." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,20 +33,32 @@
       border-radius: var(--radius-sm);
       background: var(--color-bg-tertiary);
       color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
     }
-    .exp-chip.code { color: var(--color-primary-blue); background: var(--color-blue-glow); }
-    .exp-chip.video { color: var(--color-cyan-accent); background: var(--color-cyan-glow); }
-    .exp-chip.pdf { color: var(--color-text-muted); }
+    .exp-chip.code {
+      color: var(--color-primary-violet);
+      background: var(--color-violet-glow);
+      border-color: var(--color-border-violet);
+    }
+    .exp-chip.video {
+      color: var(--color-cyan-accent);
+      background: var(--color-cyan-glow);
+      border-color: var(--color-border-cyan);
+    }
+    .exp-chip.pdf {
+      color: var(--color-text-muted);
+    }
     .modal-experiment {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(3, 7, 18, 0.8);
       z-index: var(--z-modal);
       display: none;
       align-items: center;
       justify-content: center;
       padding: var(--space-4);
       overflow-y: auto;
+      backdrop-filter: blur(8px);
     }
     .modal-experiment.active { display: flex; }
     .exp-detail-window {
@@ -110,8 +123,10 @@
       align-items: center;
       justify-content: center;
       transition: all var(--transition-fast);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-secondary);
     }
-    .close-modal:hover { background: var(--color-hover-bg); color: var(--color-text-primary); }
+    .close-modal:hover { background: var(--color-hover-bg); color: var(--color-text-primary); border-color: var(--color-border-violet); }
     @media (max-width: 640px) {
       .labs-toolbar { flex-direction: column; align-items: stretch; }
     }
@@ -124,14 +139,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -148,14 +169,20 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
       <div class="header-actions">
         <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
@@ -227,7 +254,6 @@
     </section>
   </main>
 
-  <!-- Experiment Detail Modal -->
   <div class="modal-experiment" id="expModal">
     <div class="exp-detail-window">
       <div class="exp-detail-header">
@@ -246,12 +272,11 @@
         </div>
       </div>
     </div>
-  </main>
+  </div>
 
   <script src="assets/js/main.js"></script>
   <script>
     (function () {
-      /* Auth */
       const loginBtn = document.getElementById("loginBtn");
       const userAvatar = document.getElementById("userAvatar");
       if (localStorage.getItem("dl-logged-in") === "true") {
@@ -467,7 +492,6 @@
         return div.innerHTML;
       }
 
-      // Close modal
       const expModal = document.getElementById("expModal");
       document.getElementById("closeExp").addEventListener("click", () => expModal.classList.remove("active"));
       expModal.addEventListener("click", (e) => { if (e.target === expModal) expModal.classList.remove("active"); });

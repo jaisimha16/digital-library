@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Library — Knowledge Without Limits</title>
   <meta name="description" content="Comprehensive student-focused Digital Learning Library with notes, PDFs, videos, lab experiments, coding practice, and projects." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,15 +14,40 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    /* Hero section */
+    /* ===== Hero Section — Neo Knowledge ===== */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
-      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 50%, #0F172A 0%, #030712 60%);
       border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
       padding: var(--space-12) var(--space-8);
       overflow: hidden;
       margin-bottom: var(--space-12);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 20% 30%, var(--color-violet-glow) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, var(--color-cyan-glow) 0%, transparent 40%);
+      opacity: 0.6;
+      pointer-events: none;
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: conic-gradient(from 0deg, transparent, rgba(139, 92, 246, 0.08), transparent);
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .hero-content {
@@ -35,8 +61,9 @@
       align-items: center;
       gap: var(--space-2);
       padding: 0.5rem 1rem;
-      background: var(--color-blue-glow);
-      color: var(--color-primary-blue);
+      background: var(--color-violet-glow);
+      color: var(--color-primary-violet);
+      border: 1px solid var(--color-border-violet);
       border-radius: var(--radius-full);
       font-size: var(--font-xs);
       font-weight: 600;
@@ -48,7 +75,15 @@
     .hero h1 {
       font-size: var(--font-4xl);
       margin-bottom: var(--space-4);
-      line-height: 1.15;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-cyan-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hero p {
@@ -56,6 +91,13 @@
       color: var(--color-text-secondary);
       margin-bottom: var(--space-6);
       line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
     }
 
     .hero-search {
@@ -68,6 +110,7 @@
       padding: 1rem 4rem 1rem 1.5rem;
       font-size: var(--font-base);
       border-radius: var(--radius-full);
+      background: var(--color-bg-tertiary);
     }
 
     .hero-search button {
@@ -78,26 +121,37 @@
       width: 44px;
       height: 44px;
       border-radius: var(--radius-full);
-      background: var(--color-primary-blue);
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all var(--transition-fast);
+      border: 1px solid var(--color-border-violet);
     }
 
     .hero-search button:hover {
-      background: #1D4ED8;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
     }
 
     .hero-stats {
       position: absolute;
+      bottom: var(--space-8);
+      left: var(--space-8);
       right: var(--space-8);
-      top: 50%;
-      transform: translateY(-50%);
       display: flex;
       gap: var(--space-6);
+      justify-content: space-between;
       opacity: 0.9;
+    }
+
+    .hero-stat {
+      text-align: center;
+      padding: var(--space-4);
+      background: var(--color-bg-glass);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
     }
 
     .hero-stat .value {
@@ -105,6 +159,7 @@
       font-weight: 700;
       color: var(--color-text-primary);
       display: block;
+      margin-bottom: var(--space-1);
     }
 
     .hero-stat .label {
@@ -114,14 +169,63 @@
       letter-spacing: 0.05em;
     }
 
-    .hero-decoration {
+    .floating-card {
       position: absolute;
-      inset: 0;
-      opacity: 0.3;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle at 10% 20%, var(--color-cyan-glow) 0%, transparent 25%),
-        radial-gradient(circle at 90% 80%, var(--color-blue-glow) 0%, transparent 25%);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      animation: float 6s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .floating-card-1 {
+      top: 15%;
+      left: 10%;
+      width: 260px;
+      animation-delay: 0s;
+    }
+
+    .floating-card-2 {
+      bottom: 20%;
+      right: 12%;
+      width: 220px;
+      animation-delay: 2s;
+    }
+
+    .floating-card-3 {
+      top: 45%;
+      right: 8%;
+      width: 200px;
+      animation-delay: 4s;
+    }
+
+    .floating-card .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: var(--color-violet-glow);
+      color: var(--color-primary-violet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 1px solid var(--color-border-violet);
+    }
+
+    .floating-card .card-info h4 {
+      font-size: var(--font-sm);
+      margin-bottom: 0.125rem;
+    }
+
+    .floating-card .card-info p {
+      font-size: var(--font-xs);
+      color: var(--color-text-muted);
+      margin: 0;
     }
 
     /* Quick Access */
@@ -135,7 +239,7 @@
     }
 
     .quick-access-title svg {
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
     }
 
     /* Subject Categories */
@@ -159,19 +263,25 @@
       display: flex;
       gap: var(--space-4);
       align-items: flex-start;
+      transition: all var(--transition-base);
+    }
+
+    .announcement-card:hover {
+      border-color: var(--color-border-violet);
     }
 
     .announcement-icon {
       width: 44px;
       height: 44px;
       border-radius: var(--radius-md);
-      background: var(--color-bg-tertiary);
-      color: var(--color-primary-blue);
+      background: var(--color-violet-glow);
+      color: var(--color-primary-violet);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
       flex-shrink: 0;
+      border: 1px solid var(--color-border-violet);
     }
 
     .announcement-content h4 {
@@ -187,50 +297,6 @@
     }
 
     .announcement-time {
-      font-size: var(--font-xs);
-      color: var(--color-text-muted);
-    }
-
-    /* Recommended */
-    .recommended-card {
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .recommended-thumb {
-      width: 120px;
-      height: 100%;
-      background: var(--color-bg-tertiary);
-    }
-
-    .recommended-content {
-      padding: var(--space-4);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .recommended-title {
-      font-size: var(--font-base);
-      font-weight: 600;
-      margin-bottom: var(--space-2);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .recommended-footer {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .recommended-meta {
       font-size: var(--font-xs);
       color: var(--color-text-muted);
     }
@@ -254,14 +320,30 @@
 
       .hero-stats {
         position: static;
-        transform: none;
         justify-content: center;
         margin-top: var(--space-8);
         flex-wrap: wrap;
       }
 
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
       .hero-search .input {
         padding: 0.875rem 3.5rem 0.875rem 1.25rem;
+      }
+
+      .hero-decoration {
+        display: none;
+      }
+
+      .floating-card {
+        display: none;
       }
     }
   </style>
@@ -275,14 +357,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <div class="mobile-search">
@@ -304,14 +392,20 @@
     <div class="header-inner">
       <a href="#" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
 
       <nav class="desktop-nav">
@@ -431,19 +525,55 @@
           <div class="hero-kicker">
             <i class="fa-solid fa-sparkles"></i> Welcome to Digital Library
           </div>
-          <h1>Explore Knowledge Without Limits</h1>
+          <h1>Explore <span class="gradient-text">Knowledge Without Limits</span></h1>
           <p>A comprehensive digital learning platform for CSE students. Access notes, PDFs, e-books, video lectures, lab experiments, coding practice, and projects — all in one organized place.</p>
+          <div class="hero-actions">
+            <a href="subjects.html" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Explore Library</a>
+            <a href="subjects.html" class="btn btn-ghost"><i class="fa-solid fa-cloud"></i> Explore Subjects</a>
+          </div>
           <div class="hero-search">
             <input type="text" class="input" placeholder="Search subjects, notes, videos, experiments..." />
             <button><i class="fa-solid fa-magnifying-glass"></i></button>
           </div>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><span class="value">14+</span><span class="label">Subjects</span></div>
-          <div class="hero-stat"><span class="value">500+</span><span class="label">Resources</span></div>
-          <div class="hero-stat"><span class="value">120+</span><span class="label">Experiments</span></div>
+          <div class="hero-stat">
+            <span class="value">14+</span>
+            <span class="label">Subjects</span>
+          </div>
+          <div class="hero-stat">
+            <span class="value">500+</span>
+            <span class="label">Resources</span>
+          </div>
+          <div class="hero-stat">
+            <span class="value">120+</span>
+            <span class="label">Experiments</span>
+          </div>
         </div>
       </section>
+
+      <!-- Floating Cards -->
+      <div class="floating-card floating-card-1">
+        <div class="card-icon"><i class="fa-solid fa-file-pdf"></i></div>
+        <div class="card-info">
+          <h4>Notes & PDFs</h4>
+          <p>Lecture notes & materials</p>
+        </div>
+      </div>
+      <div class="floating-card floating-card-2">
+        <div class="card-icon cyan"><i class="fa-solid fa-play"></i></div>
+        <div class="card-info">
+          <h4>Video Lectures</h4>
+          <p>Recorded classes</p>
+        </div>
+      </div>
+      <div class="floating-card floating-card-3">
+        <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="card-info">
+          <h4>Coding Practice</h4>
+          <p>Online code editor</p>
+        </div>
+      </div>
 
       <!-- Stats -->
       <div class="stats-grid slide-up">
@@ -455,14 +585,14 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon blue"><i class="fa-solid fa-video"></i></div>
+          <div class="stat-icon cyan"><i class="fa-solid fa-video"></i></div>
           <div class="stat-info">
             <div class="stat-value">200+</div>
             <div class="stat-label">Video Lectures</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon blue"><i class="fa-solid fa-flask"></i></div>
+          <div class="stat-icon"><i class="fa-solid fa-flask"></i></div>
           <div class="stat-info">
             <div class="stat-value">120+</div>
             <div class="stat-label">Lab Experiments</div>
@@ -485,7 +615,7 @@
         </div>
         <div class="grid grid-cols-4 gap-6">
           <a href="#" class="quick-card slide-up">
-            <div class="quick-icon blue"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="quick-icon"><i class="fa-solid fa-file-pdf"></i></div>
             <div>
               <h3>Notes & PDFs</h3>
               <p>Lecture notes & materials</p>
@@ -501,7 +631,7 @@
             <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <a href="#" class="quick-card slide-up">
-            <div class="quick-icon blue"><i class="fa-solid fa-play"></i></div>
+            <div class="quick-icon"><i class="fa-solid fa-play"></i></div>
             <div>
               <h3>Video Lectures</h3>
               <p>Recorded classes</p>
@@ -517,7 +647,7 @@
             <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <a href="#" class="quick-card slide-up">
-            <div class="quick-icon blue"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="quick-icon"><i class="fa-solid fa-laptop-code"></i></div>
             <div>
               <h3>Coding Practice</h3>
               <p>Online code editor</p>
@@ -572,7 +702,7 @@
       <footer class="app-footer">
         <div class="footer-grid">
           <div class="footer-brand">
-            <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+            <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
             <p class="footer-tagline">Knowledge Without Limits — A premier digital learning platform for students worldwide.</p>
           </div>
           <div class="footer-col">

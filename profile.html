@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Profile | Digital Library</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +31,7 @@
       width: 96px;
       height: 96px;
       border-radius: var(--radius-full);
-      background: linear-gradient(135deg, var(--color-primary-blue), var(--color-cyan-accent));
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
       color: #fff;
       display: inline-flex;
       align-items: center;
@@ -38,7 +39,8 @@
       font-size: 2.5rem;
       font-weight: 700;
       margin: 0 auto var(--space-4);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-glow-violet);
+      border: 1px solid var(--color-border-violet);
     }
     .profile-name {
       text-align: center;
@@ -61,7 +63,7 @@
     .profile-stat .value {
       font-size: var(--font-2xl);
       font-weight: 700;
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
     }
     .profile-stat .label {
       font-size: var(--font-xs);
@@ -109,7 +111,7 @@
       justify-content: space-between;
       align-items: center;
       padding: var(--space-3) 0;
-      border-bottom: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border);
     }
     .setting-item:last-child { border-bottom: none; }
     .setting-item label {
@@ -140,7 +142,7 @@
       transition: transform var(--transition-base);
     }
     [data-theme="dark"] .theme-switch::after { transform: translateX(22px); }
-    [data-theme="dark"] .theme-switch { background: var(--color-primary-blue); }
+    [data-theme="dark"] .theme-switch { background: var(--color-primary-violet); }
     .activity-list {
       display: flex;
       flex-direction: column;
@@ -150,7 +152,7 @@
       display: flex;
       gap: var(--space-3);
       padding: var(--space-3) 0;
-      border-bottom: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border);
     }
     .activity-item:last-child { border-bottom: none; }
     .activity-icon {
@@ -158,12 +160,13 @@
       height: 32px;
       border-radius: var(--radius-md);
       background: var(--color-bg-tertiary);
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: var(--font-sm);
       flex-shrink: 0;
+      border: 1px solid var(--color-border);
     }
     .activity-content h4 {
       font-size: var(--font-sm);
@@ -187,14 +190,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -211,14 +220,20 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
       <div class="header-actions">
         <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
@@ -316,7 +331,7 @@
               </div>
               <div class="setting-item">
                 <label>Role</label>
-                <span style="color:var(--color-primary-blue); font-weight:600;">Student</span>
+                <span style="color:var(--color-primary-violet); font-weight:600;">Student</span>
               </div>
             </div>
 
@@ -344,11 +359,11 @@
               <h3>Learning Progress</h3>
               <div class="setting-item">
                 <label>Chapters Completed</label>
-                <span style="color:var(--color-primary-blue); font-weight:600;">24 / 120</span>
+                <span style="color:var(--color-primary-violet); font-weight:600;">24 / 120</span>
               </div>
               <div class="setting-item">
                 <label>Bookmarks</label>
-                <span style="color:var(--color-primary-blue); font-weight:600;">8</span>
+                <span style="color:var(--color-primary-violet); font-weight:600;">8</span>
               </div>
               <div class="setting-item">
                 <label>Last Active</label>
@@ -399,7 +414,6 @@
   <script src="assets/js/main.js"></script>
   <script>
     (function () {
-      /* Auth */
       const loginBtn = document.getElementById("loginBtn");
       const userAvatar = document.getElementById("userAvatar");
       const isLoggedIn = localStorage.getItem("dl-logged-in") === "true";
@@ -412,20 +426,17 @@
         userAvatar.querySelector("span").textContent = userName.charAt(0).toUpperCase();
       }
 
-      // Fill profile
       document.getElementById("profileName").textContent = userName;
       document.getElementById("profileEmail").textContent = userEmail;
       document.getElementById("settingName").textContent = userName;
       document.getElementById("settingEmail").textContent = userEmail;
 
-      // Theme switch in profile
       const profileSwitch = document.getElementById("profileThemeSwitch");
       const html = document.documentElement;
       profileSwitch.addEventListener("click", () => {
         const isDark = html.hasAttribute("data-theme");
         html.setAttribute("data-theme", isDark ? "" : "dark");
         localStorage.setItem("dl-theme", isDark ? "light" : "dark");
-        // sync header toggles
         document.querySelectorAll(".theme-toggle").forEach(t => {
           const sun = t.querySelector(".sun-icon");
           const moon = t.querySelector(".moon-icon");
@@ -436,7 +447,6 @@
         });
       });
 
-      // Logout
       document.getElementById("btnLogout").addEventListener("click", () => {
         localStorage.removeItem("dl-logged-in");
         localStorage.removeItem("dl-user-name");

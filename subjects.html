@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subjects | Digital Library</title>
   <meta name="description" content="Browse Computer Science & Engineering subjects organized by semester and module." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,7 +27,7 @@
       padding: 0.5rem 1rem;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-full);
-      background: var(--color-bg-secondary);
+      background: var(--color-bg-tertiary);
       color: var(--color-text-secondary);
       font-size: var(--font-sm);
       font-weight: 500;
@@ -35,9 +36,9 @@
       cursor: pointer;
     }
     .semester-chip:hover, .semester-chip.active {
-      background: var(--color-primary-blue);
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
       color: #fff;
-      border-color: var(--color-primary-blue);
+      border-color: transparent;
     }
     .subjects-list {
       display: grid;
@@ -54,8 +55,9 @@
       transition: all var(--transition-base);
     }
     .subject-row:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--color-border-light);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-border-violet);
+      transform: translateY(-2px);
     }
     .subject-row .subject-icon {
       width: 56px;
@@ -66,8 +68,10 @@
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
       flex-shrink: 0;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-glow-violet);
     }
     .subject-row .subject-info {
       flex: 1;
@@ -89,7 +93,7 @@
     }
     .subject-row .action-btn {
       padding: 0.5rem 1rem;
-      background: var(--color-primary-blue);
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
       color: #fff;
       border-radius: var(--radius-md);
       font-size: var(--font-sm);
@@ -97,7 +101,7 @@
       transition: all var(--transition-fast);
     }
     .subject-row .action-btn:hover {
-      background: #1D4ED8;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
     }
     .breadcrumb-section {
       margin-bottom: var(--space-8);
@@ -121,14 +125,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -145,14 +155,20 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
       <div class="header-actions">
         <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
@@ -253,7 +269,7 @@
       if (list) {
         list.innerHTML = subjects.map(s => `
           <div class="subject-row slide-up">
-            <div class="subject-icon ${s.color}">
+            <div class="subject-icon">
               <i class="${s.icon}"></i>
             </div>
             <div class="subject-info">
@@ -266,7 +282,6 @@
         `).join("");
       }
 
-      // Semester filter chips
       const chips = document.querySelectorAll(".semester-chip");
       chips.forEach(chip => {
         chip.addEventListener("click", () => {
@@ -275,7 +290,6 @@
         });
       });
 
-      // Auth
       const loginBtn = document.getElementById("loginBtn");
       const userAvatar = document.getElementById("userAvatar");
       if (localStorage.getItem("dl-logged-in") === "true") {

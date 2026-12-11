@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login | Digital Library</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -91,7 +92,7 @@
       font-size: var(--font-sm);
     }
     .form-options a {
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
       text-decoration: none;
       font-size: var(--font-xs);
     }
@@ -128,8 +129,8 @@
       cursor: pointer;
     }
     .btn-social:hover {
-      background: var(--color-hover-bg);
-      border-color: var(--color-border-focus);
+      background-color: var(--color-hover-bg);
+      border-color: var(--color-border-violet);
     }
     .btn-social.google { color: #ea4335; }
     .btn-social.github { color: #24292e; }
@@ -140,7 +141,7 @@
       margin-top: var(--space-6);
     }
     .footer-note a {
-      color: var(--color-primary-blue);
+      color: var(--color-primary-violet);
       font-weight: 600;
     }
     @media (max-width: 480px) {
@@ -153,14 +154,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -178,14 +185,20 @@
       <div class="auth-header">
         <div class="auth-brand">
           <div class="logo-icon" style="width:28px;height:28px;">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+            <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6" />
+                  <stop offset="100%" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
               <path d="M12 8L2 20l10-12 10 12-10-12z" />
-              <circle cx="12" cy="16" r="2" fill="currentColor" />
-              <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-              <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+              <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+              <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
             </svg>
           </div>
-          <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+          <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
         </div>
         <h2>Welcome Back</h2>
         <p>Sign in to access your learning resources</p>
@@ -208,7 +221,7 @@
         </div>
         <div class="form-options">
           <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; margin:0; font-weight:500; color:var(--color-text-secondary);">
-            <input type="checkbox" style="accent-color:var(--color-primary-blue);" /> Remember me
+            <input type="checkbox" style="accent-color:var(--color-primary-violet);" /> Remember me
           </label>
           <a href="#">Forgot password?</a>
         </div>

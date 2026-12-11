@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coding Practice | Digital Library</title>
   <meta name="description" content="Browser-based online code editor with syntax highlighting for Python, C, C++, Java, JavaScript, HTML, CSS, and SQL." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,7 +67,7 @@
       margin-left: auto;
     }
     .btn-run {
-      background: var(--color-primary-blue);
+      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
       color: #fff;
       border: 1px solid transparent;
       padding: 0.5625rem 1.25rem;
@@ -74,19 +75,21 @@
       font-weight: 600;
       font-size: var(--font-sm);
       cursor: not-allowed;
-      opacity: 0.6;
+      opacity: 0.5;
       transition: all var(--transition-fast);
       display: inline-flex;
       align-items: center;
       gap: var(--space-2);
+      filter: grayscale(0.5);
     }
     .btn-run:not([disabled]) {
       cursor: pointer;
       opacity: 1;
+      filter: none;
     }
     .btn-run:not([disabled]):hover {
-      background: #1D4ED8;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+      transform: translateY(-1px);
     }
     .btn-run[disabled] {
       cursor: not-allowed;
@@ -139,7 +142,7 @@
       font-family: "Fira Code", "Consolas", "Monaco", monospace;
       font-size: var(--font-sm);
       color: var(--color-text-primary);
-      background: #0F172A;
+      background: #020617;
       height: 100%;
       overflow-y: auto;
       line-height: 1.6;
@@ -154,7 +157,6 @@
     .output-line.info { color: var(--color-info); }
     .output-line.warn { color: var(--color-warning); }
 
-    /* Sample problems */
     .problems-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -169,7 +171,7 @@
     }
     .problem-card:hover {
       box-shadow: var(--shadow-md);
-      border-color: var(--color-border-light);
+      border-color: var(--color-border-violet);
     }
     .problem-card h4 {
       font-size: var(--font-base);
@@ -197,10 +199,11 @@
       font-size: var(--font-xs);
       font-weight: 600;
       text-transform: uppercase;
+      border: 1px solid var(--color-border);
     }
-    .diff-easy { background: var(--color-success-bg); color: var(--color-success); }
-    .diff-medium { background: var(--color-warning-bg); color: var(--color-warning); }
-    .diff-hard { background: var(--color-error-bg); color: var(--color-error); }
+    .diff-easy { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success); }
+    .diff-medium { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning); }
+    .diff-hard { background: var(--color-error-bg); color: var(--color-error); border-color: var(--color-error); }
     .lang-tags {
       display: flex;
       gap: var(--space-1);
@@ -208,17 +211,17 @@
     }
     .lang-tag {
       font-size: var(--font-xs);
-      color: var(--color-primary-blue);
-      background: var(--color-blue-glow);
+      color: var(--color-primary-violet);
+      background: var(--color-violet-glow);
       padding: 0.125rem 0.5rem;
       border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-violet);
     }
 
-    /* Preview for HTML/JS */
     .preview-wrap {
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      background: #fff;
+      background: #020617;
       height: 200px;
       overflow: hidden;
       margin-top: var(--space-4);
@@ -239,14 +242,20 @@
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
           <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="currentColor" />
-          <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-          <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
         </svg>
       </div>
-      <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
     </div>
     <div class="mobile-actions">
       <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
@@ -263,14 +272,20 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
             <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="currentColor" />
-            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
+            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
+            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
           </svg>
         </div>
-        <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
       </a>
       <div class="header-actions">
         <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
@@ -381,7 +396,6 @@
         </div>
       </div>
 
-      <!-- Local Preview for HTML/CSS/JS -->
       <div id="previewSection" style="display:none;" class="slide-up">
         <div class="page-header-actions" style="margin-bottom:var(--space-4);">
           <h3 style="font-size:var(--font-lg); margin:0; flex:1;">Live Preview</h3>
@@ -391,7 +405,6 @@
         </div>
       </div>
 
-      <!-- Sample Problems -->
       <section class="section" style="margin-top:var(--space-12);">
         <div class="section-header slide-up">
           <h2>Practice Problems</h2>
@@ -404,9 +417,7 @@
     </section>
   </main>
 
-  <!-- Monaco Editor via CDN -->
   <script>
-    // Monaco Editor configuration via CDN
     const MonacoEnvironment = {
       getWorkerUrl: function (moduleId, label) {
         if (label === 'json') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/json/json.worker.js';
@@ -423,7 +434,6 @@
   <script src="assets/js/main.js"></script>
   <script>
     (function () {
-      /* ---- Auth ---- */
       const loginBtn = document.getElementById("loginBtn");
       const userAvatar = document.getElementById("userAvatar");
       if (localStorage.getItem("dl-logged-in") === "true") {
@@ -441,7 +451,6 @@
         });
       }
 
-      /* ---- Monaco Editor ---- */
       let editor = null;
       let monacoReady = false;
 
@@ -449,7 +458,6 @@
         require(["vs/editor/editor.main"], function () {
           const container = document.getElementById("editor-container");
           const lang = document.getElementById("languageSelect").value;
-
           const modelValue = getSampleCode(lang);
 
           editor = monaco.editor.create(container, {
@@ -473,13 +481,11 @@
 
           monacoReady = true;
 
-          // Load saved code if logged in
           if (localStorage.getItem("dl-logged-in") === "true") {
             const saved = localStorage.getItem("dl-code-" + lang);
             if (saved) editor.setValue(saved);
           }
 
-          // Auto-save on change
           editor.onDidChangeModelContent(() => {
             if (localStorage.getItem("dl-logged-in") === "true") {
               localStorage.setItem("dl-code-" + lang, editor.getValue());
@@ -489,7 +495,6 @@
         });
       }
 
-      // Language -> Monaco language id + sample code
       function getSampleCode(lang) {
         const samples = {
           python: `# Welcome to Python\n\ndef greet(name):\n    """Simple greeting function"""\n    return f"Hello, {name}! Welcome to Digital Library."\n\nif __name__ == "__main__":\n    print(greet("Student"))\n`,
@@ -498,27 +503,17 @@
           java: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Digital Library!");\n    }\n}`,
           javascript: `// Welcome to JavaScript\n\ngreet = (name) => \`Hello, ${name}! Welcome to Digital Library.\`;\n\nconsole.log(greet("Student"));`,
           html: `<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <title>My Page</title>\n</head>\n<body>\n    <h1>Hello, Digital Library!</h1>\n    <p>This is a live HTML preview.</p>\n</body>\n</html>`,
-          css: `/* Welcome to CSS */\nbody {\n    font-family: 'Inter', sans-serif;\n    background: #f8fafc;\n    color: #0f172a;\n}\n\nh1 {\n    color: #2563eb;\n}`,
+          css: `/* Welcome to CSS */\nbody {\n    font-family: 'Inter', sans-serif;\n    background: #030712;\n    color: #ffffff;\n}\n\nh1 {\n    color: #8B5CF6;\n}`,
           sql: `-- Welcome to SQL\nSELECT * FROM students;\nSELECT name, email FROM students WHERE active = 1;\n`,
         };
         return samples[lang] || samples.python;
       }
 
       function getMonacoLanguage(lang) {
-        const map = {
-          python: "python",
-          c: "c",
-          cpp: "cpp",
-          java: "java",
-          javascript: "javascript",
-          html: "html",
-          css: "css",
-          sql: "sql",
-        };
+        const map = { python: "python", c: "c", cpp: "cpp", java: "java", javascript: "javascript", html: "html", css: "css", sql: "sql" };
         return map[lang] || "text";
       }
 
-      /* ---- Run Button (disabled / backend notice) ---- */
       const btnRun = document.getElementById("btnRun");
       btnRun.addEventListener("click", () => {
         const output = document.getElementById("outputDisplay");
@@ -531,18 +526,13 @@
         output.scrollTop = output.scrollHeight;
       });
 
-      /* ---- Clear / Copy / Download ---- */
       document.getElementById("btnClear").addEventListener("click", () => {
-        if (editor) {
-          editor.setValue("");
-          editor.focus();
-        }
+        if (editor) { editor.setValue(""); editor.focus(); }
       });
 
       document.getElementById("btnCopy").addEventListener("click", () => {
         if (!editor) return;
-        const code = editor.getValue();
-        navigator.clipboard.writeText(code).then(() => {
+        navigator.clipboard.writeText(editor.getValue()).then(() => {
           if (typeof showToast === "function") showToast("Code copied to clipboard", "success");
         });
       });
@@ -561,7 +551,6 @@
         URL.revokeObjectURL(url);
       });
 
-      /* ---- Language Switch ---- */
       document.getElementById("languageSelect").addEventListener("change", () => {
         if (!monacoReady) return;
         const lang = document.getElementById("languageSelect").value;
@@ -572,20 +561,15 @@
         updatePreview();
       });
 
-      /* ---- Theme Sync ---- */
       const html = document.documentElement;
-      const themeToggles = document.querySelectorAll(".theme-toggle");
-      themeToggles.forEach(t => {
+      document.querySelectorAll(".theme-toggle").forEach(t => {
         t.addEventListener("click", () => {
           setTimeout(() => {
-            if (editor) {
-              editor.updateOptions({ theme: html.hasAttribute("data-theme") ? "vs-dark" : "vs" });
-            }
+            if (editor) editor.updateOptions({ theme: html.hasAttribute("data-theme") ? "vs-dark" : "vs" });
           }, 100);
         });
       });
 
-      /* ---- Live Preview (HTML/CSS/JS) ---- */
       const previewSection = document.getElementById("previewSection");
       const previewFrame = document.getElementById("previewFrame");
 
@@ -595,13 +579,11 @@
           previewSection.style.display = "block";
           const code = editor ? editor.getValue() : "";
           let htmlContent = code;
-
           if (lang === "css") {
             htmlContent = `<html><head><style>${code}</style></head><body><h1>CSS Preview</h1><p>Your styles are applied above.</p></body></html>`;
           } else if (lang === "javascript") {
             htmlContent = `<html><head><title>JS Preview</title></head><body><h1>JavaScript Preview</h1><script>${code}</script></body></html>`;
           }
-
           const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
           iframeDoc.open();
           iframeDoc.write(htmlContent);
@@ -611,7 +593,6 @@
         }
       }
 
-      /* ---- Sample Problems ---- */
       const problems = [
         { title: "Hello World", lang: "python", difficulty: "easy", desc: "Print a greeting message to the console.", tags: ["python", "beginner"] },
         { title: "Add Two Numbers", lang: "c", difficulty: "easy", desc: "Read two integers and print their sum.", tags: ["c", "basics"] },
@@ -637,7 +618,6 @@
           </div>
         `).join("");
 
-        // Wire load buttons
         problemsGrid.querySelectorAll("button").forEach((btn, idx) => {
           btn.addEventListener("click", () => {
             if (!monacoReady) return;
@@ -649,7 +629,6 @@
         });
       }
 
-      /* ---- Initialize ---- */
       document.addEventListener("DOMContentLoaded", initMonaco);
     })();
   </script>
