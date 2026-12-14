@@ -177,58 +177,58 @@
 
 /* ===== Light theme ===== */
 [data-theme="light"] {
-  --bg-0: #F4F1EA;
-  --bg-1: #EDE9DF;
+  --bg-0: #F7F2E8;
+  --bg-1: #F0E9DB;
   --surface-1: #FFFFFF;
-  --surface-2: #F8F5EE;
-  --surface-3: #EFEAE0;
-  --surface-glass: rgba(255, 255, 255, 0.72);
-  --surface-glass-strong: rgba(255, 255, 255, 0.9);
+  --surface-2: #FBF8F1;
+  --surface-3: #F4EEE2;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
 
-  --text-1: #0B1220;
-  --text-2: #44546A;
-  --text-3: #6B7A8F;
+  --text-1: #081226;
+  --text-2: #3D4B63;
+  --text-3: #5A687D;
 
-  --line-1: rgba(154, 116, 51, 0.28);
-  --line-2: rgba(11, 18, 32, 0.1);
-  --line-strong: rgba(154, 116, 51, 0.55);
-  --line-blue: rgba(13, 123, 176, 0.35);
+  --line-1: rgba(154, 116, 51, 0.34);
+  --line-2: rgba(8, 18, 38, 0.12);
+  --line-strong: rgba(154, 116, 51, 0.6);
+  --line-blue: rgba(10, 95, 135, 0.38);
 
-  --gold: #A9792E;
-  --gold-soft: #C9A25E;
-  --gold-deep: #7A5620;
-  --lightning: #0B7FB5;
-  --lightning-soft: #4FA9D4;
-  --lightning-deep: #0A5F87;
+  --gold: #91661C;
+  --gold-soft: #C49B52;
+  --gold-deep: #6F4E18;
+  --lightning: #0A5F87;
+  --lightning-soft: #2E8FB8;
+  --lightning-deep: #074A6B;
 
-  --gradient-gold: linear-gradient(135deg, #E4C68A 0%, #C49B52 45%, #8C6528 100%);
-  --gradient-gold-soft: linear-gradient(135deg, rgba(169, 121, 46, 0.14), rgba(169, 121, 46, 0.03));
-  --gradient-lightning: linear-gradient(135deg, #7ED0F0 0%, #0B7FB5 50%, #0A5F87 100%);
-  --gradient-lightning-soft: linear-gradient(135deg, rgba(11, 127, 181, 0.12), rgba(11, 127, 181, 0.02));
-  --gradient-panel: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
-  --gradient-heading: linear-gradient(120deg, #0B1220 0%, #A9792E 60%, #0B1220 100%);
+  --gradient-gold: linear-gradient(135deg, #E0C184 0%, #C49B52 45%, #8C6528 100%);
+  --gradient-gold-soft: linear-gradient(135deg, rgba(154, 116, 51, 0.16), rgba(154, 116, 51, 0.04));
+  --gradient-lightning: linear-gradient(135deg, #7ED0F0 0%, #0A5F87 50%, #074A6B 100%);
+  --gradient-lightning-soft: linear-gradient(135deg, rgba(10, 95, 135, 0.12), rgba(10, 95, 135, 0.02));
+  --gradient-panel: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+  --gradient-heading: linear-gradient(120deg, #081226 0%, #9A6F24 60%, #081226 100%);
 
-  --glow-gold: rgba(169, 121, 46, 0.14);
-  --glow-blue: rgba(11, 127, 181, 0.12);
+  --glow-gold: rgba(154, 116, 51, 0.16);
+  --glow-blue: rgba(10, 95, 135, 0.14);
 
-  --color-success: #0F8A5F;
-  --color-success-bg: rgba(15, 138, 95, 0.1);
-  --color-warning: #9A6414;
-  --color-warning-bg: rgba(154, 100, 20, 0.1);
-  --color-error: #B42318;
-  --color-error-bg: rgba(180, 35, 24, 0.08);
-  --color-info: #0B7FB5;
-  --color-info-bg: rgba(11, 127, 181, 0.1);
+  --color-success: #0B7A54;
+  --color-success-bg: rgba(11, 122, 84, 0.1);
+  --color-warning: #8A5A10;
+  --color-warning-bg: rgba(138, 90, 16, 0.1);
+  --color-error: #A61B1B;
+  --color-error-bg: rgba(166, 27, 27, 0.08);
+  --color-info: #0A5F87;
+  --color-info-bg: rgba(10, 95, 135, 0.1);
 
-  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.08);
-  --shadow-md: 0 6px 16px -8px rgba(11, 18, 32, 0.18), 0 2px 6px rgba(11, 18, 32, 0.08);
-  --shadow-lg: 0 20px 44px -20px rgba(11, 18, 32, 0.24), 0 6px 16px -10px rgba(11, 18, 32, 0.14);
-  --shadow-xl: 0 32px 64px -28px rgba(11, 18, 32, 0.3), 0 12px 24px -14px rgba(11, 18, 32, 0.18);
-  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-sm: 0 1px 2px rgba(8, 18, 38, 0.08);
+  --shadow-md: 0 8px 20px -10px rgba(8, 18, 38, 0.16), 0 2px 6px rgba(8, 18, 38, 0.06);
+  --shadow-lg: 0 24px 50px -24px rgba(8, 18, 38, 0.22), 0 8px 18px -12px rgba(8, 18, 38, 0.1);
+  --shadow-xl: 0 36px 70px -32px rgba(8, 18, 38, 0.26), 0 14px 28px -16px rgba(8, 18, 38, 0.12);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  --color-hover-bg: rgba(11, 18, 32, 0.05);
-  --color-active-bg: rgba(11, 18, 32, 0.09);
-  --color-focus-ring: rgba(169, 121, 46, 0.25);
+  --color-hover-bg: rgba(8, 18, 38, 0.05);
+  --color-active-bg: rgba(8, 18, 38, 0.09);
+  --color-focus-ring: rgba(154, 116, 51, 0.28);
 }
 
 /* ==========================================================================
@@ -265,6 +265,18 @@ body {
   background-size: 240px 240px, 120px 120px, 120px 120px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Asgard Ivory: warm paper atmosphere without the dark starfield. */
+[data-theme="light"] body {
+  background-image:
+    linear-gradient(rgba(154, 116, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 95, 135, 0.04) 1px, transparent 1px),
+    radial-gradient(1200px 700px at 50% -20%, rgba(10, 95, 135, 0.08), transparent 65%),
+    radial-gradient(900px 520px at 88% 4%, rgba(196, 155, 82, 0.13), transparent 60%),
+    radial-gradient(700px 500px at 4% 60%, rgba(10, 95, 135, 0.05), transparent 60%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+  background-size: 120px 120px, 120px 120px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
 }
 
 a {

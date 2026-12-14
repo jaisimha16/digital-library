@@ -659,6 +659,10 @@
   display: block;
 }
 
+[data-theme="light"] .sidebar-overlay {
+  background-color: rgba(8, 18, 38, 0.32);
+}
+
 /* ===== Footer ===== */
 .app-footer {
   margin-top: auto;

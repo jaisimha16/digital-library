@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Computing | Digital Library</title>
+  <meta name="description" content="Cloud Computing learning categories: experiments, modules, tools, resources and projects." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-5);
+    }
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-height: 210px;
+      padding: var(--space-6);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(320px 180px at 88% 0%, rgba(54, 189, 248, 0.1), transparent 62%),
+        radial-gradient(280px 160px at 0% 110%, rgba(214, 173, 96, 0.08), transparent 60%),
+        var(--gradient-panel);
+      box-shadow: var(--shadow-sm), var(--shadow-inset);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .category-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--lightning), transparent);
+      opacity: 0.55;
+      transition: opacity var(--transition-base);
+    }
+    .category-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-1);
+      box-shadow: var(--shadow-lg);
+    }
+    .category-card:hover::before { opacity: 1; }
+    .category-card:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      color: var(--lightning);
+      background: var(--gradient-lightning-soft);
+      border: 1px solid var(--line-blue);
+      box-shadow: var(--shadow-glow);
+    }
+    .category-card:nth-child(2n) .category-icon {
+      color: var(--gold);
+      background: var(--gradient-gold-soft);
+      border-color: var(--line-1);
+      box-shadow: var(--shadow-glow-gold);
+    }
+    .category-kicker {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .category-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.3rem;
+      color: var(--text-1);
+    }
+    .category-card p {
+      margin: 0;
+      font-size: var(--font-sm);
+      color: var(--text-2);
+    }
+    .category-arrow {
+      margin-top: auto;
+      color: var(--text-3);
+      font-size: 0.8rem;
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+    .category-card:hover .category-arrow {
+      color: var(--lightning);
+      transform: translateY(3px);
+    }
+    .category-section {
+      scroll-margin-top: calc(var(--header-height) + var(--space-6));
+      margin-top: var(--space-10);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius-xl);
+      background: var(--gradient-panel);
+      box-shadow: var(--shadow-sm), var(--shadow-inset);
+    }
+    .category-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+    .category-section-head h2 {
+      font-family: var(--font-display);
+      font-size: var(--font-xl);
+      margin: 0;
+    }
+    .placeholder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--line-1);
+      background: var(--gradient-gold-soft);
+      color: var(--gold);
+      font-size: var(--font-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .category-section .empty-state {
+      padding: var(--space-10) var(--space-4);
+      border: 1px dashed var(--line-2);
+      border-radius: var(--radius-lg);
+    }
+    .category-section .empty-state p {
+      margin-bottom: 0;
+    }
+    @media (max-width: 640px) {
+      .category-grid { grid-template-columns: 1fr; }
+      .category-card { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header and sidebar shells: rendered consistently by assets/js/main.js -->
+  <header class="mobile-header" id="mobileHeader"></header>
+  <header class="app-header" id="appHeader"><div class="header-inner"></div></header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll"></div>
+  </aside>
+
+  <main class="app-main" id="mainContent">
+    <section id="main-content">
+      <div class="breadcrumb-section slide-up">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <a href="subjects.html">Subjects</a>
+          <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Cloud Computing</span>
+        </nav>
+        <div class="page-header">
+          <h1>Cloud Computing</h1>
+          <p class="page-subtitle">Five learning categories for the Cloud Computing section</p>
+        </div>
+      </div>
+
+      <section class="slide-up" aria-labelledby="categoriesTitle">
+        <div class="section-header" style="text-align:left; margin-bottom:var(--space-6);">
+          <span class="section-kicker">Explore</span>
+          <h2 class="section-title" id="categoriesTitle">Learning Categories</h2>
+          <p class="section-note">Choose a destination. Each section is an empty placeholder for content you will provide later.</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="#experiments" class="category-card">
+            <span class="category-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+            <span>
+              <span class="category-kicker">Category</span>
+              <h3>Experiments</h3>
+              <p>Hands-on cloud experiments will be added here.</p>
+            </span>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Open placeholder</span>
+          </a>
+
+          <a href="#modules" class="category-card">
+            <span class="category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span>
+              <span class="category-kicker">Category</span>
+              <h3>Modules</h3>
+              <p>Structured modules and lessons will be added here.</p>
+            </span>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Open placeholder</span>
+          </a>
+
+          <a href="#tools" class="category-card">
+            <span class="category-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+            <span>
+              <span class="category-kicker">Category</span>
+              <h3>Tools</h3>
+              <p>Cloud tools and setup guides will be added here.</p>
+            </span>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Open placeholder</span>
+          </a>
+
+          <a href="#resources" class="category-card">
+            <span class="category-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span>
+            <span>
+              <span class="category-kicker">Category</span>
+              <h3>Resources</h3>
+              <p>Notes, PDFs and reference material will be added here.</p>
+            </span>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Open placeholder</span>
+          </a>
+
+          <a href="#projects" class="category-card">
+            <span class="category-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+            <span>
+              <span class="category-kicker">Category</span>
+              <h3>Projects</h3>
+              <p>Cloud Computing projects will be added here.</p>
+            </span>
+            <span class="category-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Open placeholder</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="experiments" class="category-section">
+        <div class="category-section-head">
+          <h2>Experiments</h2>
+          <span class="placeholder-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Placeholder</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+          <h3>No experiments added yet</h3>
+          <p>This space is reserved for Cloud Computing experiments. No experiment content has been added.</p>
+        </div>
+      </section>
+
+      <section id="modules" class="category-section">
+        <div class="category-section-head">
+          <h2>Modules</h2>
+          <span class="placeholder-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Placeholder</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+          <h3>No modules added yet</h3>
+          <p>This space is reserved for Cloud Computing modules and lessons. No module content has been added.</p>
+        </div>
+      </section>
+
+      <section id="tools" class="category-section">
+        <div class="category-section-head">
+          <h2>Tools</h2>
+          <span class="placeholder-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Placeholder</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+          <h3>No tools added yet</h3>
+          <p>This space is reserved for Cloud Computing tools. No tools or external links have been added.</p>
+        </div>
+      </section>
+
+      <section id="resources" class="category-section">
+        <div class="category-section-head">
+          <h2>Resources</h2>
+          <span class="placeholder-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Placeholder</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
+          <h3>No resources added yet</h3>
+          <p>This space is reserved for notes, PDFs, videos and reference material. No resources have been added.</p>
+        </div>
+      </section>
+
+      <section id="projects" class="category-section">
+        <div class="category-section-head">
+          <h2>Projects</h2>
+          <span class="placeholder-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Placeholder</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+          <h3>No projects added yet</h3>
+          <p>This space is reserved for Cloud Computing projects. No project content has been added.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const loginBtn = document.getElementById("loginBtn");
+      const userAvatar = document.getElementById("userAvatar");
+      if (!loginBtn || !userAvatar) return;
+      if (localStorage.getItem("dl-logged-in") === "true") {
+        loginBtn.style.display = "none";
+        userAvatar.style.display = "flex";
+        userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
+      } else {
+        loginBtn.addEventListener("click", () => {
+          const name = prompt("Enter your name to login:");
+          if (name) {
+            localStorage.setItem("dl-logged-in", "true");
+            localStorage.setItem("dl-user-name", name);
+            localStorage.setItem("dl-role", "student");
+            location.reload();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

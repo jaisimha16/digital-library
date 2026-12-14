@@ -110,6 +110,9 @@
       border-radius: var(--radius-full);
       background: rgba(7, 11, 20, 0.35);
     }
+    [data-theme="light"] .subject-row .subject-meta {
+      background: rgba(255, 255, 255, 0.72);
+    }
     .subject-row .action-btn {
       margin-top: auto;
       display: inline-flex;
@@ -127,6 +130,9 @@
     .subject-row.lab .action-btn {
       background: var(--gradient-lightning);
       color: var(--midnight);
+    }
+    [data-theme="light"] .subject-row.lab .action-btn {
+      color: #FFFFFF;
     }
     .subject-row .action-btn:hover {
       transform: translateX(3px);
@@ -289,7 +295,7 @@
         {
           name: "Cloud Computing",
           icon: "fa-solid fa-cloud",
-          href: "index.html#explore",
+          href: "cloud.html",
           external: false,
           lab: false,
           badge: "Core Subject",

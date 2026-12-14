@@ -671,6 +671,27 @@
   line-height: 1.6;
 }
 
+[data-theme="light"] .code-block {
+  background: #F8F5EE;
+  border-color: var(--line-2);
+}
+
+[data-theme="light"] .code-header {
+  background: #F1EBDD;
+}
+
+[data-theme="light"] .code-content {
+  color: #1B2638;
+}
+
+[data-theme="light"] .output-content {
+  background: #F8F5EE;
+}
+
+[data-theme="light"] .modal-overlay {
+  background: rgba(8, 18, 38, 0.45);
+}
+
 /* ===== Download section ===== */
 .download-section {
   background: var(--surface-2);

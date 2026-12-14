@@ -172,6 +172,9 @@
       justify-content: center;
       padding: var(--space-6);
     }
+    [data-theme="light"] .video-player-wrap {
+      background: var(--surface-2);
+    }
     .video-placeholder {
       text-align: center;
       color: var(--color-text-secondary);
@@ -180,6 +183,11 @@
       font-size: 4rem;
       margin-bottom: var(--space-4);
       opacity: 0.5;
+    }
+    @media (max-width: 640px) {
+      .videos-toolbar { flex-direction: column; align-items: stretch; }
+      .videos-toolbar > div { width: 100%; }
+      .videos-toolbar .btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -293,8 +301,8 @@
       </div>
 
       <div class="videos-toolbar slide-up">
-        <div style="display:flex; align-items:center; gap:var(--space-2);">
-          <input type="text" class="input" style="width:280px;" placeholder="Search videos..." />
+        <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap; min-width:0; max-width:100%;">
+          <input type="text" class="input" style="width:min(280px,100%); flex:1 1 160px; min-width:0;" placeholder="Search videos..." />
           <button class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
         </div>
       </div>

@@ -129,6 +129,8 @@
     .close-modal:hover { background: var(--color-hover-bg); color: var(--color-text-primary); border-color: var(--color-border-violet); }
     @media (max-width: 640px) {
       .labs-toolbar { flex-direction: column; align-items: stretch; }
+      .labs-toolbar > div { width: 100%; }
+      .labs-toolbar .btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -242,8 +244,8 @@
       </div>
 
       <div class="labs-toolbar slide-up">
-        <div style="display:flex; align-items:center; gap:var(--space-2);">
-          <input type="text" class="input" style="width:280px;" placeholder="Search experiments..." />
+        <div style="display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap; min-width:0; max-width:100%;">
+          <input type="text" class="input" style="width:min(280px,100%); flex:1 1 160px; min-width:0;" placeholder="Search experiments..." />
           <button class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
         </div>
       </div>

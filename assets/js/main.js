@@ -111,15 +111,15 @@
 
   function logoMarkup(size) {
     const s = size || 36;
-    return '<span class="logo-icon"><img src="assets/images/logo.svg" alt="Digital Laboratory logo" width="' + s + '" height="' + s + '"></span>';
+    return '<span class="logo-icon"><img src="assets/images/logo.svg" alt="Digital Library logo" width="' + s + '" height="' + s + '"></span>';
   }
 
   function brandMarkup(compact) {
     return (
-      '<a href="index.html" class="brand" aria-label="Digital Laboratory home">' +
+      '<a href="index.html" class="brand" aria-label="Digital Library home">' +
         logoMarkup(compact ? 30 : 36) +
         '<span class="brand-text">' +
-          '<span class="logo-text">Digital <em>Laboratory</em></span>' +
+          '<span class="logo-text">Digital <em>Library</em></span>' +
           (compact ? "" : '<span class="brand-tagline">Knowledge Without Limits</span>') +
         "</span>" +
       "</a>"
