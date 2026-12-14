@@ -84,6 +84,30 @@
       color: var(--color-text-muted);
       font-size: var(--font-sm);
     }
+    .demo-role-select {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      transition: all var(--transition-fast);
+    }
+    .demo-role-select:focus {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+    .login-notice {
+      display: none;
+      background: var(--color-warning-bg);
+      color: var(--color-warning);
+      border: 1px solid var(--color-warning);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--font-sm);
+      margin-bottom: var(--space-4);
+    }
     .form-options {
       display: flex;
       justify-content: space-between;
@@ -151,6 +175,8 @@
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="mobile-header" id="mobileHeader">
     <div class="mobile-brand">
       <div class="logo-icon">
@@ -184,25 +210,16 @@
     <div class="auth-card slide-up">
       <div class="auth-header">
         <div class="auth-brand">
-          <div class="logo-icon" style="width:28px;height:28px;">
-            <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
-              <defs>
-                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8B5CF6" />
-                  <stop offset="100%" stop-color="#06B6D4" />
-                </linearGradient>
-              </defs>
-              <path d="M12 8L2 20l10-12 10 12-10-12z" />
-              <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
-              <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
-              <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
-            </svg>
+          <div class="logo-icon" style="width:30px;height:30px;">
+            <img src="assets/images/logo.svg" alt="Digital Library logo" width="30" height="30" />
           </div>
-          <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
+          <div class="logo-text">Digital<em>Library</em></div>
         </div>
         <h2>Welcome Back</h2>
         <p>Sign in to access your learning resources</p>
       </div>
+
+      <div class="login-notice" id="loginNotice" role="status"></div>
 
       <form id="loginForm" novalidate>
         <div class="form-group">
@@ -218,6 +235,16 @@
             <i class="fa-solid fa-lock"></i>
             <input type="password" id="password" placeholder="••••••••" required />
           </div>
+        </div>
+        <div class="form-group">
+          <label for="demoRole">Demo role</label>
+          <select id="demoRole" class="demo-role-select">
+            <option value="student">Student</option>
+            <option value="admin">Admin (demo)</option>
+          </select>
+          <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin-top:var(--space-2);">
+            Demo only: the role is stored in localStorage and is not secure authentication.
+          </p>
         </div>
         <div class="form-options">
           <label style="display:flex; align-items:center; gap:var(--space-2); cursor:pointer; margin:0; font-weight:500; color:var(--color-text-secondary);">
@@ -244,15 +271,38 @@
     (function () {
       const themeToggle = document.getElementById("mobileThemeToggle") || document.getElementById("desktopThemeToggle");
       const loginForm = document.getElementById("loginForm");
+      const roleSelect = document.getElementById("demoRole");
+      const loginNotice = document.getElementById("loginNotice");
+      const params = new URLSearchParams(location.search);
+
+      /* Demo-only role routing. localStorage is NOT secure authentication. */
+      if (params.get("next") === "admin") {
+        if (roleSelect) roleSelect.value = "admin";
+        if (loginNotice && params.get("denied") === "1") {
+          loginNotice.textContent = "The Admin dashboard needs the Admin (demo) role. Choose it below and sign in.";
+          loginNotice.style.display = "block";
+        }
+      }
 
       loginForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const email = document.getElementById("email").value;
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) {
+          if (typeof showToast === "function") showToast("Enter a valid email and password", "error");
+          return;
+        }
         const name = email.split("@")[0];
+        const role = roleSelect ? roleSelect.value : "student";
         localStorage.setItem("dl-logged-in", "true");
         localStorage.setItem("dl-user-name", name);
         localStorage.setItem("dl-user-email", email);
-        location.href = "index.html";
+        localStorage.setItem("dl-role", role);
+        if (role === "admin" && params.get("next") === "admin") {
+          location.href = "admin.html";
+        } else {
+          location.href = "index.html";
+        }
       });
     })();
   </script>

@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Digital Library">
   <defs>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#06B6D4" />
+    <linearGradient id="fGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4DEA4"/>
+      <stop offset="45%" stop-color="#D6AD60"/>
+      <stop offset="100%" stop-color="#9A7433"/>
+    </linearGradient>
+    <linearGradient id="fBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7F4FF"/>
+      <stop offset="50%" stop-color="#36BDF8"/>
+      <stop offset="100%" stop-color="#1D6FA8"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="8" fill="#030712" />
-  <path d="M12 8L2 20l10-12 10 12-10-12z" stroke="url(#logoGrad)" stroke-width="2.5" fill="none" />
-  <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
-  <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
-  <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
+  <rect width="32" height="32" rx="7" fill="#070B14"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="url(#fGold)" stroke-opacity=".35"/>
+  <ellipse cx="16" cy="17" rx="13" ry="5.5" fill="none" stroke="url(#fBolt)" stroke-width=".8" stroke-opacity=".4" transform="rotate(-20 16 17)"/>
+  <path d="M5 20c3.7-2.2 7.3-2.2 11-.5 3.7-1.7 7.3-1.7 11 .5" fill="none" stroke="url(#fGold)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M5 20v4c3.7-2 7.3-2 11 .3 3.7-2.3 7.3-2.3 11-.3v-4" fill="none" stroke="url(#fGold)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18 4l-6 11h3.5l-1.5 7 8-11H18l1.5-7z" fill="url(#fBolt)" stroke="#070B14" stroke-width=".4" stroke-linejoin="round"/>
 </svg>

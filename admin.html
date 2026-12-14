@@ -132,6 +132,10 @@
       gap: var(--space-3);
       margin-top: var(--space-4);
     }
+    .field-invalid {
+      border-color: var(--color-error) !important;
+      box-shadow: 0 0 0 3px var(--color-error-bg) !important;
+    }
     .empty-admin {
       text-align: center;
       padding: var(--space-12);
@@ -254,25 +258,18 @@
         <div class="page-header">
           <h1>Admin Panel</h1>
           <p class="page-subtitle">Manage departments, subjects, resources, users, and announcements</p>
+          <p style="font-size:var(--font-xs); color:var(--color-warning); margin-top:var(--space-2);">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Demo access only: the admin role is checked in this browser with localStorage. This is not production authentication.
+          </p>
         </div>
       </div>
 
       <div class="admin-wrap">
         <aside class="admin-sidebar-card">
           <div class="admin-brand">
-            <div class="logo-icon" style="width:28px;height:28px;">
-              <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
-                <defs>
-                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#8B5CF6" />
-                    <stop offset="100%" stop-color="#06B6D4" />
-                  </linearGradient>
-                </defs>
-                <path d="M12 8L2 20l10-12 10 12-10-12z" />
-                <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
-                <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
-                <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
-              </svg>
+            <div class="logo-icon" style="width:30px;height:30px;">
+              <img src="assets/images/logo.svg" alt="Digital Library logo" width="30" height="30" />
             </div>
             <div class="logo-text">Admin</div>
           </div>
@@ -374,12 +371,12 @@
               <h3 style="margin-bottom:var(--space-4);">Manage Departments</h3>
               <form id="deptForm">
                 <div class="form-group">
-                  <label>Department Name</label>
-                  <input type="text" placeholder="e.g., Information Technology" />
+                  <label for="deptName">Department Name</label>
+                  <input type="text" id="deptName" placeholder="e.g., Information Technology" />
                 </div>
                 <div class="form-group">
-                  <label>Department Code</label>
-                  <input type="text" placeholder="e.g., IT" />
+                  <label for="deptCode">Department Code</label>
+                  <input type="text" id="deptCode" placeholder="e.g., IT" />
                 </div>
                 <div class="btn-row">
                   <button type="submit" class="btn btn-primary">Add Department</button>
@@ -417,20 +414,20 @@
               <h3 style="margin-bottom:var(--space-4);">Add Subject</h3>
               <form id="subjForm">
                 <div class="form-group">
-                  <label>Department</label>
-                  <select><option>Computer Science & Engineering</option></select>
+                  <label for="subjDept">Department</label>
+                  <select id="subjDept"><option>Computer Science & Engineering</option></select>
                 </div>
                 <div class="form-group">
-                  <label>Semester</label>
-                  <select><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
+                  <label for="subjSemester">Semester</label>
+                  <select id="subjSemester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
                 </div>
                 <div class="form-group">
-                  <label>Subject Name</label>
-                  <input type="text" placeholder="e.g., Data Science" />
+                  <label for="subjName">Subject Name</label>
+                  <input type="text" id="subjName" placeholder="e.g., Data Science" />
                 </div>
                 <div class="form-group">
-                  <label>Subject Code</label>
-                  <input type="text" placeholder="e.g., CS301" />
+                  <label for="subjCode">Subject Code</label>
+                  <input type="text" id="subjCode" placeholder="e.g., CS301" />
                 </div>
                 <div class="btn-row">
                   <button type="submit" class="btn btn-primary">Add Subject</button>
@@ -454,12 +451,12 @@
               <h3 style="margin-bottom:var(--space-4);">Upload Resource</h3>
               <form id="resForm">
                 <div class="form-group">
-                  <label>Resource Title</label>
-                  <input type="text" placeholder="e.g., Python Lecture Notes" />
+                  <label for="resTitle">Resource Title</label>
+                  <input type="text" id="resTitle" placeholder="e.g., Python Lecture Notes" />
                 </div>
                 <div class="form-group">
-                  <label>Category</label>
-                  <select>
+                  <label for="resCategory">Category</label>
+                  <select id="resCategory">
                     <option>Lecture Notes</option>
                     <option>Handwritten Notes</option>
                     <option>Previous Year Papers</option>
@@ -470,16 +467,17 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label>Subject</label>
-                  <select><option>Select Subject</option></select>
+                  <label for="resSubject">Subject</label>
+                  <select id="resSubject"><option value="">Select Subject</option></select>
                 </div>
                 <div class="form-group">
-                  <label>File Upload</label>
-                  <input type="file" />
+                  <label for="resFile">File Upload</label>
+                  <input type="file" id="resFile" />
                   <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin-top:var(--space-2);">Supported: PDF, MP4, DOC. Max 50MB.</p>
                 </div>
                 <div class="btn-row">
                   <button type="submit" class="btn btn-primary">Upload Resource</button>
+                  <button type="button" class="btn btn-ghost">Clear</button>
                 </div>
               </form>
             </div>
@@ -521,12 +519,12 @@
               <h3 style="margin-bottom:var(--space-4);">Create Announcement</h3>
               <form id="annForm">
                 <div class="form-group">
-                  <label>Title</label>
-                  <input type="text" placeholder="e.g., New AI Module Added" />
+                  <label for="annTitle">Title</label>
+                  <input type="text" id="annTitle" placeholder="e.g., New AI Module Added" />
                 </div>
                 <div class="form-group">
-                  <label>Message</label>
-                  <textarea placeholder="Announcement details..." rows="3"></textarea>
+                  <label for="annMessage">Message</label>
+                  <textarea id="annMessage" placeholder="Announcement details..." rows="3"></textarea>
                 </div>
                 <div class="btn-row">
                   <button type="submit" class="btn btn-primary">Publish</button>
@@ -542,18 +540,26 @@
               <div class="setting-card">
                 <h4>General</h4>
                 <div class="form-group">
-                  <label>Site Name</label>
-                  <input type="text" value="Digital Library" />
+                  <label for="settingSiteName">Site Name</label>
+                  <input type="text" id="settingSiteName" value="Digital Library" />
                 </div>
                 <div class="form-group">
-                  <label>Tagline</label>
-                  <input type="text" value="Knowledge Without Limits" />
+                  <label for="settingTagline">Tagline</label>
+                  <input type="text" id="settingTagline" value="Knowledge Without Limits" />
                 </div>
                 <div class="form-group">
-                  <label>Default Theme</label>
-                  <select><option>Light</option><option>Dark</option><option>System</option></select>
+                  <label for="settingDefaultTheme">Default Theme</label>
+                  <select id="settingDefaultTheme">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="system">System</option>
+                  </select>
                 </div>
-                <button type="button" class="btn btn-primary" style="margin-top:var(--space-4);">Save Settings</button>
+                <button type="button" class="btn btn-primary" id="settingsSave" style="margin-top:var(--space-4);">Save Settings</button>
+                <p id="settingsPreview" style="font-size:var(--font-xs); color:var(--color-text-muted); margin-top:var(--space-3);"></p>
+                <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin-top:var(--space-2);">
+                  Settings are stored in this browser with localStorage. This is a front-end demo, not a server-side configuration.
+                </p>
               </div>
             </div>
           </div>
@@ -565,8 +571,17 @@
   <script src="assets/js/main.js"></script>
   <script>
     (function () {
-      if (localStorage.getItem("dl-logged-in") !== "true") {
-        location.href = "login.html";
+      /* ------------------------------------------------------------------
+         DEMO-ONLY ACCESS GATE
+         localStorage is user-editable, so this is NOT authentication.
+         It only demonstrates role-aware routing for the front-end demo.
+         A real deployment must verify the session and the admin role on
+         the server before serving admin data or accepting admin actions.
+         ------------------------------------------------------------------ */
+      const loggedIn = localStorage.getItem("dl-logged-in") === "true";
+      const role = localStorage.getItem("dl-role") || "student";
+      if (!loggedIn || role !== "admin") {
+        location.replace("login.html?next=admin" + (loggedIn ? "&denied=1" : ""));
         return;
       }
 
@@ -576,29 +591,250 @@
       userAvatar.style.display = "flex";
       userAvatar.querySelector("span").textContent = (localStorage.getItem("dl-user-name") || "U").charAt(0).toUpperCase();
 
-      const tabs = document.querySelectorAll(".admin-tab");
+      /* Admin section navigation. The markup uses .admin-nav-item. */
+      const navItems = document.querySelectorAll(".admin-nav-item");
       const panels = document.querySelectorAll(".admin-panel");
-      tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-          const target = tab.getAttribute("data-target");
-          tabs.forEach(t => t.classList.remove("active"));
-          panels.forEach(p => p.classList.remove("active"));
-          tab.classList.add("active");
-          document.getElementById(target).classList.add("active");
+
+      function openPanel(targetId, navItem) {
+        const panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        navItems.forEach(n => n.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        if (navItem) navItem.classList.add("active");
+        panel.classList.add("active");
+      }
+
+      navItems.forEach(item => {
+        item.setAttribute("role", "button");
+        item.setAttribute("tabindex", "0");
+        item.addEventListener("click", () => openPanel(item.getAttribute("data-target"), item));
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPanel(item.getAttribute("data-target"), item);
+          }
         });
       });
 
-      const forms = ["deptForm", "subjForm", "resForm", "annForm"];
-      forms.forEach(id => {
-        const form = document.getElementById(id);
-        if (form) {
-          form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (typeof showToast === "function") showToast("Changes saved successfully (demo mode)", "success");
-            form.reset();
-          });
+      /* Keep deep links such as admin.html#tab-users working. */
+      const hashTarget = location.hash.slice(1);
+      if (hashTarget) {
+        const deepLink = Array.prototype.find.call(navItems, n => n.getAttribute("data-target") === hashTarget);
+        if (deepLink) openPanel(hashTarget, deepLink);
+      }
+
+      const toast = (message, type) => {
+        if (typeof showToast === "function") showToast(message, type || "info");
+      };
+
+      function clearInvalid(form) {
+        if (!form) return;
+        form.querySelectorAll(".field-invalid").forEach(el => el.classList.remove("field-invalid"));
+      }
+
+      function fail(message, fields) {
+        fields = (fields || []).filter(Boolean);
+        fields.forEach(f => f.classList.add("field-invalid"));
+        toast(message, "error");
+        if (fields[0]) fields[0].focus();
+      }
+
+      function valueOf(el) {
+        return el ? String(el.value || "").trim() : "";
+      }
+
+      /* ------------------------------------------------------------------
+         SETTINGS
+         Stored with the existing dl-* localStorage convention. The theme
+         setting always uses the existing dl-theme key so the rest of the
+         site stays in sync.
+         ------------------------------------------------------------------ */
+      const SETTINGS = { siteName: "dl-site-name", tagline: "dl-site-tagline", theme: "dl-theme" };
+      const VALID_THEMES = ["light", "dark", "system"];
+      const siteNameInput = document.getElementById("settingSiteName");
+      const taglineInput = document.getElementById("settingTagline");
+      const themeSelect = document.getElementById("settingDefaultTheme");
+      const settingsPreview = document.getElementById("settingsPreview");
+
+      function readSetting(key, fallback) {
+        try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+      }
+
+      function renderSettingsPreview() {
+        if (!settingsPreview) return;
+        settingsPreview.textContent =
+          "Saved: " + readSetting(SETTINGS.siteName, "Digital Library") +
+          " · " + readSetting(SETTINGS.tagline, "Knowledge Without Limits") +
+          " · Theme: " + readSetting(SETTINGS.theme, "dark");
+      }
+
+      function loadSettings() {
+        if (siteNameInput) siteNameInput.value = readSetting(SETTINGS.siteName, "Digital Library");
+        if (taglineInput) taglineInput.value = readSetting(SETTINGS.tagline, "Knowledge Without Limits");
+        const theme = readSetting(SETTINGS.theme, "dark");
+        if (themeSelect) themeSelect.value = VALID_THEMES.indexOf(theme) !== -1 ? theme : "dark";
+        renderSettingsPreview();
+      }
+      loadSettings();
+
+      document.addEventListener("dl-theme-change", (e) => {
+        if (themeSelect && e.detail && VALID_THEMES.indexOf(e.detail.setting) !== -1) {
+          themeSelect.value = e.detail.setting;
         }
+        renderSettingsPreview();
       });
+      window.addEventListener("storage", (e) => {
+        if (e.key === SETTINGS.theme) loadSettings();
+      });
+
+      const settingsSave = document.getElementById("settingsSave");
+      if (settingsSave) {
+        settingsSave.addEventListener("click", () => {
+          const siteName = valueOf(siteNameInput);
+          const tagline = valueOf(taglineInput);
+          const theme = themeSelect ? themeSelect.value : "dark";
+          if (!siteName || !tagline) {
+            fail("Site name and tagline are required", [
+              !siteName ? siteNameInput : null,
+              !tagline ? taglineInput : null
+            ]);
+            return;
+          }
+          if (VALID_THEMES.indexOf(theme) === -1) {
+            fail("Choose a valid theme", [themeSelect]);
+            return;
+          }
+          try {
+            localStorage.setItem(SETTINGS.siteName, siteName);
+            localStorage.setItem(SETTINGS.tagline, tagline);
+            if (window.DLTheme) window.DLTheme.set(theme);
+            else localStorage.setItem(SETTINGS.theme, theme);
+            renderSettingsPreview();
+            toast("Settings saved", "success");
+          } catch (e) {
+            toast("Could not save settings; browser storage may be full.", "error");
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         FORMS
+         ------------------------------------------------------------------ */
+      const resSubject = document.getElementById("resSubject");
+      if (resSubject && resSubject.options.length <= 1) {
+        [
+          "Python Programming", "Java Programming", "C and C++", "Data Structures & Algorithms",
+          "Database Management Systems", "Operating Systems", "Computer Networks",
+          "AI & Machine Learning", "Big Data Analytics", "Web Development",
+          "Software Engineering", "Cyber Security", "Data Science", "Cloud Computing"
+        ].forEach(name => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          resSubject.appendChild(option);
+        });
+      }
+
+      const formHandlers = {
+        deptForm: function (form) {
+          const name = document.getElementById("deptName");
+          const code = document.getElementById("deptCode");
+          if (!valueOf(name) || !valueOf(code)) {
+            fail("Department name and code are required", [!valueOf(name) ? name : null, !valueOf(code) ? code : null]);
+            return;
+          }
+          toast("Department added (demo mode)", "success");
+          form.reset();
+        },
+        subjForm: function (form) {
+          const name = document.getElementById("subjName");
+          const code = document.getElementById("subjCode");
+          if (!valueOf(name) || !valueOf(code)) {
+            fail("Subject name and code are required", [!valueOf(name) ? name : null, !valueOf(code) ? code : null]);
+            return;
+          }
+          toast("Subject added (demo mode)", "success");
+          form.reset();
+        },
+        resForm: function (form) {
+          const title = document.getElementById("resTitle");
+          const subject = document.getElementById("resSubject");
+          const file = document.getElementById("resFile");
+          const fields = [];
+          if (!valueOf(title)) fields.push(title);
+          if (!subject || !subject.value) fields.push(subject);
+          if (fields.length) {
+            fail("Resource title and subject are required", fields);
+            return;
+          }
+          if (file && file.files && file.files[0] && file.files[0].size > 50 * 1024 * 1024) {
+            fail("The selected file is larger than 50MB", [file]);
+            return;
+          }
+          toast("Resource uploaded (demo mode)", "success");
+          form.reset();
+        },
+        annForm: function (form) {
+          const title = document.getElementById("annTitle");
+          const message = document.getElementById("annMessage");
+          if (!valueOf(title) || !valueOf(message)) {
+            fail("Announcement title and message are required", [!valueOf(title) ? title : null, !valueOf(message) ? message : null]);
+            return;
+          }
+          toast("Announcement published (demo mode)", "success");
+          form.reset();
+        }
+      };
+
+      Object.keys(formHandlers).forEach(id => {
+        const form = document.getElementById(id);
+        if (!form) return;
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearInvalid(form);
+          formHandlers[id](form);
+        });
+        form.querySelectorAll("input, select, textarea").forEach(el => {
+          el.addEventListener("input", () => el.classList.remove("field-invalid"));
+        });
+        form.querySelectorAll('button[type="button"]').forEach(btn => {
+          btn.addEventListener("click", () => {
+            form.reset();
+            clearInvalid(form);
+            toast(btn.textContent.trim().toLowerCase() === "cancel" ? "Changes discarded" : "Form cleared", "info");
+          });
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         TABLE ACTIONS (demo only, not persisted to a server)
+         ------------------------------------------------------------------ */
+      function bindRowActions(row) {
+        row.querySelectorAll(".btn-icon").forEach(btn => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = "true";
+          btn.addEventListener("click", () => {
+            const isDelete = !!btn.querySelector(".fa-trash");
+            if (isDelete) {
+              if (!window.confirm("Delete this row? This demo change is not saved to a server.")) return;
+              row.remove();
+              toast("Row deleted (demo mode)", "success");
+              return;
+            }
+            const cell = row.querySelector("td");
+            if (!cell) return;
+            const next = window.prompt("Edit value (demo mode):", cell.textContent.trim());
+            if (next === null) return;
+            if (!next.trim()) {
+              toast("Value cannot be empty", "error");
+              return;
+            }
+            cell.textContent = next.trim();
+            toast("Row updated (demo mode)", "success");
+          });
+        });
+      }
+      document.querySelectorAll(".data-table tbody tr").forEach(bindRowActions);
     })();
   </script>
 </body>

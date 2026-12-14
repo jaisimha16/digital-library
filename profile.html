@@ -141,8 +141,8 @@
       border-radius: 50%;
       transition: transform var(--transition-base);
     }
-    [data-theme="dark"] .theme-switch::after { transform: translateX(22px); }
-    [data-theme="dark"] .theme-switch { background: var(--color-primary-violet); }
+    [data-theme="light"] .theme-switch::after { transform: translateX(22px); }
+    [data-theme="light"] .theme-switch { background: var(--gold); }
     .activity-list {
       display: flex;
       flex-direction: column;
@@ -432,25 +432,16 @@
       document.getElementById("settingEmail").textContent = userEmail;
 
       const profileSwitch = document.getElementById("profileThemeSwitch");
-      const html = document.documentElement;
       profileSwitch.addEventListener("click", () => {
-        const isDark = html.hasAttribute("data-theme");
-        html.setAttribute("data-theme", isDark ? "" : "dark");
-        localStorage.setItem("dl-theme", isDark ? "light" : "dark");
-        document.querySelectorAll(".theme-toggle").forEach(t => {
-          const sun = t.querySelector(".sun-icon");
-          const moon = t.querySelector(".moon-icon");
-          if (sun && moon) {
-            if (!isDark) { sun.style.display = "none"; moon.style.display = "block"; }
-            else { sun.style.display = "block"; moon.style.display = "none"; }
-          }
-        });
+        const next = window.DLTheme && window.DLTheme.get() === "light" ? "dark" : "light";
+        if (window.DLTheme) window.DLTheme.set(next);
       });
 
       document.getElementById("btnLogout").addEventListener("click", () => {
         localStorage.removeItem("dl-logged-in");
         localStorage.removeItem("dl-user-name");
         localStorage.removeItem("dl-user-email");
+        localStorage.removeItem("dl-role");
         location.href = "login.html";
       });
     })();

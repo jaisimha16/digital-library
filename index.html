@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Library — Knowledge Without Limits</title>
-  <meta name="description" content="Comprehensive student-focused Digital Learning Library with notes, PDFs, videos, lab experiments, coding practice, and projects." />
+  <meta name="description" content="Enter the world of knowledge. A cinematic digital learning library with notes, PDFs, videos, lab experiments, coding practice and projects." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,668 +14,1431 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    /* ===== Student ID Card — Neo Knowledge ===== */
-    .student-card-section {
-      margin-bottom: var(--space-10);
-    }
+    /* =====================================================================
+       HOMEPAGE ONLY — cinematic Asgard composition
+       ===================================================================== */
 
-    .student-card {
+    /* ---------- Hero ---------- */
+    .hero {
       position: relative;
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-8);
       overflow: hidden;
+      min-height: min(76vh, 740px);
       display: flex;
       align-items: center;
-      gap: var(--space-6);
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(12px);
-      transition: all var(--transition-base);
+      margin-bottom: var(--space-12);
+      border: 1px solid var(--line-1);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(900px 480px at 82% 12%, rgba(54, 189, 248, 0.12), transparent 62%),
+        radial-gradient(760px 440px at 8% 6%, rgba(214, 173, 96, 0.11), transparent 62%),
+        linear-gradient(100deg, rgba(7, 11, 20, 0.86) 0%, rgba(7, 11, 20, 0.5) 52%, rgba(7, 11, 20, 0.14) 100%);
+      box-shadow: var(--shadow-xl), var(--shadow-inset);
     }
 
-    .student-card:hover {
-      border-color: var(--color-border-violet);
-      box-shadow: var(--shadow-glow-violet);
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(214, 173, 96, 0.16);
+      border-radius: calc(var(--radius-xl) - 6px);
+      pointer-events: none;
     }
 
-    .student-card::before {
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--lightning), transparent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-arch {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      width: min(860px, 92%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: clamp(1.25rem, 3vw, 2.75rem);
+      align-items: center;
+      width: 100%;
+      padding: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: var(--space-4);
+      color: var(--text-1);
+    }
+
+    .hero-brand img {
+      filter: drop-shadow(0 0 14px rgba(54, 189, 248, 0.35));
+    }
+
+    .hero-brand-text {
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    .hero-brand-text em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero-tagline::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+      line-height: 1.06;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-4);
+      text-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title-accent {
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-2);
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-6);
+      max-width: 44ch;
+    }
+
+    .hero-subtitle span {
+      color: var(--lightning);
+    }
+
+    .hero-search {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 560px;
+      padding: 0.45rem 0.45rem 0.45rem 1.1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--line-1);
+      background: rgba(7, 11, 20, 0.55);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 44px -22px rgba(0, 0, 0, 0.9);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .hero-search:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+
+    .hero-search > i {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .hero-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text-1);
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+    }
+
+    .hero-search input::placeholder {
+      color: var(--text-3);
+    }
+
+    .hero-search-btn {
+      flex-shrink: 0;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-full);
+      background: var(--gradient-gold);
+      color: #1A1206;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .hero-search-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -10px rgba(214, 173, 96, 0.7);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+    }
+
+    .hero-btn {
+      padding: 0.8rem 1.35rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-btn-outline {
+      background: rgba(54, 189, 248, 0.08);
+      border: 1px solid var(--line-blue);
+      color: var(--lightning);
+      box-shadow: 0 0 24px -10px rgba(54, 189, 248, 0.5);
+    }
+
+    .hero-btn-outline:hover {
+      background: rgba(54, 189, 248, 0.16);
+      color: var(--text-1);
+      border-color: var(--lightning);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Student ID card ---------- */
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      justify-self: end;
+      padding: 1px;
+      border-radius: calc(var(--radius-lg) + 2px);
+      background: linear-gradient(150deg, rgba(214, 173, 96, 0.75), rgba(54, 189, 248, 0.4) 45%, rgba(214, 173, 96, 0.14));
+      box-shadow: 0 34px 90px -30px rgba(0, 0, 0, 0.95);
+    }
+
+    .id-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      background:
+        radial-gradient(420px 220px at 88% -10%, rgba(54, 189, 248, 0.16), transparent 62%),
+        radial-gradient(360px 200px at 0% 112%, rgba(214, 173, 96, 0.13), transparent 60%),
+        linear-gradient(165deg, rgba(16, 24, 39, 0.94), rgba(7, 11, 20, 0.97));
+    }
+
+    .id-card::after {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--color-primary-violet), var(--color-neon-purple), var(--color-cyan-accent));
-      z-index: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--lightning), transparent);
+      opacity: 0.8;
     }
 
-    .student-badge {
-      position: absolute;
-      top: var(--space-4);
-      right: var(--space-4);
-      padding: 0.375rem 0.75rem;
-      background: var(--color-violet-glow);
-      color: var(--color-primary-violet);
-      border: 1px solid var(--color-border-violet);
-      border-radius: var(--radius-full);
-      font-size: var(--font-xs);
+    .id-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .id-badge {
+      font-size: 0.6rem;
       font-weight: 700;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      z-index: 2;
+      color: var(--gold);
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line-1);
+      border-radius: var(--radius-full);
+      background: rgba(214, 173, 96, 0.08);
     }
 
-    .student-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
-      color: #fff;
+    .id-uni {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      text-align: right;
+    }
+
+    .id-body {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .id-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
       font-weight: 700;
-      flex-shrink: 0;
-      border: 1px solid var(--color-border-violet);
-      box-shadow: var(--shadow-glow-violet);
-      z-index: 2;
+      color: #1A1206;
+      background: var(--gradient-gold);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 28px rgba(214, 173, 96, 0.35);
+      overflow: hidden;
     }
 
-    .student-info {
-      flex: 1;
-      z-index: 2;
+    .id-avatar[hidden] { display: none; }
+    .id-photo-img { object-fit: cover; color: transparent; }
+
+    .id-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+      color: var(--text-1);
     }
 
-    .student-info h2 {
-      font-size: var(--font-2xl);
-      margin-bottom: var(--space-1);
-      letter-spacing: -0.02em;
+    .id-roll {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--lightning);
+      overflow-wrap: anywhere;
     }
 
-    .student-info p {
-      font-size: var(--font-xs);
-      font-weight: 700;
-      color: var(--color-primary-violet);
-      margin-bottom: var(--space-4);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .student-details {
+    .id-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: var(--space-4);
-      margin-bottom: var(--space-4);
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem 0.9rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line-2);
+      margin: 0;
     }
 
-    .detail-item {
+    .id-meta dt {
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 0.15rem;
+    }
+
+    .id-meta dd {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin: 0;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .id-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+      padding: 0.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-1);
+      background: rgba(214, 173, 96, 0.07);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition-fast);
+    }
+
+    .id-foot:hover {
+      background: rgba(214, 173, 96, 0.14);
+      border-color: var(--line-strong);
+      color: var(--gold-soft);
+    }
+
+    /* ---------- Sections ---------- */
+    .home-section {
+      position: relative;
+      margin-top: var(--space-16);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      letter-spacing: 0.02em;
+      color: var(--text-1);
+      margin: 0;
+    }
+
+    .section-note {
+      color: var(--text-3);
+      font-size: 0.82rem;
+      margin: 0.3rem 0 0;
+    }
+
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lightning);
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid var(--line-blue);
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .section-link:hover {
+      color: var(--gold);
+      border-color: var(--line-strong);
+    }
+
+    /* ---------- Quick access ---------- */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .quick-grid .quick-card {
+      position: relative;
+      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+      will-change: transform;
+    }
+
+    .quick-grid .quick-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(300px 160px at 80% 0%, rgba(54, 189, 248, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      pointer-events: none;
+    }
+
+    .quick-grid .quick-card:hover::after {
+      opacity: 1;
+    }
+
+    /* ---------- Statistics ---------- */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line-2);
+      border: 1px solid var(--line-1);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: var(--space-10);
+    }
+
+    .home-stat {
       display: flex;
       flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .detail-label {
-      font-size: var(--font-xs);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-text-muted);
-    }
-
-    .detail-value {
-      font-size: var(--font-sm);
-      font-weight: 600;
-      color: var(--color-text-primary);
-    }
-
-    .student-btn {
-      display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
-      padding: 0.625rem 1.25rem;
-      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-md);
-      font-weight: 600;
-      font-size: var(--font-sm);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      text-decoration: none;
+      gap: 0.25rem;
+      padding: clamp(1.1rem, 2.4vw, 1.7rem) 1rem;
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.9), rgba(7, 11, 20, 0.92));
+      text-align: center;
+      transition: background var(--transition-base);
     }
 
-    .student-btn:hover {
-      box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
-      transform: translateY(-1px);
+    .home-stat:hover {
+      background: linear-gradient(180deg, rgba(20, 30, 48, 0.95), rgba(9, 14, 26, 0.95));
     }
 
-    /* ===== Quick Access Cards — Compact ===== */
-    .quick-access-title {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      margin-bottom: var(--space-6);
-      font-size: var(--font-xl);
+    .home-stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      line-height: 1;
     }
 
-    .quick-access-title svg {
-      color: var(--color-primary-violet);
+    .home-stat-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-3);
     }
 
-    .quick-card {
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      display: flex;
-      align-items: center;
+    /* ---------- Content grids ---------- */
+    .home-subject-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-4);
-      transition: all var(--transition-base);
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
     }
 
-    .quick-card:hover {
+    .home-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .home-announce-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .announcement-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-2);
+      background: var(--gradient-panel);
+      transition: border-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .announcement-card:hover {
+      border-color: var(--line-1);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--color-border-violet);
     }
 
-    .quick-card:active {
-      transform: translateY(0);
-    }
-
-    .quick-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
-      background: var(--color-bg-tertiary);
+    .announcement-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-primary-violet);
-      font-size: 1.25rem;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-glow-violet);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-1);
+      background: rgba(214, 173, 96, 0.09);
+      color: var(--gold);
     }
 
-    .quick-icon.cyan {
-      color: var(--color-cyan-accent);
-      box-shadow: var(--shadow-glow-cyan);
+    .announcement-content h4 {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 0.25rem;
+      line-height: 1.35;
     }
 
-    .quick-category {
-      font-size: var(--font-xs);
+    .announcement-content p {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      margin-bottom: 0.4rem;
+    }
+
+    .announcement-time {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-0_5);
+      color: var(--text-3);
+    }
+
+    /* ---------- Search filtering ---------- */
+    .is-filtered {
+      display: none !important;
+    }
+
+    .search-empty {
+      display: none;
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--text-2);
+      border: 1px dashed var(--line-2);
+      border-radius: var(--radius-lg);
+      font-size: 0.9rem;
+    }
+
+    body.searching .search-empty {
       display: block;
     }
 
-    .quick-card h3 {
-      font-size: var(--font-base);
-      font-weight: 600;
-      color: var(--color-text-primary);
-      margin-bottom: var(--space-1);
+    /* ---------- Footer ---------- */
+    .app-footer {
+      margin-top: var(--space-16);
+      position: relative;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.2), rgba(7, 11, 20, 0.85));
     }
 
-    .quick-card p {
-      font-size: var(--font-xs);
-      color: var(--color-text-secondary);
-      margin: 0;
+    .app-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--lightning), transparent);
+      opacity: 0.45;
     }
 
-    .quick-arrow {
-      margin-left: auto;
-      color: var(--color-text-muted);
-      transition: transform var(--transition-fast);
+    .footer-brand .logo-text {
+      font-family: var(--font-display);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
 
-    .quick-card:hover .quick-arrow {
-      transform: translateX(4px);
-      color: var(--color-primary-violet);
+    .footer-tagline {
+      font-style: italic;
+      letter-spacing: 0.04em;
     }
 
-    /* ===== Compact Search Section ===== */
-    .search-section {
-      margin-bottom: var(--space-10);
-    }
-
-    .search-card {
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(12px);
-    }
-
-    .search-header {
-      margin-bottom: var(--space-4);
-    }
-
-    .search-header h3 {
-      font-size: var(--font-lg);
-      margin-bottom: var(--space-1);
-    }
-
-    .search-header p {
-      font-size: var(--font-sm);
-      color: var(--color-text-secondary);
-      margin: 0;
-    }
-
-    .search-bar {
+    .footer-socials {
       display: flex;
-      gap: var(--space-2);
+      gap: 0.6rem;
     }
 
-    .search-bar .input {
-      flex: 1;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-md);
-      background: var(--color-bg-tertiary);
-    }
-
-    .search-bar button {
-      padding: 0.75rem 1.25rem;
-      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-md);
-      font-weight: 600;
-      cursor: pointer;
+    .footer-socials a {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--line-2);
+      color: var(--text-2);
       transition: all var(--transition-fast);
     }
 
-    .search-bar button:hover {
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    .footer-socials a:hover {
+      color: var(--gold);
+      border-color: var(--line-1);
+      transform: translateY(-2px);
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-      .student-card {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-        padding: var(--space-6);
+    /* ---------- Reveal on scroll ---------- */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ---------- Original-premium Student ID Card, Asgard theme ---------- */
+    .hero-card { max-width: 412px; min-width: 0; }
+
+    .id-card {
+      overflow: hidden;
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 0;
+      background: linear-gradient(165deg, rgba(17, 27, 48, 0.97), rgba(11, 18, 32, 0.98));
+      box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(54, 189, 248, 0.1);
+      backdrop-filter: blur(20px);
+      font-family: var(--font-body);
+    }
+
+    .id-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      color: var(--electric-white);
+      background: linear-gradient(120deg, rgba(13, 20, 38, 0.98), rgba(16, 27, 49, 0.98) 55%, rgba(18, 42, 63, 0.98));
+      border-bottom: 1px solid rgba(54, 189, 248, 0.22);
+      box-shadow: inset 0 1px 0 rgba(54, 189, 248, 0.1), 0 8px 22px -18px rgba(54, 189, 248, 0.55);
+      margin: 0;
+      position: relative;
+    }
+
+    .id-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(54, 189, 248, 0.55), rgba(214, 173, 96, 0.45), transparent);
+    }
+
+    .id-head-txt {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .id-head-txt b { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.3px; color: var(--electric-white); }
+    .id-head-txt span { font-size: 9.5px; opacity: 0.85; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
+
+    .id-edit-btn,
+    .id-delete-btn {
+      flex: none;
+      font: 600 10.5px/1 var(--font-body);
+      letter-spacing: 0.3px;
+      color: var(--electric-white);
+      cursor: pointer;
+      border-radius: var(--radius-full);
+      padding: 5px 9px;
+      transition: all var(--transition-fast);
+    }
+
+    .id-edit-btn { margin-left: auto; background: rgba(54, 189, 248, 0.12); border: 1px solid rgba(54, 189, 248, 0.4); }
+    .id-edit-btn:hover { background: var(--lightning); color: var(--midnight); transform: translateY(-1px); }
+    .id-delete-btn { background: rgba(220, 90, 70, 0.12); border: 1px solid rgba(220, 90, 70, 0.45); color: #FFB4A6; }
+    .id-delete-btn:hover { background: rgba(220, 90, 70, 0.3); color: var(--electric-white); transform: translateY(-1px); }
+    .id-edit-btn[hidden], .id-delete-btn[hidden], .id-actions[hidden], .id-photo[hidden] { display: none; }
+
+    .id-body {
+      padding: 14px 16px 6px;
+      display: block;
+      margin: 0;
+      gap: 0;
+    }
+
+    .id-photo {
+      width: 108px;
+      height: 124px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(54, 189, 248, 0.55);
+      background: linear-gradient(160deg, rgba(23, 35, 59, 1), rgba(13, 20, 38, 1));
+      box-shadow: 0 8px 20px rgba(54, 189, 248, 0.18);
+      padding: 0;
+      display: block;
+      cursor: pointer;
+    }
+
+    .id-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1.5px rgba(234, 246, 255, 0.3);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .id-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 12px var(--font-body);
+      color: var(--electric-white);
+      background: rgba(4, 12, 24, 0.76);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      border-radius: 11px;
+    }
+    .id-card.editing .id-photo .photo-overlay,
+    .id-photo:hover .photo-overlay,
+    .id-photo:focus-visible .photo-overlay { opacity: 1; }
+
+    .id-fields { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .id-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      font-size: 11.5px;
+      line-height: 1.38;
+      min-width: 0;
+    }
+    .id-row dt { font-size: 10.5px; font-weight: 600; color: var(--text-2); letter-spacing: 0.15px; white-space: normal; overflow-wrap: anywhere; }
+    .id-row dt label { cursor: text; }
+    .id-row dd { margin: 0; color: var(--electric-white); font-weight: 500; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .id-input {
+      width: 100%;
+      font: 500 11.5px/1.35 var(--font-body);
+      color: var(--electric-white);
+      padding: 5px 7px;
+      border: 1px solid rgba(54, 189, 248, 0.28);
+      border-radius: 7px;
+      background: rgba(4, 10, 20, 0.9);
+      transition: all var(--transition-fast);
+    }
+    .id-input:focus { outline: none; border-color: var(--lightning); background: var(--navy); box-shadow: 0 0 0 3px rgba(54, 189, 248, 0.18); }
+
+    .id-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-save,
+    .btn-cancel {
+      border: 0;
+      cursor: pointer;
+      font: 600 11.5px var(--font-body);
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: all var(--transition-fast);
+    }
+    .btn-save { flex: 1; min-width: 90px; color: var(--midnight); background: linear-gradient(135deg, var(--lightning-deep), var(--lightning)); box-shadow: 0 8px 18px rgba(54, 189, 248, 0.24); }
+    .btn-save:hover { transform: translateY(-1px); }
+    .btn-cancel { background: var(--navy); color: var(--text-2); border: 1px solid rgba(54, 189, 248, 0.25); }
+    .btn-cancel:hover { color: var(--electric-white); background: var(--midnight); }
+
+    .id-foot { display: block; padding: 0 16px 8px; margin-top: 4px; }
+    .id-rule { height: 1px; background: rgba(54, 189, 248, 0.16); margin: 8px 0; }
+    .id-foot .barcode {
+      width: 100%;
+      height: 26px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(90deg, var(--lightning) 0 2px, transparent 2px 4px, var(--lightning) 4px 7px, transparent 7px 9px, var(--lightning) 9px 10px, transparent 10px 14px);
+      opacity: 0.62;
+    }
+    .id-foot .barcode-txt { display: flex; justify-content: space-between; gap: 10px; font: 600 8px var(--font-mono); letter-spacing: 0.8px; color: var(--text-3); margin-top: 4px; text-transform: uppercase; }
+    .id-profile-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      margin: 2px 10px 10px;
+      padding: 7px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-1);
+      background: rgba(214, 173, 96, 0.07);
+      color: var(--gold);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all var(--transition-fast);
+    }
+    .id-profile-link:hover { border-color: var(--line-strong); color: var(--gold-soft); background: rgba(214, 173, 96, 0.13); }
+
+    @media (max-width: 390px) {
+      .id-body { padding-left: 13px; padding-right: 13px; }
+      .id-head { padding-left: 12px; padding-right: 12px; }
+      .id-row { grid-template-columns: 1fr; gap: 2px; }
+      .id-row dt { font-size: 10.5px; }
+      .id-photo { width: 104px; height: 118px; }
+      .id-foot { padding-left: 14px; padding-right: 14px; }
+      .id-profile-link { margin-left: 10px; margin-right: 10px; }
+    }
+
+    /* ---------- Original holographic cloud-computing visual ---------- */
+    .holo-section {
+      margin-top: var(--space-4);
+      min-width: 0;
+    }
+
+    .holo-frame {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(0.7rem, 1.2vw, 1rem);
+      border: 1px solid var(--line-1);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(700px 360px at 50% 45%, rgba(54, 189, 248, 0.14), transparent 68%),
+        radial-gradient(500px 300px at 12% 15%, rgba(214, 173, 96, 0.09), transparent 65%),
+        linear-gradient(150deg, rgba(16, 24, 39, 0.82), rgba(7, 11, 20, 0.95));
+      box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(234, 246, 255, 0.04);
+    }
+
+    .hero-hologram { width: 100%; max-width: 700px; }
+    .hero-hologram .holo-svg { max-height: 280px; }
+
+    .holo-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(214, 173, 96, 0.12);
+      border-radius: calc(var(--radius-xl) - 5px);
+      pointer-events: none;
+    }
+
+    .holo-frame::after {
+      content: "";
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--lightning), transparent);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .holo-svg {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      margin: 0 auto;
+    }
+
+    .holo-cloud {
+      transform-origin: center;
+      animation: holoFloat 7s ease-in-out infinite;
+    }
+
+    .holo-scan {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: holoScan 3.8s ease-in-out infinite;
+    }
+
+    .holo-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: holoPulse 2.4s ease-in-out infinite;
+    }
+
+    .holo-node:nth-of-type(2) { animation-delay: 0.35s; }
+    .holo-node:nth-of-type(3) { animation-delay: 0.7s; }
+
+    .holo-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: holoSpark 4.5s ease-in-out infinite;
+    }
+
+    .holo-spark:nth-of-type(2n) { animation-delay: 0.8s; }
+    .holo-spark:nth-of-type(3n) { animation-delay: 1.4s; }
+
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes holoScan {
+      0%, 100% { transform: translateY(0); opacity: 0.25; }
+      50% { transform: translateY(56px); opacity: 0.8; }
+    }
+
+    @keyframes holoPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes holoSpark {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (min-width: 1181px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.14fr) minmax(380px, 0.86fr);
+        gap: clamp(1.5rem, 2.4vw, 2.4rem);
+        padding: clamp(1.5rem, 2vw, 2rem);
       }
 
-      .student-badge {
-        position: static;
-        display: inline-block;
-        margin-bottom: var(--space-4);
+      .hero-title {
+        font-size: clamp(2.5rem, 3.7vw, 3.85rem);
+        margin-bottom: 0.85rem;
       }
 
-      .student-avatar {
-        margin: 0 auto var(--space-4);
+      .hero-subtitle { margin-bottom: 1.15rem; }
+      .hero-actions { margin-top: 1.1rem; }
+      .hero-hologram { margin-top: 1.05rem; }
+    }
+
+    @media (max-width: 1180px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
       }
 
-      .student-details {
-        justify-content: center;
+      .home-subject-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        min-height: 0;
       }
 
-      .student-btn {
-        justify-content: center;
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+
+      .hero-card {
+        justify-self: start;
+        max-width: 412px;
+      }
+
+      .hero-arch {
+        opacity: 0.3;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .home-subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .home-announce-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        padding: 1.25rem;
+      }
+
+      .hero-search {
+        padding-left: 0.9rem;
+      }
+
+      .hero-search-btn {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.62rem;
+      }
+
+      .hero-actions .btn {
         width: 100%;
-      }
-
-      .search-bar {
-        flex-direction: column;
-      }
-
-      .search-bar button {
-        width: 100%;
         justify-content: center;
+      }
+
+      .quick-grid,
+      .home-subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .id-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-brand-text {
+        letter-spacing: 0.2em;
       }
     }
   </style>
 </head>
-<body>
+<body class="home-page">
 
-  <!-- Skip link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Mobile Header (unchanged) -->
-  <header class="mobile-header" id="mobileHeader">
-    <div class="mobile-brand">
-      <div class="logo-icon">
-        <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
-          <defs>
-            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8B5CF6" />
-              <stop offset="100%" stop-color="#06B6D4" />
-            </linearGradient>
-          </defs>
-          <path d="M12 8L2 20l10-12 10 12-10-12z" />
-          <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
-          <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
-          <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
-        </svg>
-      </div>
-      <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
-    </div>
-    <div class="mobile-actions">
-      <div class="mobile-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Search resources..." />
-      </div>
-      <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
-        <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
-        <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
-      </button>
-      <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-  </header>
+  <!-- Shell header: content is rendered by assets/js/main.js -->
+  <header class="mobile-header" id="mobileHeader"></header>
+  <header class="app-header" id="appHeader"><div class="header-inner"></div></header>
 
-  <!-- Desktop Header (unchanged) -->
-  <header class="app-header" id="appHeader">
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="url(#logoGradient)" stroke-width="2.5">
-            <defs>
-              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8B5CF6" />
-                <stop offset="100%" stop-color="#06B6D4" />
-              </linearGradient>
-            </defs>
-            <path d="M12 8L2 20l10-12 10 12-10-12z" />
-            <circle cx="12" cy="16" r="2" fill="#8B5CF6" />
-            <circle cx="8" cy="12" r="1.5" fill="#06B6D4" />
-            <circle cx="16" cy="12" r="1.5" fill="#A855F7" />
-          </svg>
-        </div>
-        <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
-      </a>
-
-      <nav class="desktop-nav">
-        <ul class="nav-list">
-          <li><a href="#" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
-
-          <li class="nav-dropdown">
-            <a href="#" class="nav-link"><i class="fa-solid fa-building"></i> Departments</a>
-            <div class="dropdown-menu">
-              <h4>Departments</h4>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-laptop-code"></i> Computer Science</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-microchip"></i> Information Technology</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-microchip"></i> Electronics & Comm.</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-gear"></i> Mechanical</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-hard-hat"></i> Civil</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-plus"></i> + Add Department</a>
-            </div>
-          </li>
-
-          <li class="nav-dropdown">
-            <a href="#" class="nav-link"><i class="fa-solid fa-book"></i> Subjects</a>
-            <div class="dropdown-menu">
-              <h4>Subjects</h4>
-              <a href="subjects.html" class="dropdown-link"><i class="fa-solid fa-cloud"></i> Cloud Computing</a>
-              <a href="https://jaisimha16.github.io/ds-lab-website/" class="dropdown-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book"></i> Data Science</a>
-            </div>
-          </li>
-
-          <li class="nav-dropdown">
-            <a href="#" class="nav-link"><i class="fa-solid fa-book-open"></i> Digital Library</a>
-            <div class="dropdown-menu">
-              <h4>Resources</h4>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-file-pdf"></i> Notes & PDFs</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-book"></i> E-books</a>
-              <a href="#" class="dropdown-link"><i class="fa-solid fa-play"></i> Video Lectures</a>
-            </div>
-          </li>
-
-          <li><a href="#" class="nav-link"><i class="fa-solid fa-flask"></i> Lab Experiments</a></li>
-          <li><a href="#" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Coding Practice</a></li>
-          <li><a href="#" class="nav-link"><i class="fa-solid fa-folder-open"></i> Projects</a></li>
-          <li><a href="#" class="nav-link"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
-          <li><a href="#" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button class="btn-icon search-btn" id="desktopSearchBtn" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-        <button class="theme-toggle" id="desktopThemeToggle" aria-label="Toggle theme">
-          <span class="theme-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
-          <span class="theme-icon moon-icon"><i class="fa-solid fa-moon"></i></span>
-        </button>
-        <button class="btn-ghost" id="loginBtn">
-          <span>Login / Register</span>
-        </button>
-        <div class="user-avatar" id="userAvatar" title="My Profile" style="display:none;">
-          <span>U</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Sidebar Overlay (unchanged) -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <!-- Sidebar (unchanged) -->
-  <aside class="app-sidebar" id="appSidebar">
-    <div class="sidebar-scroll">
-      <div class="sidebar-section">
-        <div class="sidebar-label">Main</div>
-        <a href="#" class="sidebar-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"></path></svg><span class="item-label">Dashboard</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M3 14h18m-7-4v8m0 0L8 14m4-4L16 6m-5 5v-6a1 1 0 10-2 0v6m0 0V10m0 10a1 1 0 001-1h-4a1 1 0 011-1h2a1 1 0 111 1v3a1 1 0 01-1 1H6a1 1 0 01-1-1V2a1 1 0 011-1h2a1 1 0 011 1v3a1 1 0 00-1 1H3z"></path></svg><span class="item-label">Departments</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.545L17 12.96L17 19.345L12 17.415L7 19.345L7 12.96L12 6.545ZM12 17.415L7 12.96L12 6.545L17 12.96L12 17.415Z"></path></svg><span class="item-label">Subjects & Modules</span></a>
-      </div>
-
-      <div class="sidebar-section">
-        <div class="sidebar-label">Study Materials</div>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="item-label">Notes</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="item-label">PDFs</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.545L17 12.96L17 19.345L12 17.415L7 19.345L7 12.96L12 6.545ZM12 17.415L7 12.96L12 6.545L17 12.96L12 17.415Z"></path></svg><span class="item-label">E-books</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span class="item-label">Video Lectures</span></a>
-      </div>
-
-      <div class="sidebar-section">
-        <div class="sidebar-label">Learning</div>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17v6m-3-3h6M19.4 15A1.6 1.6 0 0020.5 13V11c0-1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v2c0 1 .9 2 2 2h1.5c.45 0 .85-.23 1.1-.6.36-.54.5-1.21.3-1.88l-.5-1.6c-.19-.62-1.02-.62-1.21 0l-.5 1.6c-.2.67-.06 1.34.3 1.88.24.37.65.6 1.1.6H19c1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v1.5c0 .26.11.51.29.7.53.55 1.28.84 2.11.84z"></path></svg><span class="item-label">Lab Experiments</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="21"></line><line x1="18" y1="3" x2="18" y2="21"></line><path d="M20.53 13.53a1 1 0 01-1.41-1.41l-5.66 5.66a2 2 0 01-2.83 0L6.34 16.12a1 1 0 01-1.42 0 1 1 0 010-1.42l5.66-5.66a1 1 0 011.41 0z"></path></svg><span class="item-label">Coding Practice</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg><span class="item-label">Projects</span></a>
-      </div>
-
-      <div class="sidebar-section">
-        <div class="sidebar-label">My Account</div>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></path></svg><span class="item-label">My Profile</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></path><path d="M23 21v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2"></path><circle cx="17" cy="7" r="4"></path></svg><span class="item-label">Bookmarks</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path><path d="M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg><span class="item-label">Recent Activity</span></a>
-        <a href="#" class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="18 6 23 11 18 16"></polyline></svg><span class="item-label">Help & Support</span></a>
-      </div>
-
-      <div class="sidebar-divider"></div>
-      <div class="sidebar-section">
-        <div class="sidebar-label">Admin</div>
-        <a href="#" class="sidebar-item admin-link" style="display:none;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><circle cx="12" cy="13" r="3"></path></svg><span class="item-label">Admin Dashboard</span><span class="admin-badge">Admin</span></a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Content -->
   <main class="app-main" id="mainContent">
     <section id="main-content">
 
-      <!-- Student ID Card / Profile Hero -->
-      <section class="student-card-section">
-        <div class="student-card slide-up">
-          <div class="student-badge">Student ID</div>
-          <div class="student-avatar" id="studentAvatar">U</div>
-          <div class="student-info">
-            <h2 id="studentName">Student</h2>
-            <p id="studentId">STU-0001</p>
-            <div class="student-details">
-              <div class="detail-item">
-                <span class="detail-label">University</span>
-                <span class="detail-value" id="studentUni">Digital Library Campus</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Department</span>
-                <span class="detail-value" id="studentDept">Computer Science & Engineering</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Year / Section</span>
-                <span class="detail-value" id="studentYear">Year 3 • Section A</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Subject Code</span>
-                <span class="detail-value" id="studentSubject">CSE301</span>
+      <!-- ============================ HERO ============================ -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <svg class="hero-arch" viewBox="0 0 600 240" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D6AD60" />
+              <stop offset="1" stop-color="#36BDF8" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#archGold)" stroke-width="1">
+            <path d="M40 240 V120 A260 260 0 0 1 560 120 V240" opacity=".38" />
+            <path d="M90 240 V140 A210 210 0 0 1 510 140 V240" opacity=".24" />
+            <path d="M150 240 V160 A150 150 0 0 1 450 160 V240" opacity=".16" />
+            <path d="M0 200 H600 M0 220 H600" opacity=".12" />
+          </g>
+        </svg>
+
+        <div class="hero-inner">
+          <div class="hero-content slide-up">
+            <a class="hero-brand" href="index.html" aria-label="Digital Library home">
+              <img src="assets/images/logo.svg" alt="" width="46" height="46" />
+              <span class="hero-brand-text">Digital <em>Library</em></span>
+            </a>
+            <p class="hero-tagline">Knowledge Without Limits</p>
+            <h1 class="hero-title" id="heroTitle">Cloud <span class="hero-title-accent">Computing</span></h1>
+            <p class="hero-subtitle">Explore. Learn. Create. <span>Build Your Future.</span></p>
+
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="homeSearch" type="search" placeholder="Search subjects, notes, videos, experiments..."
+                     aria-label="Search the Digital Library" autocomplete="off" />
+              <button class="hero-search-btn" type="submit">Search</button>
+            </form>
+
+            <div class="hero-actions">
+              <a href="library.html" class="btn btn-primary hero-btn"><i class="fa-solid fa-book-open"></i> Explore Library</a>
+              <a href="subjects.html" class="btn hero-btn hero-btn-outline"><i class="fa-solid fa-cloud"></i> Explore Subjects</a>
+            </div>
+
+            <!-- Original holographic cloud-computing illustration, inside the hero -->
+            <div class="holo-section hero-hologram reveal" aria-label="Cloud computing holographic illustration">
+              <div class="holo-frame">
+                <svg class="holo-svg" viewBox="0 0 960 540" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="holoGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#D6AD60" stop-opacity=".9" />
+                      <stop offset="1" stop-color="#36BDF8" stop-opacity=".45" />
+                    </linearGradient>
+                    <linearGradient id="holoBlue" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#36BDF8" stop-opacity=".95" />
+                      <stop offset="1" stop-color="#EAF6FF" stop-opacity=".45" />
+                    </linearGradient>
+                    <radialGradient id="holoGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#36BDF8" stop-opacity=".45" />
+                      <stop offset="0.55" stop-color="#36BDF8" stop-opacity=".12" />
+                      <stop offset="1" stop-color="#36BDF8" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Futuristic platform, orbiting rings and atmospheric glow -->
+                  <circle cx="480" cy="235" r="145" fill="url(#holoGlow)" opacity=".85" />
+                  <ellipse cx="480" cy="450" rx="330" ry="55" fill="url(#holoGlow)" opacity=".65" />
+                  <ellipse class="holo-floor" cx="480" cy="430" rx="280" ry="45" fill="none" stroke="url(#holoGold)" stroke-opacity=".5" />
+                  <ellipse class="holo-orbit" cx="480" cy="430" rx="205" ry="30" fill="none" stroke="#36BDF8" stroke-opacity=".35" />
+                  <ellipse class="holo-orbit" cx="480" cy="430" rx="125" ry="18" fill="none" stroke="#D6AD60" stroke-opacity=".32" />
+                  <ellipse class="holo-orbit" cx="480" cy="205" rx="205" ry="72" fill="none" stroke="#36BDF8" stroke-opacity=".22" transform="rotate(-14 480 205)" />
+                  <ellipse class="holo-orbit" cx="480" cy="205" rx="158" ry="48" fill="none" stroke="#D6AD60" stroke-opacity=".18" transform="rotate(18 480 205)" />
+                  <path d="M330 430h300M480 345v130" stroke="#EAF6FF" stroke-opacity=".1" />
+                  <rect x="414" y="422" width="132" height="10" rx="5" fill="#101827" stroke="#D6AD60" stroke-opacity=".45" />
+
+                  <!-- Glowing central cloud and cloud-computing core -->
+                  <g class="holo-cloud">
+                    <path d="M245 263c-43-3-74-29-74-61 0-34 31-60 72-60 13-43 52-68 98-61 31-50 102-48 129 4 49-4 88 25 88 63 0 38-31 66-72 66H283c-18 0-34-4-38-11z"
+                      fill="#101827" stroke="url(#holoGold)" stroke-width="2.5" />
+                    <path d="M245 263c-43-3-74-29-74-61 0-34 31-60 72-60 13-43 52-68 98-61 31-50 102-48 129 4 49-4 88 25 88 63 0 38-31 66-72 66H283c-18 0-34-4-38-11z"
+                      fill="url(#holoBlue)" fill-opacity=".12" />
+                    <circle cx="480" cy="205" r="49" fill="url(#holoGlow)" />
+                    <circle cx="480" cy="205" r="18" fill="#070B14" stroke="#36BDF8" stroke-opacity=".85" />
+                    <circle class="holo-node" cx="480" cy="205" r="4" fill="#D6AD60" />
+                    <path d="M246 151v105m68-116v121m68-116v121m68-116v121M246 193h203M246 222h203" stroke="#36BDF8" stroke-opacity=".18" stroke-width="1" />
+
+                    <rect x="306" y="179" width="136" height="72" rx="7" fill="#070B14" stroke="#36BDF8" stroke-opacity=".75" />
+                    <path d="M318 195h112M318 211h112M318 227h112" stroke="#EAF6FF" stroke-opacity=".3" stroke-width="2" />
+                    <circle class="holo-node" cx="431" cy="195" r="3" fill="#D6AD60" />
+                    <circle class="holo-node" cx="431" cy="211" r="3" fill="#36BDF8" />
+                    <circle class="holo-node" cx="431" cy="227" r="3" fill="#EAF6FF" />
+                    <rect class="holo-scan" x="312" y="181" width="124" height="3" rx="2" fill="#36BDF8" opacity=".55" />
+                  </g>
+
+                  <!-- Floating data panels and analytics charts -->
+                  <g class="holo-data-panel" transform="translate(36 91)">
+                    <rect width="150" height="112" rx="9" fill="#070B14" stroke="#36BDF8" stroke-opacity=".55" />
+                    <path d="M14 15h68M14 25h43" stroke="#EAF6FF" stroke-opacity=".22" />
+                    <rect class="holo-chart-bar" x="16" y="68" width="14" height="25" fill="#36BDF8" />
+                    <rect class="holo-chart-bar" x="37" y="54" width="14" height="39" fill="#D6AD60" />
+                    <rect class="holo-chart-bar" x="58" y="43" width="14" height="50" fill="#36BDF8" />
+                    <rect class="holo-chart-bar" x="79" y="61" width="14" height="32" fill="#EAF6FF" />
+                    <polyline points="17,51 44,40 65,30 91,42 121,22" fill="none" stroke="#D6AD60" stroke-opacity=".75" />
+                  </g>
+                  <g class="holo-data-panel" transform="translate(738 88)">
+                    <rect width="172" height="120" rx="9" fill="#070B14" stroke="#D6AD60" stroke-opacity=".5" />
+                    <path d="M14 16h82M14 27h52" stroke="#EAF6FF" stroke-opacity=".22" />
+                    <rect x="16" y="43" width="136" height="54" fill="none" stroke="#36BDF8" stroke-opacity=".28" />
+                    <polyline points="22,91 45,71 67,78 89,55 111,61 134,38 148,45" fill="none" stroke="#36BDF8" stroke-opacity=".85" />
+                    <circle cx="45" cy="71" r="3" fill="#D6AD60" />
+                    <circle cx="89" cy="55" r="3" fill="#36BDF8" />
+                    <circle cx="134" cy="38" r="3" fill="#D6AD60" />
+                  </g>
+                  <g class="holo-data-panel" transform="translate(744 324)">
+                    <rect width="158" height="92" rx="9" fill="#070B14" stroke="#36BDF8" stroke-opacity=".45" />
+                    <path d="M14 15h78M14 25h45" stroke="#EAF6FF" stroke-opacity=".22" />
+                    <path d="M16 72h124" stroke="#D6AD60" stroke-opacity=".3" />
+                    <path d="M24 68c25 5 31-30 52-22s28-22 48-30" fill="none" stroke="#36BDF8" stroke-width="3" />
+                    <circle class="holo-node" cx="125" cy="25" r="4" fill="#D6AD60" />
+                  </g>
+                  <g class="holo-data-panel" transform="translate(39 322)">
+                    <rect width="144" height="86" rx="9" fill="#070B14" stroke="#D6AD60" stroke-opacity=".4" />
+                    <path d="M14 15h68M14 25h43" stroke="#EAF6FF" stroke-opacity=".22" />
+                    <rect class="holo-chart-bar" x="18" y="57" width="16" height="14" fill="#36BDF8" />
+                    <rect class="holo-chart-bar" x="43" y="43" width="16" height="28" fill="#D6AD60" />
+                    <rect class="holo-chart-bar" x="68" y="34" width="16" height="37" fill="#36BDF8" />
+                    <rect class="holo-chart-bar" x="93" y="49" width="16" height="22" fill="#EAF6FF" />
+                  </g>
+
+                  <!-- Data connections and floating electric particles -->
+                  <path d="M480 258V365m-68-71v105m68-71v105m68-71v105M263 310c-78 25-132 64-157 113m434-113c78 25 132 64 157 113" fill="none" stroke="url(#holoBlue)" stroke-opacity=".55" stroke-width="1.3" />
+                  <path d="M480 365l-55 54m55-54 55 54M412 419h136" fill="none" stroke="#D6AD60" stroke-opacity=".45" />
+                  <path d="M186 203h49M725 208h45M184 354h45M730 348h35" fill="none" stroke="#36BDF8" stroke-opacity=".35" />
+                  <circle class="holo-spark" cx="185" cy="117" r="3" fill="#36BDF8" />
+                  <circle class="holo-spark" cx="742" cy="137" r="4" fill="#D6AD60" />
+                  <circle class="holo-spark" cx="783" cy="327" r="3" fill="#EAF6FF" />
+                  <circle class="holo-spark" cx="171" cy="337" r="4" fill="#36BDF8" />
+                  <circle class="holo-spark" cx="537" cy="82" r="3" fill="#D6AD60" />
+                  <circle class="holo-spark" cx="326" cy="374" r="2" fill="#EAF6FF" />
+                  <circle class="holo-spark" cx="901" cy="255" r="3" fill="#36BDF8" />
+                  <circle class="holo-spark" cx="59" cy="270" r="3" fill="#D6AD60" />
+                </svg>
               </div>
             </div>
           </div>
-          <a href="profile.html" class="student-btn">View Profile</a>
+
+          <!-- ==================== STUDENT ID CARD ==================== -->
+          <aside class="hero-card reveal" id="studentCard" aria-label="Student identity card">
+            <div class="id-card">
+              <div class="id-head">
+                <span class="id-head-txt"><b>Digital Library</b><span>Student ID Card</span></span>
+                <button class="id-edit-btn" id="id-edit" type="button" title="Edit ID Card" hidden>✏️ <span class="sr-only">Edit ID Card</span>Edit</button>
+                <button class="id-delete-btn" id="id-delete" type="button" title="Delete ID Card" hidden>🗑️ <span class="sr-only">Delete ID Card</span>Delete</button>
+              </div>
+              <div class="id-body">
+                <button type="button" class="id-photo id-photo-btn" id="photo-btn" title="Change photo" aria-label="Open student profile">
+                  <img id="studentPhoto" src="assets/images/student-j14.png" alt="Photo of Satharu Jayasimha Reddy" />
+                  <span class="photo-overlay">Change photo</span>
+                </button>
+                <dl class="id-fields">
+                  <div class="id-row"><dt>Full Name</dt><dd id="studentName">Satharu Jayasimha Reddy</dd></div>
+                  <div class="id-row"><dt>Student ID Number</dt><dd id="studentId">24102A030110</dd></div>
+                  <div class="id-row"><dt>Section</dt><dd id="studentSection">2</dd></div>
+                  <div class="id-row"><dt>Faculty</dt><dd id="studentFaculty">S.Bosu Babu</dd></div>
+                  <div class="id-row"><dt>Designation</dt><dd id="studentProfession">Assistant Professor</dd></div>
+                  <div class="id-row"><dt>Subject Code</dt><dd id="studentSubject">22DS102006</dd></div>
+                  <div class="id-row"><dt>University Name</dt><dd id="studentUni">Mohan Babu University</dd></div>
+                  <div class="id-row"><dt>Branch</dt><dd id="studentBranch">CSE (Data Science)</dd></div>
+                </dl>
+                <div class="id-actions" id="id-actions" hidden>
+                  <button class="btn-save" id="id-save" type="button">Save</button>
+                  <button class="btn-cancel" id="id-cancel" type="button">Cancel</button>
+                </div>
+                <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              </div>
+              <div class="id-foot">
+                <div class="id-rule"></div>
+                <div class="barcode" aria-hidden="true"></div>
+                <div class="barcode-txt"><span id="barcodeLeft">Digital Library</span><span id="barcodeRight">22DS102006</span></div>
+              </div>
+              <a class="id-profile-link" href="profile.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> View Profile</a>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- Quick Access Cards -->
-      <section class="section">
-        <div class="quick-access-title slide-up">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15A1.6 1.6 0 0020.5 13V11c0-1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v2c0 1 .9 2 2 2h1.5c.45 0 .85-.23 1.1-.6.36-.54.5-1.21.3-1.88l-.5-1.6c-.19-.62-1.02-.62-1.21 0l-.5 1.6c-.2.67-.06 1.34.3 1.88.24.37.65.6 1.1.6H19c1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-1.4c-1.1 0-2 .9-2 2v1.5c0 .26.11.51.29.7.53.55 1.28.84 2.11.84z"></path></svg>
-          Quick Access
+      <!-- ========================= QUICK ACCESS ========================= -->
+      <section class="home-section" aria-labelledby="quickTitle">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Explore</span>
+            <h2 class="section-title" id="quickTitle">Enter the World of Knowledge</h2>
+            <p class="section-note">Six portals into learning, innovation and discovery.</p>
+          </div>
+          <a class="section-link" href="subjects.html">All subjects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="grid grid-cols-3 gap-4">
-          <!-- Cloud Computing -->
-          <a href="subjects.html" class="quick-card slide-up">
-            <div class="quick-icon cyan"><i class="fa-solid fa-cloud"></i></div>
+
+        <div class="quick-grid">
+          <a href="subjects.html" class="quick-card tilt reveal">
+            <div class="quick-icon cyan"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Cloud</span>
               <h3>Cloud Computing</h3>
-              <p>Cloud infrastructure & services</p>
+              <p>Cloud infrastructure &amp; services</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
-          <!-- Data Science Lab (external, new tab) -->
-          <a href="https://jaisimha16.github.io/ds-lab-website/" class="quick-card slide-up" target="_blank" rel="noopener noreferrer">
-            <div class="quick-icon"><i class="fa-solid fa-flask"></i></div>
+          <a href="https://jaisimha16.github.io/ds-lab-website/" target="_blank" rel="noopener noreferrer" class="quick-card tilt reveal">
+            <div class="quick-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Lab</span>
-              <h3>Data Science Lab</h3>
+              <h3>Data Science Laboratory</h3>
               <p>External lab environment</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
-          <!-- Hackathon -->
-          <a href="projects.html" class="quick-card slide-up">
-            <div class="quick-icon"><i class="fa-solid fa-trophy"></i></div>
+          <a href="projects.html" class="quick-card tilt reveal">
+            <div class="quick-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Event</span>
               <h3>Hackathon</h3>
-              <p>Coding competitions & events</p>
+              <p>Coding competitions &amp; events</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
-          <!-- Projects -->
-          <a href="projects.html" class="quick-card slide-up">
-            <div class="quick-icon cyan"><i class="fa-solid fa-folder-open"></i></div>
+          <a href="projects.html" class="quick-card tilt reveal">
+            <div class="quick-icon cyan"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Portfolio</span>
               <h3>Projects</h3>
               <p>Student project showcase</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
-          <!-- SkillLearn -->
-          <a href="subjects.html" class="quick-card slide-up">
-            <div class="quick-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <a href="subjects.html" class="quick-card tilt reveal">
+            <div class="quick-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Learning</span>
               <h3>SkillLearn</h3>
-              <p>Subject-wise modules & chapters</p>
+              <p>Subject-wise modules &amp; chapters</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
-          <!-- Career -->
-          <a href="contact.html" class="quick-card slide-up">
-            <div class="quick-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <a href="contact.html" class="quick-card tilt reveal">
+            <div class="quick-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div>
             <div>
               <span class="quick-category">Support</span>
               <h3>Career</h3>
-              <p>Career guidance & support</p>
+              <p>Career guidance &amp; support</p>
             </div>
-            <span class="quick-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="quick-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         </div>
-      </section>
 
-      <!-- Global Search (compact) -->
-      <section class="search-section slide-up">
-        <div class="search-card">
-          <div class="search-header">
-            <h3>Global Search</h3>
-            <p>Search subjects, notes, videos, experiments</p>
+        <!-- Statistics, derived from rendered content (no invented numbers) -->
+        <div class="stat-strip reveal" aria-label="Library statistics">
+          <div class="home-stat">
+            <span class="home-stat-value" id="statSubjects">0</span>
+            <span class="home-stat-label">Subjects</span>
           </div>
-          <div class="search-bar">
-            <input type="text" class="input" placeholder="Search resources..." />
-            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+          <div class="home-stat">
+            <span class="home-stat-value" id="statResources">0</span>
+            <span class="home-stat-label">Featured Resources</span>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat-value" id="statUpdates">0</span>
+            <span class="home-stat-label">Latest Updates</span>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat-value" id="statLanguages">0</span>
+            <span class="home-stat-label">Coding Languages</span>
           </div>
         </div>
       </section>
 
-      <!-- Featured Resources -->
-      <section class="section">
-        <div class="section-header slide-up">
-          <h2>Featured Resources</h2>
-          <p>Handpicked learning materials for you</p>
+      <!-- ========================= EXPLORE SUBJECTS ========================= -->
+      <section class="home-section" id="explore" aria-labelledby="exploreTitle">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">The Realm</span>
+            <h2 class="section-title" id="exploreTitle">Explore Subjects</h2>
+            <p class="section-note">Computer Science &amp; Engineering, organized by semester.</p>
+          </div>
+          <a class="section-link" href="subjects.html">Open subjects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="featured-grid" id="featuredGrid">
-          <!-- Resources injected via JS -->
-        </div>
+        <div class="home-subject-grid" id="subjectsGrid"></div>
       </section>
 
-      <!-- Announcements -->
-      <section class="section">
-        <div class="section-header slide-up">
-          <h2>Announcements</h2>
-          <p>Latest academic notifications</p>
+      <!-- ========================= FEATURED RESOURCES ========================= -->
+      <section class="home-section" id="featuredSection" aria-labelledby="featuredTitle">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Curated</span>
+            <h2 class="section-title" id="featuredTitle">Featured Resources</h2>
+            <p class="section-note">Handpicked learning materials for you.</p>
+          </div>
+          <a class="section-link" href="library.html">Digital library <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="grid grid-cols-2 gap-6" id="announcementsGrid">
-          <!-- Announcements injected via JS -->
-        </div>
+        <div class="home-featured-grid" id="featuredGrid"></div>
       </section>
 
-      <!-- Footer (unchanged) -->
+      <!-- ========================= LATEST UPDATES ========================= -->
+      <section class="home-section" aria-labelledby="updatesTitle">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Fresh from the realm</span>
+            <h2 class="section-title" id="updatesTitle">Latest Updates</h2>
+            <p class="section-note">Recently added resources and academic announcements.</p>
+          </div>
+        </div>
+        <div class="home-announce-grid" id="announcementsGrid"></div>
+      </section>
+
+      <div class="search-empty" id="searchEmpty" role="status">
+        No matching items on this page. Try a different search or open the
+        <a href="library.html" style="color:var(--lightning);">Digital Library</a>.
+      </div>
+
+      <!-- ========================= FOOTER ========================= -->
       <footer class="app-footer">
         <div class="footer-grid">
           <div class="footer-brand">
-            <div class="logo-text">Digital<span style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Library</span></div>
-            <p class="footer-tagline">Knowledge Without Limits — A premier digital learning platform for students worldwide.</p>
+            <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
+            <p class="footer-tagline">Knowledge Without Limits — a cinematic learning realm for students worldwide.</p>
+            <div class="footer-socials">
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            </div>
           </div>
           <div class="footer-col">
             <h4>Platform</h4>
             <ul>
-              <li><a href="#">Home</a></li>
-              <li><a href="#">Subjects</a></li>
-              <li><a href="#">Library</a></li>
-              <li><a href="#">Lab Experiments</a></li>
-              <li><a href="#">Coding Practice</a></li>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="subjects.html">Subjects</a></li>
+              <li><a href="library.html">Library</a></li>
+              <li><a href="labs.html">Lab Experiments</a></li>
+              <li><a href="coding.html">Coding Practice</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Resources</h4>
             <ul>
-              <li><a href="#">Notes & PDFs</a></li>
-              <li><a href="#">E-books</a></li>
-              <li><a href="#">Video Lectures</a></li>
-              <li><a href="#">Projects</a></li>
-              <li><a href="#">Downloads</a></li>
+              <li><a href="library.html">Notes &amp; PDFs</a></li>
+              <li><a href="library.html">E-books</a></li>
+              <li><a href="videos.html">Video Lectures</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="library.html">Downloads</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Support</h4>
             <ul>
-              <li><a href="#">Help Center</a></li>
-              <li><a href="#">Contact Us</a></li>
+              <li><a href="contact.html">Help Center</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
               <li><a href="#">FAQ</a></li>
               <li><a href="#">Privacy Policy</a></li>
               <li><a href="#">Terms of Service</a></li>
@@ -684,11 +1447,7 @@
         </div>
         <div class="footer-bottom">
           <p>&copy; 2026 Digital Library. All rights reserved.</p>
-          <div style="display:flex; gap: var(--space-4);">
-            <a href="#" style="color:var(--color-text-muted);">Twitter</a>
-            <a href="#" style="color:var(--color-text-muted);">GitHub</a>
-            <a href="#" style="color:var(--color-text-muted);">LinkedIn</a>
-          </div>
+          <p style="letter-spacing:.12em; text-transform:uppercase; font-size:.66rem;">Forged in the realm of knowledge</p>
         </div>
       </footer>
     </section>
@@ -696,28 +1455,358 @@
 
   <script src="assets/js/main.js"></script>
   <script>
-    /* Student ID Card — Profile data integration from localStorage */
     (function () {
-      const isLoggedIn = localStorage.getItem("dl-logged-in") === "true";
-      const userName = localStorage.getItem("dl-user-name") || "Student";
-      const userEmail = localStorage.getItem("dl-user-email") || "student@college.edu";
-      const userIdPart = (userEmail.split("@")[0] || "stu0001").toUpperCase();
+      "use strict";
 
-      // Avatar initials
-      const avatarEl = document.getElementById("studentAvatar");
-      if (avatarEl) {
-        avatarEl.textContent = userName.charAt(0).toUpperCase();
+      /* ------------------------------------------------------------------
+         Student ID card — existing profile data and optional saved fields
+         ------------------------------------------------------------------ */
+      const readValue = function (keys, fallback) {
+        for (let i = 0; i < keys.length; i++) {
+          const value = localStorage.getItem(keys[i]);
+          if (value && value.trim()) return value.trim();
+        }
+        return fallback || "";
+      };
+      const setText = function (id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      const NOT_PROVIDED = "Not provided";
+
+      /* Verified read-only reference data from the original DS Lab; saved values override it. */
+      const REFERENCE_STUDENT = {
+        name: "Satharu Jayasimha Reddy",
+        idNumber: "24102A030110",
+        section: "2",
+        faculty: "S.Bosu Babu",
+        profession: "Assistant Professor",
+        subjectCode: "22DS102006",
+        university: "Mohan Babu University",
+        branch: "CSE (Data Science)",
+        photo: "assets/images/student-j14.png"
+      };
+
+      const ID_FIELDS = [
+        ["name", "Full Name", "studentName"],
+        ["idNumber", "Student ID Number", "studentId"],
+        ["section", "Section", "studentSection"],
+        ["faculty", "Faculty", "studentFaculty"],
+        ["profession", "Designation", "studentProfession"],
+        ["subjectCode", "Subject Code", "studentSubject"],
+        ["university", "University Name", "studentUni"],
+        ["branch", "Branch", "studentBranch"]
+      ];
+
+      const SAVE_KEYS = {
+        name: "dl-user-name",
+        idNumber: "dl-student-id",
+        section: "dl-section",
+        faculty: "dl-faculty",
+        profession: "dl-profession",
+        subjectCode: "dl-subject-code",
+        university: "dl-university",
+        branch: "dl-branch"
+      };
+
+      const CARD_DELETE_KEYS = [
+        "dl-student-name", "dl-full-name", "dl-student-id", "dl-user-id", "dl-student-code",
+        "dl-id-number", "dl-student-id-number", "dl-section", "dl-student-section", "dl-faculty",
+        "dl-student-faculty", "dl-user-faculty", "dl-profession", "dl-designation", "dl-student-profession",
+        "dl-user-designation", "dl-subject-code", "dl-student-subject", "dl-subject", "dl-university",
+        "dl-user-university", "dl-student-university", "dl-branch", "dl-student-branch", "dl-user-branch",
+        "dl-department", "dl-student-department", "dl-user-department", "dl-user-photo", "dl-student-photo",
+        "dl-profile-photo", "dl-user-avatar"
+      ];
+
+      let idEditing = false;
+      let pendingPhoto = null;
+
+      function readLegacyProfile() {
+        try { return JSON.parse(localStorage.getItem("mbu-ds-lab-idcard-v2")) || {}; }
+        catch (e) { return {}; }
       }
 
-      // Student name
-      const nameEl = document.getElementById("studentName");
-      if (nameEl) nameEl.textContent = userName;
+      function readLegacyValue(key, fallback) {
+        const value = readLegacyProfile()[key];
+        return value && String(value).trim() ? String(value).trim() : fallback;
+      }
 
-      // Student ID
-      const idEl = document.getElementById("studentId");
-      if (idEl) idEl.textContent = "STU-" + userIdPart.substring(0, 4);
+      function canEditIdCard() { return localStorage.getItem("dl-logged-in") === "true"; }
 
-      // Keep other fields as configured defaults (not personal data)
+      function notifyProfileUpdate() {
+        document.dispatchEvent(new Event("dl-profile-update"));
+      }
+
+      function esc(value) {
+        return String(value || "").replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function studentValues() {
+        const name = readValue(["dl-user-name", "dl-student-name", "dl-full-name"], readLegacyValue("name", REFERENCE_STUDENT.name));
+        const idNumber = readValue(["dl-student-id", "dl-user-id", "dl-student-code", "dl-id-number", "dl-student-id-number"], readLegacyValue("idNumber", REFERENCE_STUDENT.idNumber));
+        const section = readValue(["dl-section", "dl-student-section"], readLegacyValue("section", REFERENCE_STUDENT.section));
+        const faculty = readValue(["dl-faculty", "dl-student-faculty", "dl-user-faculty"], readLegacyValue("faculty", REFERENCE_STUDENT.faculty));
+        const profession = readValue(["dl-profession", "dl-designation", "dl-student-profession", "dl-user-designation"], readLegacyValue("profession", REFERENCE_STUDENT.profession));
+        const subjectCode = readValue(["dl-subject-code", "dl-student-subject", "dl-subject"], readLegacyValue("subjectCode", REFERENCE_STUDENT.subjectCode));
+        const university = readValue(["dl-university", "dl-user-university", "dl-student-university"], readLegacyValue("university", REFERENCE_STUDENT.university));
+        const branch = readValue(["dl-branch", "dl-student-branch", "dl-user-branch", "dl-department", "dl-student-department", "dl-user-department"], readLegacyValue("branch", REFERENCE_STUDENT.branch));
+        const photo = readValue(["dl-user-photo", "dl-student-photo", "dl-profile-photo", "dl-user-avatar"], readLegacyValue("photo", REFERENCE_STUDENT.photo));
+        return { name, idNumber, section, faculty, profession, subjectCode, university, branch, photo };
+      }
+
+      function renderStudentCard() {
+        if (idEditing) return;
+        const values = studentValues();
+        const fieldsEl = document.querySelector(".id-fields");
+        if (fieldsEl) {
+          fieldsEl.innerHTML = ID_FIELDS.map(function (field) {
+            return '<div class="id-row"><dt>' + esc(field[1]) + '</dt><dd id="' + field[2] + '">' + esc(values[field[0]] || NOT_PROVIDED) + '</dd></div>';
+          }).join("");
+        }
+        ID_FIELDS.forEach(function (field) {
+          setText(field[2], values[field[0]] || NOT_PROVIDED);
+        });
+
+        const photoEl = document.getElementById("studentPhoto");
+        if (photoEl) {
+          const photoSrc = pendingPhoto || values.photo || REFERENCE_STUDENT.photo;
+          photoEl.src = photoSrc;
+          photoEl.alt = "Photo of " + (values.name || "student");
+          photoEl.hidden = false;
+        }
+
+        const card = document.querySelector(".id-card");
+        if (card) card.classList.toggle("editing", idEditing);
+        const canEdit = canEditIdCard();
+        const editButton = document.getElementById("id-edit");
+        const deleteButton = document.getElementById("id-delete");
+        const actions = document.getElementById("id-actions");
+        if (editButton) editButton.hidden = !canEdit || idEditing;
+        if (deleteButton) deleteButton.hidden = !canEdit || idEditing;
+        if (actions) actions.hidden = !idEditing;
+
+        setText("barcodeLeft", "Digital Library");
+        setText("barcodeRight", values.subjectCode || REFERENCE_STUDENT.subjectCode);
+      }
+
+      function renderEditor() {
+        const values = studentValues();
+        const fieldsEl = document.querySelector(".id-fields");
+        if (!fieldsEl) return;
+        const photoSrc = pendingPhoto || values.photo || REFERENCE_STUDENT.photo;
+        const photoEl = document.getElementById("studentPhoto");
+        if (photoEl) photoEl.src = photoSrc;
+
+        fieldsEl.innerHTML = ID_FIELDS.map(function (field) {
+          const key = field[0];
+          const label = field[1];
+          const inputId = "f-" + key;
+          return '<div class="id-row"><dt><label for="' + inputId + '">' + esc(label) + '</label></dt>' +
+            '<dd><input class="id-input" id="' + inputId + '" type="text" value="' + esc(values[key] || "") + '" autocomplete="off"></dd></div>';
+        }).join("");
+
+        const card = document.querySelector(".id-card");
+        if (card) card.classList.add("editing");
+        const editButton = document.getElementById("id-edit");
+        const deleteButton = document.getElementById("id-delete");
+        const actions = document.getElementById("id-actions");
+        if (editButton) editButton.hidden = true;
+        if (deleteButton) deleteButton.hidden = true;
+        if (actions) actions.hidden = false;
+      }
+
+      function enterEdit() {
+        if (!canEditIdCard()) return;
+        idEditing = true;
+        pendingPhoto = null;
+        renderEditor();
+      }
+
+      function leaveEdit() {
+        idEditing = false;
+        pendingPhoto = null;
+        renderStudentCard();
+      }
+
+      function saveEdit() {
+        if (!canEditIdCard() || !idEditing) return;
+        const vals = {};
+        let missing = false;
+        ID_FIELDS.forEach(function (field) {
+          const input = document.getElementById("f-" + field[0]);
+          if (!input) { missing = true; return; }
+          vals[field[0]] = input.value.trim();
+        });
+        if (missing) return;
+        if (!vals.name) { if (window.showToast) showToast("Full Name is required", "error"); return; }
+        if (!vals.idNumber) { if (window.showToast) showToast("Student ID Number is required", "error"); return; }
+
+        try {
+          Object.keys(SAVE_KEYS).forEach(function (key) { localStorage.setItem(SAVE_KEYS[key], vals[key]); });
+          if (pendingPhoto) localStorage.setItem("dl-user-photo", pendingPhoto);
+          idEditing = false;
+          pendingPhoto = null;
+          renderStudentCard();
+          notifyProfileUpdate();
+          if (window.showToast) showToast("ID card updated", "success");
+        } catch (e) {
+          if (window.showToast) showToast("Could not save ID card; storage may be full.", "error");
+        }
+      }
+
+      function deleteEdit() {
+        if (!canEditIdCard()) return;
+        if (!window.confirm("Are you sure you want to remove saved student-card overrides? Verified reference data will remain available.")) return;
+        try {
+          CARD_DELETE_KEYS.forEach(function (key) { localStorage.removeItem(key); });
+          idEditing = false;
+          pendingPhoto = null;
+          renderStudentCard();
+          notifyProfileUpdate();
+        } catch (e) { /* existing verified reference remains available */ }
+      }
+
+      renderStudentCard();
+
+      const idCard = document.querySelector(".id-card");
+      if (idCard) {
+        const editButton = document.getElementById("id-edit");
+        const deleteButton = document.getElementById("id-delete");
+        const cancelButton = document.getElementById("id-cancel");
+        const saveButton = document.getElementById("id-save");
+        const photoButton = document.getElementById("photo-btn");
+        const photoFile = document.getElementById("photo-file");
+        if (editButton) editButton.addEventListener("click", enterEdit);
+        if (deleteButton) deleteButton.addEventListener("click", deleteEdit);
+        if (cancelButton) cancelButton.addEventListener("click", leaveEdit);
+        if (saveButton) saveButton.addEventListener("click", saveEdit);
+        if (photoButton) photoButton.addEventListener("click", function () {
+          if (idEditing) { if (photoFile) photoFile.click(); }
+          else location.href = "profile.html";
+        });
+        if (photoFile) photoFile.addEventListener("change", function () {
+          const file = photoFile.files && photoFile.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            pendingPhoto = String(reader.result || "");
+            const photoEl = document.getElementById("studentPhoto");
+            if (photoEl && pendingPhoto) photoEl.src = pendingPhoto;
+          };
+          reader.onerror = function () { if (window.showToast) showToast("Could not read photo", "error"); };
+          reader.readAsDataURL(file);
+          photoFile.value = "";
+        });
+      }
+
+      const profilePhoto = document.getElementById("studentPhoto");
+      if (profilePhoto) {
+        profilePhoto.addEventListener("error", function () {
+          if (profilePhoto.getAttribute("src") !== REFERENCE_STUDENT.photo) profilePhoto.src = REFERENCE_STUDENT.photo;
+        });
+      }
+
+      window.addEventListener("storage", renderStudentCard);
+      window.addEventListener("focus", renderStudentCard);
+      window.addEventListener("pageshow", renderStudentCard);
+      document.addEventListener("dl-profile-update", renderStudentCard);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) renderStudentCard();
+      });
+
+      /* ------------------------------------------------------------------
+         Statistics derived from the rendered content (nothing invented)
+         ------------------------------------------------------------------ */
+      const countCards = function (id) {
+        const grid = document.getElementById(id);
+        return grid ? grid.querySelectorAll(":scope > *").length : 0;
+      };
+      const setStat = function (id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(value);
+      };
+      setStat("statSubjects", countCards("subjectsGrid"));
+      setStat("statResources", countCards("featuredGrid"));
+      setStat("statUpdates", countCards("announcementsGrid"));
+      setStat("statLanguages", 8); /* languages supported by coding.html (existing content) */
+
+      /* ------------------------------------------------------------------
+         Homepage search: live filtering of the rendered content
+         ------------------------------------------------------------------ */
+      const form = document.getElementById("heroSearchForm");
+      const input = document.getElementById("homeSearch");
+      const targets = ["subjectsGrid", "featuredGrid", "announcementsGrid"];
+
+      function applyFilter(raw) {
+        const term = String(raw || "").trim().toLowerCase();
+        targets.forEach(function (id) {
+          const grid = document.getElementById(id);
+          if (!grid) return;
+          grid.querySelectorAll(":scope > *").forEach(function (card) {
+            const match = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+            card.classList.toggle("is-filtered", !match);
+          });
+        });
+        document.body.classList.toggle("searching", term.length > 0);
+      }
+
+      if (input) {
+        input.addEventListener("input", function () { applyFilter(input.value); });
+      }
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          applyFilter(input ? input.value : "");
+          const target = document.getElementById("explore") || document.getElementById("featuredSection");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+      /* ------------------------------------------------------------------
+         Subtle 3D tilt on cards (fine pointers only)
+         ------------------------------------------------------------------ */
+      if (!reduceMotion && finePointer) {
+        document.querySelectorAll(".tilt").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform =
+              "perspective(720px) rotateX(" + (-y * 3.4).toFixed(2) + "deg) rotateY(" +
+              (x * 3.4).toFixed(2) + "deg) translateY(-3px)";
+          });
+          card.addEventListener("pointerleave", function () {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Reveal sections on scroll (skipped when motion is reduced)
+         ------------------------------------------------------------------ */
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        try {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+          document.documentElement.classList.add("js");
+          document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+        } catch (err) {
+          /* keep everything visible if observation is unavailable */
+        }
+      }
     })();
   </script>
 </body>

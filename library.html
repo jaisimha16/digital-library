@@ -209,7 +209,7 @@
         <nav class="breadcrumb">
           <a href="index.html">Home</a>
           <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
-          <span>Digital Library</a>
+          <span>Digital Library</span>
           <span class="breadcrumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
           <span>Notes & PDFs</span>
         </nav>
@@ -280,6 +280,7 @@
           if (name) {
             localStorage.setItem("dl-logged-in", "true");
             localStorage.setItem("dl-user-name", name);
+            localStorage.setItem("dl-role", "student");
             location.reload();
           }
         });

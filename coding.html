@@ -137,6 +137,33 @@
       height: calc(100% - 40px);
       width: 100%;
     }
+    .editor-status {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      text-align: center;
+      font-size: var(--font-sm);
+      color: var(--text-2);
+      background: var(--surface-glass-strong);
+      backdrop-filter: blur(8px);
+    }
+    .editor-status.is-hidden { display: none; }
+    .editor-status > i {
+      display: none;
+      color: var(--color-error);
+      font-size: 1.6rem;
+    }
+    .editor-status.is-error > i { display: block; }
+    .editor-status.is-error .loader { display: none; }
     .output-content {
       padding: var(--space-4);
       font-family: "Fira Code", "Consolas", "Monaco", monospace;
@@ -381,6 +408,11 @@
           <div class="editor-pane">
             <div class="editor-pane-header">Code Editor</div>
             <div id="editor-container"></div>
+            <div class="editor-status" id="editorStatus" role="status" aria-live="polite">
+              <div class="loader"></div>
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span id="editorStatusText">Loading code editor…</span>
+            </div>
           </div>
           <div class="editor-pane">
             <div class="editor-pane-header">Output / Console</div>
@@ -401,7 +433,7 @@
           <h3 style="font-size:var(--font-lg); margin:0; flex:1;">Live Preview</h3>
         </div>
         <div class="preview-wrap" id="previewFrameWrap">
-          <iframe id="previewFrame" src="about:blank" style="width:100%; height:100%; border:none;" title="Live preview"></iframe>
+          <iframe id="previewFrame" sandbox="allow-scripts" style="width:100%; height:100%; border:none;" title="Live preview"></iframe>
         </div>
       </div>
 
@@ -418,13 +450,19 @@
   </main>
 
   <script>
-    const MonacoEnvironment = {
-      getWorkerUrl: function (moduleId, label) {
-        if (label === 'json') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/json/json.worker.js';
-        if (label === 'css') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/css/css.worker.js';
-        if (label === 'html') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/html/html.worker.js';
-        if (label === 'typescript' || label === 'javascript') return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/language/typescript/ts.worker.js';
-        return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/editor/editor.worker.js';
+    /* Workers must be same-origin. Monaco is served from jsDelivr, so wrap
+       the CDN worker script in a blob worker instead of pointing directly
+       at the cross-origin URL. */
+    self.MonacoEnvironment = {
+      getWorker: function (moduleId, label) {
+        const base = "https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/";
+        /* Workers must be same-origin. The blob worker bootstraps Monaco's
+           workerMain with the CDN base URL so relative module loads resolve. */
+        const blob = new Blob([
+          "self.MonacoEnvironment = { baseUrl: " + JSON.stringify(base) + " };",
+          "importScripts(" + JSON.stringify(base + "vs/base/worker/workerMain.js") + ");"
+        ], { type: "text/javascript" });
+        return new Worker(URL.createObjectURL(blob));
       }
     };
   </script>
@@ -446,54 +484,119 @@
           if (name) {
             localStorage.setItem("dl-logged-in", "true");
             localStorage.setItem("dl-user-name", name);
+            localStorage.setItem("dl-role", "student");
             location.reload();
           }
         });
       }
 
+      const STORAGE_PREFIX = "dl-code-";
+      const languageSelect = document.getElementById("languageSelect");
+      const editorStatus = document.getElementById("editorStatus");
+      const editorStatusText = document.getElementById("editorStatusText");
       let editor = null;
       let monacoReady = false;
+      let currentLang = languageSelect ? languageSelect.value : "python";
+      let suppressSave = false;
+      let saveTimer = null;
+
+      function showEditorStatus(message, isError) {
+        if (!editorStatus) return;
+        editorStatus.classList.remove("is-hidden");
+        editorStatus.classList.toggle("is-error", !!isError);
+        if (editorStatusText) editorStatusText.textContent = message;
+      }
+
+      function hideEditorStatus() {
+        if (editorStatus) editorStatus.classList.add("is-hidden");
+      }
+
+      function readCode(lang) {
+        try { return localStorage.getItem(STORAGE_PREFIX + lang); } catch (e) { return null; }
+      }
+
+      function saveCode(lang) {
+        clearTimeout(saveTimer);
+        if (!editor) return;
+        try { localStorage.setItem(STORAGE_PREFIX + lang, editor.getValue()); } catch (e) { /* storage unavailable */ }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveCode(currentLang), 250);
+      }
+
+      function loadLanguage(lang) {
+        if (!editor) return;
+        monaco.editor.setModelLanguage(editor.getModel(), getMonacoLanguage(lang));
+        const saved = readCode(lang);
+        suppressSave = true;
+        editor.setValue(saved !== null ? saved : getSampleCode(lang));
+        suppressSave = false;
+        currentLang = lang;
+        editor.focus();
+        updatePreview();
+      }
 
       function initMonaco() {
-        require(["vs/editor/editor.main"], function () {
-          const container = document.getElementById("editor-container");
-          const lang = document.getElementById("languageSelect").value;
-          const modelValue = getSampleCode(lang);
+        if (typeof require === "undefined") {
+          showEditorStatus("Could not load the code editor. Check your connection and reload the page.", true);
+          return;
+        }
+        const loadTimer = setTimeout(() => {
+          if (!monacoReady) showEditorStatus("The code editor is taking too long to load. Check your connection and reload the page.", true);
+        }, 15000);
+        try {
+          require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs" } });
+          require(["vs/editor/editor.main"], function () {
+            clearTimeout(loadTimer);
+            const container = document.getElementById("editor-container");
+            currentLang = languageSelect ? languageSelect.value : "python";
+            const saved = readCode(currentLang);
 
-          editor = monaco.editor.create(container, {
-            value: modelValue,
-            language: lang,
-            theme: document.documentElement.hasAttribute("data-theme") ? "vs-dark" : "vs",
-            automaticLayout: true,
-            lineNumbers: "on",
-            minimap: { enabled: true },
-            fontSize: 14,
-            fontFamily: "'Fira Code', 'Consolas', 'Monaco', monospace",
-            wordWrap: "on",
-            quickSuggestions: true,
-            suggestOnTriggerCharacters: true,
-            acceptSuggestionOnCommitCharacter: true,
-            acceptSuggestionOnEnter: "on",
-            tabSize: 2,
-            insertSpaces: true,
-            scrollBeyondLastLine: false,
-          });
+            editor = monaco.editor.create(container, {
+              value: saved !== null ? saved : getSampleCode(currentLang),
+              language: getMonacoLanguage(currentLang),
+              theme: document.documentElement.getAttribute("data-theme") === "light" ? "vs" : "vs-dark",
+              automaticLayout: true,
+              lineNumbers: "on",
+              minimap: { enabled: true },
+              fontSize: 14,
+              fontFamily: "'Fira Code', 'Consolas', 'Monaco', monospace",
+              wordWrap: "on",
+              quickSuggestions: true,
+              suggestOnTriggerCharacters: true,
+              acceptSuggestionOnCommitCharacter: true,
+              acceptSuggestionOnEnter: "on",
+              tabSize: 2,
+              insertSpaces: true,
+              scrollBeyondLastLine: false,
+            });
 
-          monacoReady = true;
-
-          if (localStorage.getItem("dl-logged-in") === "true") {
-            const saved = localStorage.getItem("dl-code-" + lang);
-            if (saved) editor.setValue(saved);
-          }
-
-          editor.onDidChangeModelContent(() => {
-            if (localStorage.getItem("dl-logged-in") === "true") {
-              localStorage.setItem("dl-code-" + lang, editor.getValue());
+            monacoReady = true;
+            hideEditorStatus();
+            const runBtn = document.getElementById("btnRun");
+            if (runBtn) {
+              runBtn.disabled = false;
+              runBtn.classList.remove("disabled");
             }
-            updatePreview();
+
+            editor.onDidChangeModelContent(() => {
+              if (suppressSave) return;
+              scheduleSave();
+              updatePreview();
+            });
+          }, function () {
+            clearTimeout(loadTimer);
+            showEditorStatus("Could not load the code editor. Check your connection and reload the page.", true);
           });
-        });
+        } catch (e) {
+          clearTimeout(loadTimer);
+          showEditorStatus("Could not load the code editor. Check your connection and reload the page.", true);
+        }
       }
+
+      window.addEventListener("beforeunload", () => saveCode(currentLang));
 
       function getSampleCode(lang) {
         const samples = {
@@ -516,13 +619,22 @@
 
       const btnRun = document.getElementById("btnRun");
       btnRun.addEventListener("click", () => {
+        if (!monacoReady || !editor) return;
         const output = document.getElementById("outputDisplay");
-        output.innerHTML = `
-          <div class="output-line warn">[Notice] Secure code execution is not available in this frontend-only version.</div>
-          <div class="output-line info">Your code is ready in the editor.</div>
-          <div class="output-line info">Backend integration is required to execute Python, C, C++, Java, and SQL securely.</div>
-          <div class="output-line info">HTML/CSS/JavaScript preview is shown below when available.</div>
-        `;
+        const lang = languageSelect.value;
+        if (lang === "html" || lang === "css" || lang === "javascript") {
+          updatePreview();
+          output.innerHTML = `
+            <div class="output-line success">Preview updated for ${lang.toUpperCase()}.</div>
+            <div class="output-line info">See the Live Preview section below.</div>
+          `;
+        } else {
+          output.innerHTML = `
+            <div class="output-line warn">[Notice] Secure code execution is not available in this frontend-only version.</div>
+            <div class="output-line info">Your code is ready in the editor.</div>
+            <div class="output-line info">Backend integration is required to execute Python, C, C++, Java, and SQL securely.</div>
+          `;
+        }
         output.scrollTop = output.scrollHeight;
       });
 
@@ -551,21 +663,17 @@
         URL.revokeObjectURL(url);
       });
 
-      document.getElementById("languageSelect").addEventListener("change", () => {
+      languageSelect.addEventListener("change", () => {
         if (!monacoReady) return;
-        const lang = document.getElementById("languageSelect").value;
-        const model = editor.getModel();
-        monaco.editor.setModelLanguage(model, getMonacoLanguage(lang));
-        editor.setValue(getSampleCode(lang));
-        editor.focus();
-        updatePreview();
+        saveCode(currentLang);
+        loadLanguage(languageSelect.value);
       });
 
       const html = document.documentElement;
       document.querySelectorAll(".theme-toggle").forEach(t => {
         t.addEventListener("click", () => {
           setTimeout(() => {
-            if (editor) editor.updateOptions({ theme: html.hasAttribute("data-theme") ? "vs-dark" : "vs" });
+            if (editor) editor.updateOptions({ theme: html.getAttribute("data-theme") === "light" ? "vs" : "vs-dark" });
           }, 100);
         });
       });
@@ -582,31 +690,96 @@
           if (lang === "css") {
             htmlContent = `<html><head><style>${code}</style></head><body><h1>CSS Preview</h1><p>Your styles are applied above.</p></body></html>`;
           } else if (lang === "javascript") {
-            htmlContent = `<html><head><title>JS Preview</title></head><body><h1>JavaScript Preview</h1><script>${code}</script></body></html>`;
+            htmlContent = `<html><head><title>JS Preview</title></head><body><h1>JavaScript Preview</h1><script>${code}<\/script></body></html>`;
           }
-          const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
-          iframeDoc.open();
-          iframeDoc.write(htmlContent);
-          iframeDoc.close();
+          /* The iframe is sandboxed with allow-scripts only, so the parent
+             cannot (and must not) write into its document. srcdoc keeps the
+             preview isolated from the parent's origin and localStorage. */
+          previewFrame.srcdoc = htmlContent;
         } else {
           previewSection.style.display = "none";
+          previewFrame.srcdoc = "";
         }
       }
 
       const problems = [
-        { title: "Hello World", lang: "python", difficulty: "easy", desc: "Print a greeting message to the console.", tags: ["python", "beginner"] },
-        { title: "Add Two Numbers", lang: "c", difficulty: "easy", desc: "Read two integers and print their sum.", tags: ["c", "basics"] },
-        { title: "Fibonacci Series", lang: "cpp", difficulty: "medium", desc: "Generate the first N Fibonacci numbers.", tags: ["cpp", "loops"] },
-        { title: "Palindrome Check", lang: "java", difficulty: "easy", desc: "Check if a string is a palindrome.", tags: ["java", "strings"] },
-        { title: "DOM Manipulation", lang: "javascript", difficulty: "medium", desc: "Change element text on button click.", tags: ["javascript", "dom"] },
-        { title: "SQL Select Query", lang: "sql", difficulty: "easy", desc: "Select all records from a table.", tags: ["sql", "queries"] },
-        { title: "Responsive Card", lang: "html", difficulty: "medium", desc: "Build a responsive card using HTML/CSS.", tags: ["html", "css", "layout"] },
-        { title: "Prime Number", lang: "python", difficulty: "medium", desc: "Check if a number is prime.", tags: ["python", "math"] },
+        {
+          title: "Hello World", lang: "python", difficulty: "easy",
+          desc: "Print a greeting message to the console.", tags: ["python", "beginner"],
+          starter: `# Print a greeting to the console\nprint("Hello, World!")`
+        },
+        {
+          title: "Add Two Numbers", lang: "c", difficulty: "easy",
+          desc: "Read two integers and print their sum.", tags: ["c", "basics"],
+          starter: `#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf("%d %d", &a, &b);\n    printf("Sum = %d\\n", a + b);\n    return 0;\n}`
+        },
+        {
+          title: "Fibonacci Series", lang: "cpp", difficulty: "medium",
+          desc: "Generate the first N Fibonacci numbers.", tags: ["cpp", "loops"],
+          starter: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) {\n        cout << a << " ";\n        int next = a + b;\n        a = b;\n        b = next;\n    }\n    return 0;\n}`
+        },
+        {
+          title: "Palindrome Check", lang: "java", difficulty: "easy",
+          desc: "Check if a string is a palindrome.", tags: ["java", "strings"],
+          starter: `import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        String reversed = new StringBuilder(s).reverse().toString();\n        System.out.println(s.equalsIgnoreCase(reversed) ? "Palindrome" : "Not a palindrome");\n    }\n}`
+        },
+        {
+          title: "DOM Manipulation", lang: "javascript", difficulty: "medium",
+          desc: "Change element text on button click.", tags: ["javascript", "dom"],
+          starter: `document.body.innerHTML = '<p id="message">Waiting for a click...</p><button id="change">Click me</button>';\ndocument.getElementById("change").addEventListener("click", () => {\n  document.getElementById("message").textContent = "Button clicked!";\n});`
+        },
+        {
+          title: "SQL Select Query", lang: "sql", difficulty: "easy",
+          desc: "Select all records from a table.", tags: ["sql", "queries"],
+          starter: `-- Select all records from the students table\nSELECT * FROM students;`
+        },
+        {
+          title: "Responsive Card", lang: "html", difficulty: "medium",
+          desc: "Build a responsive card using HTML/CSS.", tags: ["html", "css", "layout"],
+          starter: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Responsive Card</title>\n  <style>\n    body { font-family: sans-serif; background: #0b1220; color: #eaf6ff; }\n    .card { max-width: 320px; margin: 2rem auto; padding: 1.5rem; border-radius: 16px; background: #101827; border: 1px solid #36bdf8; }\n    @media (max-width: 480px) { .card { margin: 1rem; } }\n  </style>\n</head>\n<body>\n  <div class="card">\n    <h2>Responsive Card</h2>\n    <p>Resize the preview to see the layout adapt.</p>\n  </div>\n</body>\n</html>`
+        },
+        {
+          title: "Prime Number", lang: "python", difficulty: "medium",
+          desc: "Check if a number is prime.", tags: ["python", "math"],
+          starter: `n = int(input("Enter a number: "))\n\nif n < 2:\n    print("Not prime")\nelse:\n    is_prime = True\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            is_prime = False\n            break\n    print("Prime" if is_prime else "Not prime")`
+        },
       ];
+
+      function loadProblem(problem) {
+        if (!monacoReady || !editor) {
+          if (typeof showToast === "function") showToast("Editor is still loading", "info");
+          return;
+        }
+        const targetLang = problem.lang;
+        const saved = readCode(targetLang);
+        const willReplace = saved !== null && saved !== problem.starter;
+
+        if (willReplace && !window.confirm("This will replace your saved " + targetLang.toUpperCase() + " code with the starter code. Continue?")) {
+          if (languageSelect.value !== targetLang) {
+            saveCode(currentLang);
+            languageSelect.value = targetLang;
+          }
+          loadLanguage(targetLang);
+          return;
+        }
+
+        if (languageSelect.value !== targetLang) {
+          saveCode(currentLang);
+          languageSelect.value = targetLang;
+          loadLanguage(targetLang);
+        }
+
+        suppressSave = true;
+        editor.setValue(problem.starter);
+        suppressSave = false;
+        saveCode(targetLang);
+        editor.focus();
+        updatePreview();
+      }
 
       const problemsGrid = document.getElementById("problemsGrid");
       if (problemsGrid) {
-        problemsGrid.innerHTML = problems.map(p => `
+        problemsGrid.innerHTML = problems.map((p, idx) => `
           <div class="problem-card slide-up">
             <div class="problem-meta">
               <span class="difficulty diff-${p.difficulty}">${p.difficulty}</span>
@@ -614,17 +787,14 @@
             </div>
             <h4>${p.title}</h4>
             <p>${p.desc}</p>
-            <button class="btn btn-primary" style="width:100%; padding:0.5rem;">Load in Editor</button>
+            <button class="btn btn-primary load-problem" data-problem="${idx}" style="width:100%; padding:0.5rem;">Load in Editor</button>
           </div>
         `).join("");
 
-        problemsGrid.querySelectorAll("button").forEach((btn, idx) => {
+        problemsGrid.querySelectorAll(".load-problem").forEach(btn => {
           btn.addEventListener("click", () => {
-            if (!monacoReady) return;
-            const p = problems[idx];
-            const langSel = document.getElementById("languageSelect");
-            langSel.value = p.lang;
-            langSel.dispatchEvent(new Event("change"));
+            const problem = problems[Number(btn.getAttribute("data-problem"))];
+            if (problem) loadProblem(problem);
           });
         });
       }

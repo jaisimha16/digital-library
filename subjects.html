@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subjects | Digital Library</title>
-  <meta name="description" content="Browse Computer Science & Engineering subjects organized by semester and module." />
+  <meta name="description" content="Browse the Cloud Computing and Data Science Laboratory learning environments." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,106 +14,155 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    .semester-filter {
-      display: flex;
-      gap: var(--space-2);
-      overflow-x: auto;
-      padding-bottom: var(--space-4);
-      margin-bottom: var(--space-6);
-      scrollbar-width: none;
-    }
-    .semester-filter::-webkit-scrollbar { display: none; }
-    .semester-chip {
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-full);
-      background: var(--color-bg-tertiary);
-      color: var(--color-text-secondary);
-      font-size: var(--font-sm);
-      font-weight: 500;
-      white-space: nowrap;
-      transition: all var(--transition-fast);
-      cursor: pointer;
-    }
-    .semester-chip:hover, .semester-chip.active {
-      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
-      color: #fff;
-      border-color: transparent;
-    }
-    .subjects-list {
+
+    .subjects-grid {
       display: grid;
-      gap: var(--space-4);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
     }
     .subject-row {
-      background: var(--color-bg-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
+      position: relative;
+      overflow: hidden;
       display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      transition: all var(--transition-base);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+      min-height: 260px;
+      padding: clamp(1.35rem, 2.6vw, 2rem);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(420px 240px at 88% 0%, rgba(54, 189, 248, 0.13), transparent 62%),
+        radial-gradient(360px 220px at 0% 112%, rgba(214, 173, 96, 0.1), transparent 60%),
+        var(--gradient-panel);
+      box-shadow: var(--shadow-sm), var(--shadow-inset);
+      backdrop-filter: blur(16px);
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .subject-row::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--lightning), transparent);
+      opacity: 0.7;
     }
     .subject-row:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-1);
       box-shadow: var(--shadow-lg);
-      border-color: var(--color-border-violet);
-      transform: translateY(-2px);
+    }
+    .subject-row:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .subject-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      width: 100%;
     }
     .subject-row .subject-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-      background: var(--color-bg-tertiary);
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      color: var(--color-primary-violet);
+      font-size: 1.6rem;
       flex-shrink: 0;
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-glow-violet);
+      color: var(--lightning);
+      background: var(--gradient-lightning-soft);
+      border: 1px solid var(--line-blue);
+      box-shadow: var(--shadow-glow);
+    }
+    .subject-row.lab .subject-icon {
+      color: var(--gold);
+      background: var(--gradient-gold-soft);
+      border-color: var(--line-1);
+      box-shadow: var(--shadow-glow-gold);
     }
     .subject-row .subject-info {
       flex: 1;
+      min-width: 0;
     }
     .subject-row .subject-info h3 {
-      font-size: var(--font-lg);
-      margin-bottom: var(--space-1);
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      letter-spacing: 0.02em;
+      margin-bottom: var(--space-2);
+      color: var(--text-1);
     }
     .subject-row .subject-info p {
       font-size: var(--font-sm);
-      color: var(--color-text-secondary);
-      margin-bottom: var(--space-1);
+      color: var(--text-2);
+      margin-bottom: var(--space-3);
     }
     .subject-row .subject-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
       font-size: var(--font-xs);
-      color: var(--color-text-muted);
-      display: flex;
-      gap: var(--space-3);
+      color: var(--text-3);
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius-full);
+      background: rgba(7, 11, 20, 0.35);
     }
     .subject-row .action-btn {
-      padding: 0.5rem 1rem;
-      background: linear-gradient(135deg, var(--color-primary-violet), var(--color-neon-purple));
-      color: #fff;
-      border-radius: var(--radius-md);
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-full);
+      background: var(--gradient-gold);
+      color: #1A1206;
       font-size: var(--font-sm);
-      font-weight: 600;
-      transition: all var(--transition-fast);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .subject-row.lab .action-btn {
+      background: var(--gradient-lightning);
+      color: var(--midnight);
     }
     .subject-row .action-btn:hover {
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+      transform: translateX(3px);
+      box-shadow: 0 8px 24px -10px var(--glow-blue);
+    }
+    .subject-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line-1);
+      border-radius: var(--radius-full);
+      background: rgba(214, 173, 96, 0.08);
+    }
+    .subject-row.lab .subject-badge {
+      color: var(--lightning);
+      border-color: var(--line-blue);
+      background: rgba(54, 189, 248, 0.08);
     }
     .breadcrumb-section {
       margin-bottom: var(--space-8);
     }
+    @media (max-width: 900px) {
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     @media (max-width: 640px) {
       .subject-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-3);
+        min-height: 0;
       }
       .subject-row .action-btn {
-        align-self: flex-end;
+        align-self: stretch;
+        justify-content: center;
       }
     }
   </style>
@@ -222,24 +271,12 @@
           <span>Subjects</span>
         </nav>
         <div class="page-header slide-up">
-          <h1>Computer Science Subjects</h1>
-          <p class="page-subtitle">Explore all CSE subjects organized by semester and module</p>
+          <h1>Explore Learning Environments</h1>
+          <p class="page-subtitle">Choose your learning destination and expand your knowledge.</p>
         </div>
       </div>
 
-      <div class="semester-filter">
-        <button class="semester-chip active">All Semesters</button>
-        <button class="semester-chip">Semester 1</button>
-        <button class="semester-chip">Semester 2</button>
-        <button class="semester-chip">Semester 3</button>
-        <button class="semester-chip">Semester 4</button>
-        <button class="semester-chip">Semester 5</button>
-        <button class="semester-chip">Semester 6</button>
-        <button class="semester-chip">Semester 7</button>
-        <button class="semester-chip">Semester 8</button>
-      </div>
-
-      <div class="subjects-list" id="subjectsList">
+      <div class="subjects-grid" id="subjectsList">
         <!-- Subjects injected via JS -->
       </div>
     </section>
@@ -249,46 +286,49 @@
   <script>
     (function () {
       const subjects = [
-        { id: "py", name: "Python Programming", icon: "fa-brands fa-python", color: "blue", meta: "6 Modules • 55 Resources", semester: "Semester 3" },
-        { id: "java", name: "Java Programming", icon: "fa-brands fa-java", color: "cyan", meta: "5 Modules • 48 Resources", semester: "Semester 4" },
-        { id: "cpp", name: "C and C++", icon: "fa-brands fa-cuttlefish", color: "blue", meta: "5 Modules • 52 Resources", semester: "Semester 2" },
-        { id: "dsa", name: "Data Structures & Algorithms", icon: "fa-solid fa-sitemap", color: "cyan", meta: "8 Modules • 94 Resources", semester: "Semester 3" },
-        { id: "dbms", name: "Database Management Systems", icon: "fa-solid fa-database", color: "blue", meta: "6 Modules • 61 Resources", semester: "Semester 4" },
-        { id: "os", name: "Operating Systems", icon: "fa-solid fa-layer-group", color: "cyan", meta: "5 Modules • 44 Resources", semester: "Semester 5" },
-        { id: "cn", name: "Computer Networks", icon: "fa-solid fa-network-wired", color: "blue", meta: "5 Modules • 49 Resources", semester: "Semester 5" },
-        { id: "ai", name: "AI & Machine Learning", icon: "fa-solid fa-robot", color: "cyan", meta: "7 Modules • 73 Resources", semester: "Semester 7" },
-        { id: "bigdata", name: "Big Data Analytics", icon: "fa-solid fa-database", color: "blue", meta: "4 Modules • 36 Resources", semester: "Semester 7" },
-        { id: "web", name: "Web Development", icon: "fa-solid fa-code", color: "cyan", meta: "6 Modules • 58 Resources", semester: "Semester 6" },
-        { id: "se", name: "Software Engineering", icon: "fa-solid fa-laptop-code", color: "blue", meta: "5 Modules • 41 Resources", semester: "Semester 6" },
-        { id: "cyber", name: "Cyber Security", icon: "fa-solid fa-shield-halved", color: "cyan", meta: "4 Modules • 39 Resources", semester: "Semester 8" },
-        { id: "ds", name: "Data Science", icon: "fa-solid fa-chart-line", color: "blue", meta: "5 Modules • 42 Resources", semester: "Semester 7" },
-        { id: "cloud", name: "Cloud Computing", icon: "fa-solid fa-cloud", color: "cyan", meta: "4 Modules • 38 Resources", semester: "Semester 8" },
+        {
+          name: "Cloud Computing",
+          icon: "fa-solid fa-cloud",
+          href: "index.html#explore",
+          external: false,
+          lab: false,
+          badge: "Core Subject",
+          description: "Cloud infrastructure, services and distributed systems.",
+          meta: "4 Modules • 38 Resources",
+          action: "Explore Subject"
+        },
+        {
+          name: "Data Science Laboratory",
+          icon: "fa-solid fa-flask",
+          href: "https://jaisimha16.github.io/ds-lab-website/",
+          external: true,
+          lab: true,
+          badge: "Laboratory",
+          description: "Hands-on data science experiments and practical work.",
+          meta: "External lab environment",
+          action: "Open Lab"
+        }
       ];
 
       const list = document.getElementById("subjectsList");
       if (list) {
         list.innerHTML = subjects.map(s => `
-          <div class="subject-row slide-up">
-            <div class="subject-icon">
-              <i class="${s.icon}"></i>
+          <a class="subject-row slide-up${s.lab ? " lab" : ""}" href="${s.href}"${s.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+            <div class="subject-card-head">
+              <div class="subject-icon">
+                <i class="${s.icon}"></i>
+              </div>
+              <span class="subject-badge">${s.badge}</span>
             </div>
             <div class="subject-info">
               <h3>${s.name}</h3>
-              <p>Computer Science & Engineering — ${s.semester}</p>
+              <p>${s.description}</p>
               <div class="subject-meta">${s.meta}</div>
             </div>
-            <button class="action-btn">Open Subject</button>
-          </div>
+            <span class="action-btn">${s.action} <i class="fa-solid ${s.external ? "fa-arrow-up-right-from-square" : "fa-arrow-right"}"></i></span>
+          </a>
         `).join("");
       }
-
-      const chips = document.querySelectorAll(".semester-chip");
-      chips.forEach(chip => {
-        chip.addEventListener("click", () => {
-          chips.forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-        });
-      });
 
       const loginBtn = document.getElementById("loginBtn");
       const userAvatar = document.getElementById("userAvatar");
@@ -302,6 +342,7 @@
           if (name) {
             localStorage.setItem("dl-logged-in", "true");
             localStorage.setItem("dl-user-name", name);
+            localStorage.setItem("dl-role", "student");
             location.reload();
           }
         });
