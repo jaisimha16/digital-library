@@ -259,7 +259,7 @@
           <h3 style="font-size:var(--font-base); font-weight:600; margin:0;" id="pdfTitle">Document</h3>
           <p style="font-size:var(--font-xs); color:var(--color-text-muted); margin:0;" id="pdfMeta">Loading...</p>
         </div>
-        <button class="btn-icon" id="closePdf"><i class="fa-solid fa-xmark"></i></button>
+        <button class="btn-icon" id="closePdf" aria-label="Close PDF viewer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="pdf-viewer-body">
         <div class="pdf-placeholder" id="pdfPlaceholder">
@@ -330,7 +330,7 @@
               <p class="resource-description">${r.subject} — ${r.category}</p>
               <div class="resource-actions">
                 <button class="btn btn-primary view-resource" data-title="${r.title}" data-meta="${r.size} • ${r.pages > 0 ? r.pages + ' pages' : ''}">${r.type === "Video" ? "Watch" : "View"}</button>
-                <button class="btn btn-ghost"><i class="fa-solid fa-download"></i></button>
+                <button class="btn btn-ghost" aria-label="Download resource"><i class="fa-solid fa-download"></i></button>
               </div>
             </div>
           </article>

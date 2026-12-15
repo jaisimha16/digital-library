@@ -19,6 +19,7 @@
       grid-template-columns: 260px 1fr;
       gap: var(--space-8);
     }
+    .admin-wrap > * { min-width: 0; }
     .admin-sidebar-card {
       background: var(--color-bg-secondary);
       border: 1px solid var(--color-border);
@@ -334,7 +335,7 @@
                     <td>Lecture Notes</td>
                     <td>2.4 MB</td>
                     <td><span class="badge badge-success">Active</span></td>
-                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><button class="btn btn-icon" aria-label="Edit resource"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon" aria-label="Delete resource"><i class="fa-solid fa-trash"></i></button></td>
                   </tr>
                   <tr>
                     <td>DBMS Normalization</td>
@@ -342,7 +343,7 @@
                     <td>Reference</td>
                     <td>5.1 MB</td>
                     <td><span class="badge badge-success">Active</span></td>
-                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><button class="btn btn-icon" aria-label="Edit resource"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon" aria-label="Delete resource"><i class="fa-solid fa-trash"></i></button></td>
                   </tr>
                   <tr>
                     <td>OS Process Scheduling</td>
@@ -350,7 +351,7 @@
                     <td>Lab Manual</td>
                     <td>1.8 MB</td>
                     <td><span class="badge badge-success">Active</span></td>
-                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><button class="btn btn-icon" aria-label="Edit resource"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon" aria-label="Delete resource"><i class="fa-solid fa-trash"></i></button></td>
                   </tr>
                 </tbody>
               </table>
@@ -393,7 +394,7 @@
                     <td>CSE</td>
                     <td>14</td>
                     <td><span class="badge badge-success">Active</span></td>
-                    <td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><button class="btn btn-icon" aria-label="Edit department"><i class="fa-solid fa-pen"></i></button><button class="btn btn-icon" aria-label="Delete department"><i class="fa-solid fa-trash"></i></button></td>
                   </tr>
                 </tbody>
               </table>
@@ -497,9 +498,9 @@
               <table class="data-table">
                 <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
                 <tbody>
-                  <tr><td>Alice Smith</td><td>alice@college.edu</td><td>Student</td><td>Dec 1, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
-                  <tr><td>Bob Johnson</td><td>bob@college.edu</td><td>Student</td><td>Dec 3, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
-                  <tr><td>Dr. Sarah Chen</td><td>sarah@digitallibrary.academy</td><td>Faculty</td><td>Nov 28, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon"><i class="fa-solid fa-pen"></i></button></td></tr>
+                  <tr><td>Alice Smith</td><td>alice@college.edu</td><td>Student</td><td>Dec 1, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon" aria-label="Edit user"><i class="fa-solid fa-pen"></i></button></td></tr>
+                  <tr><td>Bob Johnson</td><td>bob@college.edu</td><td>Student</td><td>Dec 3, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon" aria-label="Edit user"><i class="fa-solid fa-pen"></i></button></td></tr>
+                  <tr><td>Dr. Sarah Chen</td><td>sarah@digitallibrary.academy</td><td>Faculty</td><td>Nov 28, 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-icon" aria-label="Edit user"><i class="fa-solid fa-pen"></i></button></td></tr>
                 </tbody>
               </table>
             </div>
