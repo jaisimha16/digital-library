@@ -93,7 +93,7 @@
   /* Main header: exactly eight destinations; all pages and sidebar routes remain intact. */
   const NAV = [
     { label: "Home", icon: "fa-house", href: "index.html", match: ["index.html"] },
-    { label: "Cloud Computing", icon: "fa-cloud", href: "subjects.html", match: [] },
+    { label: "Cloud Computing", icon: "fa-cloud", href: "cloud.html", match: ["cloud.html"] },
     { label: "Subjects", icon: "fa-book", href: "subjects.html", match: ["subjects.html"] },
     { label: "Hackathon", icon: "fa-trophy", href: "projects.html", match: [] },
     { label: "Projects", icon: "fa-folder-open", href: "projects.html", match: ["projects.html"] },
@@ -412,8 +412,9 @@
     const subjectsGrid = document.getElementById("subjectsGrid");
     if (subjectsGrid) {
       subjectsGrid.innerHTML = subjects.map(function (s) {
+        var href = s.id === "cc" ? "cloud.html" : "subjects.html";
         return (
-          '<a href="subjects.html" class="subject-card slide-up">' +
+          '<a href="' + href + '" class="subject-card slide-up">' +
             '<div class="subject-header">' +
               '<div class="subject-icon ' + s.color + '"><i class="' + s.icon + '"></i></div>' +
               '<div class="subject-info"><h3>' + s.name + "</h3><p>Computer Science & Engineering</p></div>" +
