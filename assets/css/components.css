@@ -1119,3 +1119,30 @@
   .hero-search.hero-search input { font-size: 0.86rem; }
   .hero-search.hero-search .hero-search-btn { padding: 0.68rem 0.68rem; font-size: 0.84rem; }
 }
+
+/* ===== Homepage hero heading size balance (Phase 24, scoped override) ===== */
+[data-theme="light"] .hero-content .hero-title-line.hero-title-cloud {
+  color: #13233D;
+  -webkit-text-fill-color: #13233D;
+}
+[data-theme="light"] .hero-content .hero-title-line.hero-title-computing {
+  -webkit-text-fill-color: transparent;
+}
+.hero-content .hero-title.hero-title-cloud-main {
+  font-size: clamp(2.2rem, 5.2vw, 4.5rem);
+}
+@media (max-width: 768px) {
+  .hero-content .hero-title.hero-title-cloud-main {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+}
+@media (max-width: 420px) {
+  .hero-content .hero-title.hero-title-cloud-main {
+    font-size: clamp(1.7rem, 8.5vw, 2.45rem);
+  }
+}
+@media (max-width: 360px) {
+  .hero-content .hero-title.hero-title-cloud-main {
+    font-size: 1.75rem;
+  }
+}
