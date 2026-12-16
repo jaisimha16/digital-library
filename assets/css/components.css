@@ -1093,3 +1093,29 @@
   overflow: hidden;
   margin-top: var(--space-4);
 }
+
+/* ===== Homepage hero polish (Phase 21, scoped overrides) ===== */
+[data-theme="light"] .hero-actions .hero-btn-outline {
+  color: #055A82;
+  border-color: rgba(5, 90, 130, 0.52);
+  background: rgba(255, 255, 255, 0.74);
+}
+[data-theme="light"] .hero-actions .hero-btn-outline i {
+  color: #055A82;
+}
+[data-theme="light"] .hero-actions .hero-btn-outline:hover,
+[data-theme="light"] .hero-actions .hero-btn-outline:focus-visible {
+  color: #044B6D;
+  border-color: rgba(5, 90, 130, 0.75);
+  background: rgba(54, 189, 248, 0.10);
+}
+@media (max-width: 420px) {
+  .hero-search.hero-search { gap: 0.45rem; padding: 0.32rem 0.32rem 0.32rem 0.72rem; }
+  .hero-search.hero-search input { font-size: 0.9rem; min-width: 0; text-overflow: ellipsis; }
+  .hero-search.hero-search .hero-search-btn { padding: 0.72rem 0.8rem; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0; }
+}
+@media (max-width: 360px) {
+  .hero-search.hero-search { gap: 0.35rem; padding: 0.28rem 0.28rem 0.28rem 0.62rem; }
+  .hero-search.hero-search input { font-size: 0.86rem; }
+  .hero-search.hero-search .hero-search-btn { padding: 0.68rem 0.68rem; font-size: 0.84rem; }
+}

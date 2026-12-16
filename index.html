@@ -96,8 +96,8 @@
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.6vw, 4.8rem);
-      line-height: 0.96;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 0.92;
       letter-spacing: 0.01em;
       margin: 0 0 18px;
       text-transform: uppercase;
@@ -105,11 +105,40 @@
       text-shadow: 0 10px 40px rgba(0,0,0,0.35);
     }
     .hero-title-line { display: block; }
+    .hero-title-cloud { color: #F3FAFF; -webkit-text-fill-color: #F3FAFF; text-shadow: 0 6px 30px rgba(0,0,0,0.35); }
+    .hero-title-computing {
+      background: linear-gradient(135deg, #F0D48A 0%, #D6AD60 30%, #8EDFFF 72%, #36BDF8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 26px rgba(54,189,248,0.18));
+    }
     .hero-title-accent {
       background: linear-gradient(135deg, #E8C98E 0%, #D6AD60 28%, #7DD8FF 62%, #36BDF8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       filter: drop-shadow(0 0 24px rgba(54,189,248,0.18));
     }
+    .hero-cloud-visual { margin-top: 22px; max-width: 760px; position: relative; z-index: 2; }
+    .cloud-visual-frame {
+      position: relative;
+      border-radius: 22px;
+      padding: 10px 10px 0;
+      background: linear-gradient(180deg, rgba(18,30,48,0.30), rgba(8,14,24,0.05));
+      border: 1px solid rgba(214,173,96,0.14);
+      box-shadow: 0 20px 60px -30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(234,246,255,0.06);
+      overflow: hidden;
+    }
+    .cloud-visual-frame::before {
+      content:""; position:absolute; inset:-20% 10% auto 10%; height:60%;
+      background: radial-gradient(ellipse at center, rgba(54,189,248,0.20), transparent 70%);
+      pointer-events:none;
+    }
+    .cloud-visual-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.35)); }
+    .cloud-visual-img { width: 100%; height: auto; display: block; object-fit: contain; filter: drop-shadow(0 12px 28px rgba(54,189,248,0.18)) drop-shadow(0 18px 34px rgba(0,0,0,0.35)); }
+    [data-theme="light"] .hero-title-cloud { color: #13233D; -webkit-text-fill-color: #13233D; text-shadow: none; }
+    [data-theme="light"] .hero-title-computing {
+      background: linear-gradient(135deg, #9A7433 0%, #C49B52 30%, #0A6A93 72%, #2C97C8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter:none;
+    }
+    [data-theme="light"] .cloud-visual-frame { background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(240,246,252,0.35)); border-color: rgba(154,116,51,0.2); }
     .hero-subtitle {
       font-size: clamp(1rem, 1.6vw, 1.22rem);
       color: #C8D8EA;
@@ -1943,46 +1972,14 @@
           <span class="storm-particle" style="--x:90%; --s:2px; --d:15s; --delay:5s;"></span>
         </div>
 
-        <svg class="hero-network" viewBox="0 0 1200 700" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="netGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#D6AD60" stop-opacity=".9"/>
-              <stop offset="100%" stop-color="#36BDF8" stop-opacity=".7"/>
-            </linearGradient>
-            <radialGradient id="netGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#36BDF8" stop-opacity=".35"/>
-              <stop offset="100%" stop-color="#36BDF8" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <g stroke="url(#netGold)" stroke-width="1" fill="none" opacity=".55">
-            <path d="M120 520 C 260 420, 420 430, 560 340 S 860 220, 1040 260" />
-            <path d="M180 610 C 340 520, 520 560, 700 430 S 960 320, 1120 360" opacity=".45"/>
-            <path d="M560 340 L 700 430 M560 340 L 480 220 M700 430 L 860 470 M860 470 L 1040 260" opacity=".5"/>
-          </g>
-          <g fill="#36BDF8">
-            <circle cx="560" cy="340" r="5" opacity=".9"/><circle cx="560" cy="340" r="18" fill="url(#netGlow)"/>
-            <circle cx="700" cy="430" r="4" opacity=".8"/><circle cx="700" cy="430" r="14" fill="url(#netGlow)"/>
-            <circle cx="1040" cy="260" r="4" opacity=".75"/><circle cx="1040" cy="260" r="14" fill="url(#netGlow)"/>
-            <circle cx="480" cy="220" r="3.5" fill="#D6AD60" opacity=".85"/>
-            <circle cx="860" cy="470" r="3.5" fill="#D6AD60" opacity=".8"/>
-            <circle cx="260" cy="470" r="3" opacity=".55"/>
-            <circle cx="920" cy="340" r="3" opacity=".55"/>
-          </g>
-          <g stroke="#EAF6FF" stroke-opacity=".12" fill="none">
-            <ellipse cx="780" cy="360" rx="260" ry="120"/>
-            <ellipse cx="780" cy="360" rx="360" ry="170" opacity=".6"/>
-          </g>
-        </svg>
-
         <div class="hero-inner">
           <div class="hero-content slide-up">
             <p class="hero-brand-label"><span class="hero-brand-mark" aria-hidden="true"></span>DIGITAL LIBRARY</p>
-            <p class="hero-tagline">Cloud Computing &bull; Knowledge Without Limits</p>
+            <p class="hero-tagline">Knowledge Without Limits</p>
 
-            <h1 class="hero-title" id="heroTitle">
-              <span class="hero-title-line">Enter the</span>
-              <span class="hero-title-line">World of</span>
-              <span class="hero-title-line hero-title-accent">Knowledge</span>
+            <h1 class="hero-title hero-title-cloud-main" id="heroTitle">
+              <span class="hero-title-line hero-title-cloud">Cloud</span>
+              <span class="hero-title-line hero-title-computing">Computing</span>
             </h1>
 
             <p class="hero-subtitle">Explore. Learn. Create. <span>Build Your Future.</span></p>
@@ -2005,10 +2002,11 @@
               </a>
             </div>
 
-            <div class="hero-trust" aria-label="Highlights">
-              <span class="hero-trust-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud Learning</span>
-              <span class="hero-trust-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Asgard Experience</span>
-              <span class="hero-trust-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Student Workspace</span>
+            <!-- 3D Cloud Computing illustration (original SVG asset) -->
+            <div class="hero-cloud-visual reveal" aria-label="Cloud computing 3D illustration">
+              <div class="cloud-visual-frame">
+                <img class="cloud-visual-img" src="assets/images/cloud-computing-3d.svg" alt="3D cloud computing illustration showing a luminous cloud, server racks, network connections, and holographic analytics dashboards" width="1600" height="900" loading="eager" decoding="async" />
+              </div>
             </div>
           </div>
 

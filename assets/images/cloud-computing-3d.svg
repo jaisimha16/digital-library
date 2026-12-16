@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="3D cloud computing illustration">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#7BE9FF" stop-opacity="0.78"/>
+      <stop offset="40%" stop-color="#3BADE6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3BADE6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2D58A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F2D58A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7FCFF" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="#D6F1FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6CBCE8" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="cloudShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8E8FF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2D6F9C" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="cloudInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BFEFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4FA8D8" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="metalTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C6E86"/>
+      <stop offset="100%" stop-color="#1A2638"/>
+    </linearGradient>
+    <linearGradient id="metalSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A2638"/>
+      <stop offset="100%" stop-color="#090F19"/>
+    </linearGradient>
+    <linearGradient id="metalFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A3A52"/>
+      <stop offset="100%" stop-color="#111B2B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E3A3"/>
+      <stop offset="45%" stop-color="#D6AD60"/>
+      <stop offset="100%" stop-color="#9A6E2A"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B3F2FF"/>
+      <stop offset="100%" stop-color="#2FA8E0"/>
+    </linearGradient>
+    <linearGradient id="blueV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8BE7FF"/>
+      <stop offset="100%" stop-color="#1E7FB3"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#182A42" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#08111E" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-25%" width="140%" height="170%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="blueGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="goldGlowF" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="drop" x="-10%" y="-10%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="panelShadow" x="-10%" y="-10%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient core glow -->
+  <ellipse cx="800" cy="400" rx="540" ry="190" fill="url(#coreGlow)"/>
+  <ellipse cx="800" cy="740" rx="560" ry="95" fill="#36BDF8" fill-opacity="0.08"/>
+  <ellipse cx="420" cy="340" rx="180" ry="130" fill="#36BDF8" fill-opacity="0.06"/>
+  <ellipse cx="1180" cy="340" rx="180" ry="130" fill="#D6AD60" fill-opacity="0.07"/>
+  <ellipse cx="800" cy="260" rx="260" ry="90" fill="#9EEBFF" fill-opacity="0.07"/>
+
+  <!-- Base platform -->
+  <g filter="url(#drop)">
+    <ellipse cx="800" cy="770" rx="590" ry="72" fill="#0A1322" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.5"/>
+    <ellipse cx="800" cy="755" rx="480" ry="50" fill="none" stroke="url(#blue)" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="800" cy="755" rx="330" ry="32" fill="none" stroke="#D6AD60" stroke-opacity="0.28"/>
+    <ellipse cx="800" cy="755" rx="180" ry="18" fill="none" stroke="#7FE6FF" stroke-opacity="0.18"/>
+    <path d="M290 755 H1310" stroke="#6EDBFF" stroke-opacity="0.15"/>
+    <path d="M800 600 V820" stroke="#6EDBFF" stroke-opacity="0.10"/>
+    <path d="M470 720 L800 640 L1130 720" fill="none" stroke="#D6AD60" stroke-opacity="0.12"/>
+  </g>
+  <!-- platform nodes -->
+  <g fill="#7FE6FF" fill-opacity="0.7">
+    <circle cx="320" cy="755" r="3"/><circle cx="1280" cy="755" r="3"/>
+    <circle cx="470" cy="720" r="3"/><circle cx="1130" cy="720" r="3"/>
+    <circle cx="800" cy="820" r="3" fill="#D6AD60"/>
+  </g>
+
+  <!-- Orbital rings -->
+  <g fill="none">
+    <ellipse cx="800" cy="350" rx="500" ry="160" stroke="#66D7FF" stroke-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="800" cy="355" rx="390" ry="118" stroke="#D6AD60" stroke-opacity="0.22" stroke-width="1.5" transform="rotate(7 800 355)"/>
+    <ellipse cx="800" cy="350" rx="280" ry="84" stroke="#8BE7FF" stroke-opacity="0.14" stroke-width="1.5" transform="rotate(-9 800 350)"/>
+    <!-- orbital dots -->
+    <circle cx="310" cy="360" r="5" fill="#6EDBFF" fill-opacity="0.8" filter="url(#blueGlow)"/>
+    <circle cx="1290" cy="345" r="5" fill="#D6AD60" fill-opacity="0.9" filter="url(#goldGlowF)"/>
+    <circle cx="800" cy="190" r="4" fill="#8BE7FF" fill-opacity="0.7"/>
+    <circle cx="545" cy="430" r="3.5" fill="#D6AD60" fill-opacity="0.7"/>
+    <circle cx="1055" cy="430" r="3.5" fill="#6EDBFF" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Network connection lines -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M340 450 C 450 380, 560 370, 700 330" stroke="url(#blue)" stroke-width="2.5" stroke-opacity="0.75"/>
+    <path d="M1260 450 C 1150 380, 1040 370, 900 330" stroke="url(#blue)" stroke-width="2.5" stroke-opacity="0.75"/>
+    <path d="M470 640 L700 490 L800 550 L900 490 L1130 640" stroke="#7FE6FF" stroke-width="2" stroke-opacity="0.5"/>
+    <path d="M800 500 L800 700" stroke="#D6AD60" stroke-width="2.2" stroke-opacity="0.55"/>
+    <path d="M590 700 L800 620 L1010 700" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.5"/>
+    <path d="M250 420 L420 340 M1350 420 L1180 340" stroke="#66D7FF" stroke-width="1.5" stroke-opacity="0.45"/>
+    <path d="M240 590 L420 560 M1360 590 L1180 560" stroke="#66D7FF" stroke-width="1.2" stroke-opacity="0.35"/>
+    <path d="M470 640 L380 720 M1130 640 L1220 720" stroke="#D6AD60" stroke-width="1.5" stroke-opacity="0.35"/>
+  </g>
+  <!-- data pulses -->
+  <g fill="#A8F0FF">
+    <circle cx="520" cy="395" r="3" opacity="0.9"/><circle cx="1080" cy="395" r="3" opacity="0.9"/>
+    <circle cx="620" cy="560" r="2.5" opacity="0.8"/><circle cx="980" cy="560" r="2.5" opacity="0.8"/>
+    <circle cx="800" cy="610" r="3" fill="#F0D48A" opacity="0.9"/>
+  </g>
+
+  <!-- Left holographic dashboard -->
+  <g transform="translate(90 190)" filter="url(#panelShadow)">
+    <rect x="0" y="0" rx="16" width="270" height="170" fill="url(#panel)" stroke="url(#blue)" stroke-opacity="0.85" stroke-width="1.5"/>
+    <rect x="1" y="1" rx="15" width="268" height="28" fill="#6EDBFF" fill-opacity="0.06"/>
+    <rect x="0" y="0" rx="16" width="270" height="170" fill="url(#glass)"/>
+    <circle cx="18" cy="16" r="3" fill="#6EDBFF"/><circle cx="30" cy="16" r="3" fill="#D6AD60" fill-opacity="0.8"/><circle cx="42" cy="16" r="3" fill="#6EDBFF" fill-opacity="0.4"/>
+    <!-- analytics icon -->
+    <g transform="translate(62 10)" fill="none" stroke="#9EEBFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12 L6 7 L10 9 L15 3" />
+      <polyline points="11,3 15,3 15,7" />
+      <rect x="0" y="14" width="3" height="4" rx="0.6" fill="#6EDBFF" fill-opacity="0.5" stroke="none"/>
+      <rect x="5" y="12" width="3" height="6" rx="0.6" fill="#36BDF8" fill-opacity="0.55" stroke="none"/>
+      <rect x="10" y="10" width="3" height="8" rx="0.6" fill="#D6AD60" fill-opacity="0.7" stroke="none"/>
+    </g>
+    <polyline points="24,128 62,92 96,100 134,64 174,78 214,44 246,56" fill="none" stroke="#6EDBFF" stroke-width="2.8" filter="url(#blueGlow)"/>
+    <polyline points="24,138 62,118 100,124 140,102 180,110 220,90 246,96" fill="none" stroke="#D6AD60" stroke-width="2" stroke-opacity="0.85"/>
+    <g fill="#6EDBFF"><circle cx="62" cy="92" r="4"/><circle cx="134" cy="64" r="4"/><circle cx="214" cy="44" r="4"/></g>
+    <g fill="#D6AD60" fill-opacity="0.9"><circle cx="100" cy="124" r="3"/><circle cx="180" cy="110" r="3"/></g>
+    <rect x="24" y="148" width="56" height="6" rx="3" fill="#D6AD60"/>
+    <rect x="86" y="148" width="78" height="6" rx="3" fill="#36BDF8" fill-opacity="0.8"/>
+    <rect x="170" y="148" width="76" height="6" rx="3" fill="#6EDBFF" fill-opacity="0.35"/>
+    <path d="M24 50 H110 M24 62 H90 M24 74 H120" stroke="#6EDBFF" stroke-opacity="0.2" stroke-width="2"/>
+  </g>
+  <!-- connector from left panel -->
+  <path d="M360 290 C 430 320, 520 320, 620 330" fill="none" stroke="#6EDBFF" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="6 6"/>
+
+  <!-- Right holographic dashboard -->
+  <g transform="translate(1240 190)" filter="url(#panelShadow)">
+    <rect x="0" y="0" rx="16" width="270" height="170" fill="url(#panel)" stroke="url(#gold)" stroke-opacity="0.85" stroke-width="1.5"/>
+    <rect x="1" y="1" rx="15" width="268" height="28" fill="#D6AD60" fill-opacity="0.05"/>
+    <rect x="0" y="0" rx="16" width="270" height="170" fill="url(#glass)"/>
+    <circle cx="18" cy="16" r="3" fill="#D6AD60"/><circle cx="30" cy="16" r="3" fill="#6EDBFF" fill-opacity="0.8"/><circle cx="42" cy="16" r="3" fill="#D6AD60" fill-opacity="0.4"/>
+    <!-- network icon -->
+    <g transform="translate(62 8)" stroke="#F0D48A" stroke-width="1.2" fill="none">
+      <line x1="4" y1="10" x2="12" y2="5"/><line x1="12" y1="5" x2="20" y2="10"/><line x1="12" y1="5" x2="12" y2="14"/>
+      <circle cx="4" cy="10" r="2.2" fill="#6EDBFF" fill-opacity="0.7" stroke="#9EEBFF"/>
+      <circle cx="12" cy="5" r="2.6" fill="#D6AD60" fill-opacity="0.85" stroke="#F0D48A"/>
+      <circle cx="20" cy="10" r="2.2" fill="#6EDBFF" fill-opacity="0.7" stroke="#9EEBFF"/>
+      <circle cx="12" cy="14" r="2" fill="#6EDBFF" fill-opacity="0.55" stroke="#9EEBFF"/>
+    </g>
+    <g stroke="#6EDBFF" stroke-opacity="0.75" stroke-width="1.5">
+      <line x1="75" y1="86" x2="135" y2="62"/><line x1="135" y1="62" x2="195" y2="90"/>
+      <line x1="135" y1="62" x2="135" y2="120"/><line x1="75" y1="86" x2="135" y2="120"/><line x1="195" y1="90" x2="135" y2="120"/>
+      <line x1="75" y1="86" x2="40" y2="118"/><line x1="195" y1="90" x2="230" y2="124"/><line x1="135" y1="120" x2="135" y2="150"/>
+    </g>
+    <g fill="#8BE7FF">
+      <circle cx="75" cy="86" r="6"/><circle cx="135" cy="62" r="9" fill="#D6AD60"/><circle cx="195" cy="90" r="6"/><circle cx="135" cy="120" r="6"/><circle cx="40" cy="118" r="4"/><circle cx="230" cy="124" r="4"/><circle cx="135" cy="150" r="3.5" fill="#D6AD60"/>
+    </g>
+    <circle cx="135" cy="62" r="15" fill="none" stroke="#D6AD60" stroke-opacity="0.8"/>
+    <circle cx="135" cy="62" r="22" fill="none" stroke="#D6AD60" stroke-opacity="0.25"/>
+  </g>
+  <path d="M1240 290 C 1170 320, 1080 320, 980 330" fill="none" stroke="#D6AD60" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 6"/>
+
+  <!-- Bottom-left mini panel -->
+  <g transform="translate(140 540)" filter="url(#panelShadow)">
+    <rect x="0" y="0" rx="14" width="220" height="118" fill="url(#panel)" stroke="#66D7FF" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="0" y="0" rx="14" width="220" height="118" fill="url(#glass)"/>
+    <!-- storage icon -->
+    <g transform="translate(18 12)" fill="none" stroke="#9EEBFF" stroke-width="1.2">
+      <ellipse cx="10" cy="3" rx="10" ry="3" fill="#16304A" fill-opacity="0.8"/>
+      <path d="M0 3 L0 11 C0 12.7 4.5 14 10 14 C15.5 14 20 12.7 20 11 L20 3"/>
+      <path d="M0 7 C0 8.7 4.5 10 10 10 C15.5 10 20 8.7 20 7" />
+      <ellipse cx="10" cy="3" rx="10" ry="3" fill="none"/>
+    </g>
+    <g>
+      <rect x="18" y="46" width="90" height="8" rx="3" fill="#1F3552"/><rect x="18" y="46" width="64" height="8" rx="3" fill="#36BDF8" fill-opacity="0.75"/>
+      <rect x="18" y="62" width="90" height="8" rx="3" fill="#1F3552"/><rect x="18" y="62" width="78" height="8" rx="3" fill="#6EDBFF" fill-opacity="0.6"/>
+      <rect x="18" y="78" width="90" height="8" rx="3" fill="#1F3552"/><rect x="18" y="78" width="46" height="8" rx="3" fill="#D6AD60" fill-opacity="0.75"/>
+      <rect x="18" y="94" width="90" height="8" rx="3" fill="#1F3552"/><rect x="18" y="94" width="70" height="8" rx="3" fill="#36BDF8" fill-opacity="0.55"/>
+    </g>
+    <circle cx="168" cy="72" r="28" fill="none" stroke="url(#blue)" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="168" cy="72" r="22" fill="none" stroke="#6EDBFF" stroke-opacity="0.15"/>
+    <path d="M168 44 A28 28 0 0 1 193 84" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="168" cy="72" r="4" fill="#D6AD60"/>
+  </g>
+
+  <!-- Bottom-right mini panel -->
+  <g transform="translate(1240 540)" filter="url(#panelShadow)">
+    <rect x="0" y="0" rx="14" width="220" height="118" fill="url(#panel)" stroke="#D6AD60" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="0" y="0" rx="14" width="220" height="118" fill="url(#glass)"/>
+    <!-- security icon -->
+    <g transform="translate(18 12)" fill="none" stroke="#F0D48A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="14" height="10" rx="2" fill="#16304A" fill-opacity="0.7" stroke="#9EEBFF"/>
+      <path d="M5 7 L5 5 C5 2.2 7 1 9 1 C11 1 13 2.2 13 5 L13 7"/>
+      <circle cx="9" cy="12" r="1.5" fill="#D6AD60" stroke="none"/>
+    </g>
+    <path d="M110 42 L140 54 V82 C140 100 126 112 110 120 C94 112 80 100 80 82 V54 Z" fill="#122033" stroke="url(#blue)" stroke-width="1.8"/>
+    <path d="M110 42 L140 54 V82 C140 100 126 112 110 120 L110 42 Z" fill="#6EDBFF" fill-opacity="0.04"/>
+    <path d="M99 80 L107 89 L123 69" fill="none" stroke="#D6AD60" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#6EDBFF" stroke-opacity="0.5" stroke-width="1">
+      <line x1="50" y1="60" x2="80" y2="68"/><line x1="50" y1="95" x2="80" y2="90"/>
+      <line x1="170" y1="60" x2="140" y2="68"/><line x1="170" y1="95" x2="140" y2="90"/>
+    </g>
+    <g fill="#6EDBFF"><circle cx="50" cy="60" r="3"/><circle cx="50" cy="95" r="3"/><circle cx="170" cy="60" r="3"/><circle cx="170" cy="95" r="3"/></g>
+  </g>
+
+  <!-- Server rack left -->
+  <g transform="translate(350 465)" filter="url(#drop)">
+    <path d="M0 62 L125 0 L250 62 L125 124 Z" fill="url(#metalTop)" stroke="#6EDBFF" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M0 62 L0 232 L125 294 L125 124 Z" fill="url(#metalSide)" stroke="#6EDBFF" stroke-opacity="0.28"/>
+    <path d="M125 124 L125 294 L250 232 L250 62 Z" fill="url(#metalFront)" stroke="#D6AD60" stroke-opacity="0.28"/>
+    <!-- top vents -->
+    <g stroke="#8BE7FF" stroke-opacity="0.2"><path d="M30 52 L125 5 L220 52"/><path d="M50 62 L125 25 L200 62"/></g>
+    <!-- front slots -->
+    <g>
+      <path d="M16 96 L112 48 L112 74 L16 122 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 136 L112 88 L112 114 L16 162 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 176 L112 128 L112 154 L16 202 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 216 L112 168 L112 194 L16 242 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+    </g>
+    <!-- LEDs and bars -->
+    <g fill="#6EDBFF">
+      <rect x="34" y="108" width="46" height="4" rx="1" opacity="0.95"/><rect x="34" y="148" width="46" height="4" rx="1" opacity="0.8"/>
+      <rect x="34" y="188" width="46" height="4" rx="1" opacity="0.85"/><rect x="34" y="228" width="46" height="4" rx="1" opacity="0.7"/>
+    </g>
+    <g fill="#D6AD60">
+      <circle cx="96" cy="110" r="3.2"/><circle cx="96" cy="150" r="3.2"/><circle cx="96" cy="190" r="3.2"/><circle cx="96" cy="230" r="3.2"/>
+    </g>
+    <!-- side panel details -->
+    <g stroke="#D6AD60" stroke-opacity="0.3" stroke-width="1">
+      <path d="M140 136 L236 88 M140 176 L236 128 M140 216 L236 168 M140 256 L236 208"/>
+    </g>
+    <g stroke="#6EDBFF" stroke-opacity="0.15">
+      <line x1="160" y1="150" x2="160" y2="250"/><line x1="190" y1="135" x2="190" y2="235"/><line x1="220" y1="120" x2="220" y2="220"/>
+    </g>
+  </g>
+
+  <!-- Server rack right -->
+  <g transform="translate(1000 465)" filter="url(#drop)">
+    <path d="M0 62 L125 0 L250 62 L125 124 Z" fill="url(#metalTop)" stroke="#6EDBFF" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M0 62 L0 232 L125 294 L125 124 Z" fill="url(#metalSide)" stroke="#6EDBFF" stroke-opacity="0.28"/>
+    <path d="M125 124 L125 294 L250 232 L250 62 Z" fill="url(#metalFront)" stroke="#D6AD60" stroke-opacity="0.28"/>
+    <g stroke="#8BE7FF" stroke-opacity="0.2"><path d="M30 52 L125 5 L220 52"/><path d="M50 62 L125 25 L200 62"/></g>
+    <g>
+      <path d="M16 96 L112 48 L112 74 L16 122 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 136 L112 88 L112 114 L16 162 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 176 L112 128 L112 154 L16 202 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+      <path d="M16 216 L112 168 L112 194 L16 242 Z" fill="#0A111D" stroke="#6EDBFF" stroke-opacity="0.2"/>
+    </g>
+    <g fill="#6EDBFF">
+      <rect x="34" y="108" width="46" height="4" rx="1" opacity="0.95"/><rect x="34" y="148" width="46" height="4" rx="1" opacity="0.8"/>
+      <rect x="34" y="188" width="46" height="4" rx="1" opacity="0.85"/><rect x="34" y="228" width="46" height="4" rx="1" opacity="0.7"/>
+    </g>
+    <g fill="#D6AD60">
+      <circle cx="96" cy="110" r="3.2"/><circle cx="96" cy="150" r="3.2"/><circle cx="96" cy="190" r="3.2"/><circle cx="96" cy="230" r="3.2"/>
+    </g>
+    <g stroke="#D6AD60" stroke-opacity="0.3" stroke-width="1">
+      <path d="M140 136 L236 88 M140 176 L236 128 M140 216 L236 168 M140 256 L236 208"/>
+    </g>
+    <g stroke="#6EDBFF" stroke-opacity="0.15">
+      <line x1="160" y1="150" x2="160" y2="250"/><line x1="190" y1="135" x2="190" y2="235"/><line x1="220" y1="120" x2="220" y2="220"/>
+    </g>
+  </g>
+
+  <!-- Central server core -->
+  <g transform="translate(675 560)" filter="url(#drop)">
+    <path d="M0 48 L125 0 L250 48 L125 96 Z" fill="url(#metalTop)" stroke="#8BE7FF" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M0 48 L0 160 L125 208 L125 96 Z" fill="url(#metalSide)" stroke="#6EDBFF" stroke-opacity="0.3"/>
+    <path d="M125 96 L125 208 L250 160 L250 48 Z" fill="url(#metalFront)" stroke="#D6AD60" stroke-opacity="0.35"/>
+    <!-- glowing core on top -->
+    <ellipse cx="125" cy="48" rx="44" ry="18" fill="#0C1D30" stroke="url(#blue)" stroke-width="1.5"/>
+    <circle cx="125" cy="48" r="28" fill="#071321" stroke="url(#blue)" stroke-width="2"/>
+    <circle cx="125" cy="48" r="36" fill="none" stroke="#D6AD60" stroke-opacity="0.35"/>
+    <path d="M111 52 C 101 52,101 38,113 38 C 115 28,133 28,135 38 C 147 36,149 52,137 54 L 111 54 Z" fill="none" stroke="#ECFAFF" stroke-width="1.8"/>
+    <circle cx="125" cy="47" r="3" fill="#D6AD60"/>
+    <!-- front details -->
+    <g fill="#6EDBFF">
+      <rect x="28" y="92" width="66" height="5" rx="2" opacity="0.9"/><rect x="28" y="112" width="66" height="5" rx="2" opacity="0.75"/>
+      <rect x="28" y="132" width="66" height="5" rx="2" opacity="0.8"/><rect x="28" y="152" width="66" height="5" rx="2" opacity="0.65"/>
+    </g>
+    <g fill="#D6AD60"><circle cx="106" cy="94" r="3"/><circle cx="106" cy="114" r="3"/><circle cx="106" cy="134" r="3"/><circle cx="106" cy="154" r="3"/></g>
+    <g stroke="#D6AD60" stroke-opacity="0.25"><path d="M140 110 L236 72 M140 140 L236 102 M140 170 L236 132"/></g>
+  </g>
+
+  <!-- Luminous main cloud -->
+  <g filter="url(#softGlow)">
+    <path d="M510 395 C 488 332, 552 262, 638 270 C 660 195, 752 168, 825 218 C 898 155, 1015 192, 1030 282 C 1105 278, 1158 342, 1120 405 C 1168 438, 1148 508, 1075 508 L 555 508 C 480 508, 442 458, 510 395 Z"
+      fill="url(#cloudMain)" stroke="#ECF9FF" stroke-opacity="0.85" stroke-width="2"/>
+    <!-- inner cloud volume -->
+    <path d="M600 420 C 612 374, 668 364, 700 400 C 728 356, 800 355, 826 405 C 864 382, 922 404, 908 448 L 615 448 C 582 448, 578 430, 600 420 Z"
+      fill="url(#cloudInner)" stroke="#9BE4FF" stroke-opacity="0.45"/>
+    <!-- highlight ridges -->
+    <path d="M640 305 C 700 285, 770 290, 830 315" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M700 455 C 750 435, 820 435, 870 452" fill="none" stroke="#7FDBFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <path d="M560 440 C 575 420, 600 415, 620 425" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- cloud underside glow -->
+  <ellipse cx="800" cy="500" rx="220" ry="28" fill="#6EDBFF" fill-opacity="0.1"/>
+
+  <!-- Cloud core emblem -->
+  <g transform="translate(800 355)" filter="url(#blueGlow)">
+    <circle cx="0" cy="0" r="50" fill="#071321" fill-opacity="0.92" stroke="url(#blue)" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#D6AD60" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="72" fill="none" stroke="#6EDBFF" stroke-opacity="0.12" stroke-dasharray="8 10"/>
+    <!-- cloud icon -->
+    <path d="M-26 10 C -44 10,-44 -16,-20 -16 C -16 -36,18 -36,22 -16 C 46 -20,50 12,26 16 L -26 16 Z"
+      fill="url(#cloudInner)" stroke="#ECFAFF" stroke-width="2.2"/>
+    <!-- inner chip/network mark -->
+    <path d="M-12 -3 L0 -13 L12 -3 L12 11 L0 21 L-12 11 Z" fill="none" stroke="#D6AD60" stroke-width="1.8"/>
+    <circle cx="0" cy="4" r="3.5" fill="#D6AD60"/>
+    <line x1="0" y1="-13" x2="0" y2="-22" stroke="#6EDBFF" stroke-width="1.2"/>
+    <line x1="12" y1="-3" x2="20" y2="-8" stroke="#6EDBFF" stroke-width="1.2"/>
+    <line x1="-12" y1="-3" x2="-20" y2="-8" stroke="#6EDBFF" stroke-width="1.2"/>
+    <circle cx="0" cy="-22" r="2" fill="#6EDBFF"/><circle cx="20" cy="-8" r="2" fill="#6EDBFF"/><circle cx="-20" cy="-8" r="2" fill="#6EDBFF"/>
+  </g>
+
+  <!-- Connection nodes / data hubs -->
+  <g>
+    <g filter="url(#blueGlow)">
+      <circle cx="475" cy="640" r="8" fill="#7FE6FF"/><circle cx="1125" cy="640" r="8" fill="#7FE6FF"/>
+      <circle cx="700" cy="490" r="7" fill="#7FE6FF"/><circle cx="900" cy="490" r="7" fill="#7FE6FF"/>
+      <circle cx="340" cy="450" r="6" fill="#7FE6FF"/><circle cx="1260" cy="450" r="6" fill="#7FE6FF"/>
+    </g>
+    <g filter="url(#goldGlowF)">
+      <circle cx="800" cy="555" r="9" fill="#D6AD60"/>
+      <circle cx="250" cy="420" r="5" fill="#D6AD60"/><circle cx="1350" cy="420" r="5" fill="#D6AD60"/>
+      <circle cx="590" cy="700" r="5" fill="#D6AD60"/><circle cx="1010" cy="700" r="5" fill="#D6AD60"/>
+    </g>
+    <!-- node rings -->
+    <circle cx="475" cy="640" r="14" fill="none" stroke="#6EDBFF" stroke-opacity="0.25"/>
+    <circle cx="1125" cy="640" r="14" fill="none" stroke="#6EDBFF" stroke-opacity="0.25"/>
+    <circle cx="800" cy="555" r="16" fill="none" stroke="#D6AD60" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- Floating small holographic cubes -->
+  <g transform="translate(430 270) rotate(-10)" opacity="0.85">
+    <path d="M0 18 L30 0 L60 18 L30 36 Z" fill="#16304A" stroke="#6EDBFF" stroke-opacity="0.6"/>
+    <path d="M0 18 L0 44 L30 62 L30 36 Z" fill="#0D1B2D" stroke="#6EDBFF" stroke-opacity="0.35"/>
+    <path d="M30 36 L30 62 L60 44 L60 18 Z" fill="#1E3652" stroke="#D6AD60" stroke-opacity="0.35"/>
+  </g>
+  <g transform="translate(1090 280) rotate(12)" opacity="0.85">
+    <path d="M0 16 L26 0 L52 16 L26 32 Z" fill="#16304A" stroke="#D6AD60" stroke-opacity="0.6"/>
+    <path d="M0 16 L0 40 L26 56 L26 32 Z" fill="#0D1B2D" stroke="#D6AD60" stroke-opacity="0.35"/>
+    <path d="M26 32 L26 56 L52 40 L52 16 Z" fill="#1E3652" stroke="#6EDBFF" stroke-opacity="0.35"/>
+  </g>
+  <g transform="translate(760 140) rotate(-5)" opacity="0.7">
+    <path d="M0 12 L20 0 L40 12 L20 24 Z" fill="#16304A" stroke="#6EDBFF" stroke-opacity="0.5"/>
+    <path d="M0 12 L0 30 L20 42 L20 24 Z" fill="#0D1B2D" stroke="#6EDBFF" stroke-opacity="0.3"/>
+    <path d="M20 24 L20 42 L40 30 L40 12 Z" fill="#1E3652" stroke="#D6AD60" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- Sparkles / stars -->
+  <g fill="#ECFAFF">
+    <circle cx="560" cy="230" r="2.5"/><circle cx="1040" cy="240" r="2.5"/>
+    <circle cx="800" cy="160" r="3" fill="#D6AD60"/><circle cx="420" cy="310" r="2"/><circle cx="1180" cy="310" r="2"/>
+    <circle cx="980" cy="150" r="2" fill="#D6AD60"/><circle cx="640" cy="170" r="1.8"/>
+    <circle cx="300" cy="360" r="2" fill="#D6AD60"/><circle cx="1300" cy="370" r="2"/>
+  </g>
+  <!-- small crosses/sparkles -->
+  <g stroke="#A8F0FF" stroke-width="1.2" stroke-linecap="round" opacity="0.7">
+    <line x1="520" y1="170" x2="520" y2="182"/><line x1="514" y1="176" x2="526" y2="176"/>
+    <line x1="1100" y1="160" x2="1100" y2="172"/><line x1="1094" y1="166" x2="1106" y2="166"/>
+  </g>
+</svg>
