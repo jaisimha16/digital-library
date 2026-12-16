@@ -239,6 +239,8 @@
   }
 
   function renderSidebar() {
+    const sidebar = document.getElementById("appSidebar");
+    if (sidebar && sidebar.dataset.customSidebar === "true") return;
     const scroll = document.querySelector(".app-sidebar .sidebar-scroll");
     if (!scroll) return;
 
