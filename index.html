@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Library — Knowledge Without Limits</title>
+  <title>Digital Library Ã¢â‚¬â€ Knowledge Without Limits</title>
   <meta name="description" content="Enter the world of knowledge. A cinematic digital learning library with notes, PDFs, videos, lab experiments, coding practice and projects." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     /* =====================================================================
-       HOMEPAGE ONLY — cinematic Asgard composition
+       HOMEPAGE ONLY Ã¢â‚¬â€ cinematic Asgard composition
        ===================================================================== */
 
     /* ---------- Hero ---------- */
@@ -80,7 +80,113 @@
       padding: clamp(1.75rem, 3.6vw, 3.5rem);
     }
 
-    .hero-content { max-width: 760px; }
+    .hero-content { max-width: 760px; position: relative; z-index: 2; }
+
+    /* New hero composition */
+    .hero-brand-label {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-display); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold-soft);
+      margin: 0 0 14px;
+    }
+    .hero-brand-mark {
+      width: 34px; height: 1px; background: linear-gradient(90deg, var(--gold), var(--lightning));
+      box-shadow: 0 0 12px rgba(54,189,248,0.35);
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      margin: 0 0 18px;
+      text-transform: uppercase;
+      color: var(--text-1);
+      text-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    .hero-title-line { display: block; }
+    .hero-title-accent {
+      background: linear-gradient(135deg, #E8C98E 0%, #D6AD60 28%, #7DD8FF 62%, #36BDF8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(54,189,248,0.18));
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.22rem);
+      color: #C8D8EA;
+      margin: 0 0 28px;
+      letter-spacing: 0.01em;
+    }
+    .hero-subtitle span { color: var(--lightning-soft); }
+    .hero-network {
+      position: absolute; right: -2%; top: 4%; width: min(78%, 980px); height: auto;
+      z-index: 1; pointer-events: none; opacity: 0.9;
+      filter: drop-shadow(0 0 18px rgba(54,189,248,0.12));
+    }
+    .hero-thunder-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-thunder-bg canvas {
+      position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block;
+      opacity: 0.95;
+    }
+    /* Light theme: subtle thunderstorm (keeps readability; reduced-motion remains hidden via layout.css) */
+    @media (prefers-reduced-motion: no-preference) {
+      [data-theme="light"] #thunder-bg { display: block; }
+    }
+    [data-theme="light"] #thunder-bg canvas { opacity: 0.28; filter: saturate(0.45) brightness(1.25) contrast(0.9); }
+    [data-theme="light"] #thunder-bg::after {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 250, 242, 0.10) 0%, rgba(240, 246, 252, 0.20) 55%, rgba(226, 234, 244, 0.42) 100%),
+        linear-gradient(180deg, rgba(255,252,246,0.10) 0%, rgba(236,244,252,0.16) 60%, rgba(225,235,245,0.34) 100%);
+    }
+    [data-theme="light"] .hero-thunder-bg canvas { opacity: 0.45; filter: saturate(0.7) brightness(1.1); }
+    [data-theme="light"] .hero-subtitle { color: #334A63; }
+    [data-theme="light"] .hero-subtitle span { color: #0A6A93; }
+    [data-theme="light"] .hero-trust-item { color: #42566F; }
+    [data-theme="light"] .hero-brand-label { color: #8A6530; }
+    [data-theme="light"] .hero-network { opacity: 0.35; }
+    [data-theme="light"] .hero-title-line { color: #10203A; -webkit-text-fill-color: #10203A; }
+    [data-theme="light"] .hero-title-accent {
+      background: linear-gradient(135deg, #9A7433 0%, #C49B52 28%, #0A6A93 70%, #36A3D6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: none;
+    }
+    .hero-trust { display:flex; flex-wrap:wrap; gap: 10px 18px; margin-top: 20px; }
+    .hero-trust-item {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700;
+      letter-spacing:0.08em; text-transform:uppercase; color:#B9CCDF;
+    }
+    .hero-trust-item i { color: var(--gold); font-size: 0.7rem; }
+
+    /* Prominent ID card */
+    .hero-card { position: relative; z-index: 2; }
+    .id-card {
+      background: linear-gradient(180deg, rgba(18, 28, 46, 0.82), rgba(10, 17, 30, 0.88));
+      border: 1px solid rgba(214,173,96,0.38);
+      box-shadow: 0 28px 80px -30px rgba(0,0,0,0.85), 0 0 0 1px rgba(54,189,248,0.12), 0 0 60px -20px rgba(54,189,248,0.25), inset 0 1px 0 rgba(234,246,255,0.08);
+      backdrop-filter: blur(18px) saturate(1.1);
+      -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    }
+    .id-card::before {
+      content:""; position:absolute; inset:-1px; border-radius: inherit; padding:1px;
+      background: linear-gradient(135deg, rgba(214,173,96,0.55), rgba(54,189,248,0.2), rgba(54,189,248,0.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none; opacity:.7;
+    }
+    .id-head { border-bottom: 1px solid rgba(214,173,96,0.18); background: linear-gradient(180deg, rgba(214,173,96,0.08), transparent); }
+    .id-head-txt b { color: #F0DCA8; letter-spacing: 0.04em; }
+    .id-photo { border: 1px solid rgba(54,189,248,0.28); box-shadow: 0 0 0 3px rgba(214,173,96,0.1), 0 18px 40px -20px rgba(0,0,0,0.8); }
+    .id-row dt { color: #9FB3C9; }
+    .id-row dd { color: #EDF6FF; }
+    .id-profile-link { border-color: rgba(214,173,96,0.28); }
+    .id-profile-link:hover { border-color: rgba(54,189,248,0.45); box-shadow: 0 0 24px -8px rgba(54,189,248,0.35); }
+
+    @media (max-width: 1180px) { .hero-network { width: 100%; right: -10%; top: auto; bottom: 0; opacity: .45; } }
+    @media (max-width: 768px) {
+      .hero-title { font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 0.98; }
+      .hero-network { opacity: .3; width: 140%; right: -20%; }
+      .hero-trust { gap: 8px 14px; }
+    }
 
     .hero-brand {
       display: inline-flex;
@@ -1228,7 +1334,7 @@
       }
     }
     /* =====================================================================
-       PHASE 9 — PREMIUM FLAGSHIP HOMEPAGE REFINEMENTS
+       PHASE 9 Ã¢â‚¬â€ PREMIUM FLAGSHIP HOMEPAGE REFINEMENTS
        Scoped to index.html only. THOR / ASGARD identity preserved.
        ===================================================================== */
 
@@ -1822,7 +1928,9 @@
           </g>
         </svg>
 
-        <!-- CSS storm atmosphere layer (complements the thunderstorm.js canvas) -->
+        <div id="thunder-bg" class="hero-thunder-bg" aria-hidden="true"></div>
+
+      <!-- Atmospheric cloud-network layer (complements thunderstorm.js 3D canvas) -->
         <div class="hero-storm" aria-hidden="true">
           <span class="storm-flash"></span>
           <span class="storm-bolt b1"></span>
@@ -1835,14 +1943,48 @@
           <span class="storm-particle" style="--x:90%; --s:2px; --d:15s; --delay:5s;"></span>
         </div>
 
+        <svg class="hero-network" viewBox="0 0 1200 700" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="netGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D6AD60" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#36BDF8" stop-opacity=".7"/>
+            </linearGradient>
+            <radialGradient id="netGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#36BDF8" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#36BDF8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g stroke="url(#netGold)" stroke-width="1" fill="none" opacity=".55">
+            <path d="M120 520 C 260 420, 420 430, 560 340 S 860 220, 1040 260" />
+            <path d="M180 610 C 340 520, 520 560, 700 430 S 960 320, 1120 360" opacity=".45"/>
+            <path d="M560 340 L 700 430 M560 340 L 480 220 M700 430 L 860 470 M860 470 L 1040 260" opacity=".5"/>
+          </g>
+          <g fill="#36BDF8">
+            <circle cx="560" cy="340" r="5" opacity=".9"/><circle cx="560" cy="340" r="18" fill="url(#netGlow)"/>
+            <circle cx="700" cy="430" r="4" opacity=".8"/><circle cx="700" cy="430" r="14" fill="url(#netGlow)"/>
+            <circle cx="1040" cy="260" r="4" opacity=".75"/><circle cx="1040" cy="260" r="14" fill="url(#netGlow)"/>
+            <circle cx="480" cy="220" r="3.5" fill="#D6AD60" opacity=".85"/>
+            <circle cx="860" cy="470" r="3.5" fill="#D6AD60" opacity=".8"/>
+            <circle cx="260" cy="470" r="3" opacity=".55"/>
+            <circle cx="920" cy="340" r="3" opacity=".55"/>
+          </g>
+          <g stroke="#EAF6FF" stroke-opacity=".12" fill="none">
+            <ellipse cx="780" cy="360" rx="260" ry="120"/>
+            <ellipse cx="780" cy="360" rx="360" ry="170" opacity=".6"/>
+          </g>
+        </svg>
+
         <div class="hero-inner">
           <div class="hero-content slide-up">
-            <a class="hero-brand" href="index.html" aria-label="Digital Library home">
-              <img src="assets/images/logo.svg" alt="" width="46" height="46" />
-              <span class="hero-brand-text">Digital <em>Library</em></span>
-            </a>
+            <p class="hero-brand-label"><span class="hero-brand-mark" aria-hidden="true"></span>DIGITAL LIBRARY</p>
             <p class="hero-tagline">Cloud Computing &bull; Knowledge Without Limits</p>
-            <h1 class="hero-title" id="heroTitle">Enter the World of <span class="hero-title-accent">Knowledge</span></h1>
+
+            <h1 class="hero-title" id="heroTitle">
+              <span class="hero-title-line">Enter the</span>
+              <span class="hero-title-line">World of</span>
+              <span class="hero-title-line hero-title-accent">Knowledge</span>
+            </h1>
+
             <p class="hero-subtitle">Explore. Learn. Create. <span>Build Your Future.</span></p>
 
             <form class="hero-search" id="heroSearchForm" role="search">
@@ -1863,105 +2005,10 @@
               </a>
             </div>
 
-            <!-- Original holographic cloud-computing illustration, inside the hero -->
-            <div class="holo-section hero-hologram reveal" aria-label="Cloud computing holographic illustration">
-              <div class="holo-frame">
-                <svg class="holo-svg" viewBox="0 0 960 540" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="holoGold" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#D6AD60" stop-opacity=".9" />
-                      <stop offset="1" stop-color="#36BDF8" stop-opacity=".45" />
-                    </linearGradient>
-                    <linearGradient id="holoBlue" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#36BDF8" stop-opacity=".95" />
-                      <stop offset="1" stop-color="#EAF6FF" stop-opacity=".45" />
-                    </linearGradient>
-                    <radialGradient id="holoGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#36BDF8" stop-opacity=".45" />
-                      <stop offset="0.55" stop-color="#36BDF8" stop-opacity=".12" />
-                      <stop offset="1" stop-color="#36BDF8" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-
-                  <!-- Futuristic platform, orbiting rings and atmospheric glow -->
-                  <circle cx="480" cy="235" r="145" fill="url(#holoGlow)" opacity=".85" />
-                  <ellipse cx="480" cy="450" rx="330" ry="55" fill="url(#holoGlow)" opacity=".65" />
-                  <ellipse class="holo-floor" cx="480" cy="430" rx="280" ry="45" fill="none" stroke="url(#holoGold)" stroke-opacity=".5" />
-                  <ellipse class="holo-orbit" cx="480" cy="430" rx="205" ry="30" fill="none" stroke="#36BDF8" stroke-opacity=".35" />
-                  <ellipse class="holo-orbit" cx="480" cy="430" rx="125" ry="18" fill="none" stroke="#D6AD60" stroke-opacity=".32" />
-                  <ellipse class="holo-orbit" cx="480" cy="205" rx="205" ry="72" fill="none" stroke="#36BDF8" stroke-opacity=".22" transform="rotate(-14 480 205)" />
-                  <ellipse class="holo-orbit" cx="480" cy="205" rx="158" ry="48" fill="none" stroke="#D6AD60" stroke-opacity=".18" transform="rotate(18 480 205)" />
-                  <path d="M330 430h300M480 345v130" stroke="#EAF6FF" stroke-opacity=".1" />
-                  <rect x="414" y="422" width="132" height="10" rx="5" fill="#101827" stroke="#D6AD60" stroke-opacity=".45" />
-
-                  <!-- Glowing central cloud and cloud-computing core -->
-                  <g class="holo-cloud">
-                    <path d="M245 263c-43-3-74-29-74-61 0-34 31-60 72-60 13-43 52-68 98-61 31-50 102-48 129 4 49-4 88 25 88 63 0 38-31 66-72 66H283c-18 0-34-4-38-11z"
-                      fill="#101827" stroke="url(#holoGold)" stroke-width="2.5" />
-                    <path d="M245 263c-43-3-74-29-74-61 0-34 31-60 72-60 13-43 52-68 98-61 31-50 102-48 129 4 49-4 88 25 88 63 0 38-31 66-72 66H283c-18 0-34-4-38-11z"
-                      fill="url(#holoBlue)" fill-opacity=".12" />
-                    <circle cx="480" cy="205" r="49" fill="url(#holoGlow)" />
-                    <circle cx="480" cy="205" r="18" fill="#070B14" stroke="#36BDF8" stroke-opacity=".85" />
-                    <circle class="holo-node" cx="480" cy="205" r="4" fill="#D6AD60" />
-                    <path d="M246 151v105m68-116v121m68-116v121m68-116v121M246 193h203M246 222h203" stroke="#36BDF8" stroke-opacity=".18" stroke-width="1" />
-
-                    <rect x="306" y="179" width="136" height="72" rx="7" fill="#070B14" stroke="#36BDF8" stroke-opacity=".75" />
-                    <path d="M318 195h112M318 211h112M318 227h112" stroke="#EAF6FF" stroke-opacity=".3" stroke-width="2" />
-                    <circle class="holo-node" cx="431" cy="195" r="3" fill="#D6AD60" />
-                    <circle class="holo-node" cx="431" cy="211" r="3" fill="#36BDF8" />
-                    <circle class="holo-node" cx="431" cy="227" r="3" fill="#EAF6FF" />
-                    <rect class="holo-scan" x="312" y="181" width="124" height="3" rx="2" fill="#36BDF8" opacity=".55" />
-                  </g>
-
-                  <!-- Floating data panels and analytics charts -->
-                  <g class="holo-data-panel" transform="translate(36 91)">
-                    <rect width="150" height="112" rx="9" fill="#070B14" stroke="#36BDF8" stroke-opacity=".55" />
-                    <path d="M14 15h68M14 25h43" stroke="#EAF6FF" stroke-opacity=".22" />
-                    <rect class="holo-chart-bar" x="16" y="68" width="14" height="25" fill="#36BDF8" />
-                    <rect class="holo-chart-bar" x="37" y="54" width="14" height="39" fill="#D6AD60" />
-                    <rect class="holo-chart-bar" x="58" y="43" width="14" height="50" fill="#36BDF8" />
-                    <rect class="holo-chart-bar" x="79" y="61" width="14" height="32" fill="#EAF6FF" />
-                    <polyline points="17,51 44,40 65,30 91,42 121,22" fill="none" stroke="#D6AD60" stroke-opacity=".75" />
-                  </g>
-                  <g class="holo-data-panel" transform="translate(738 88)">
-                    <rect width="172" height="120" rx="9" fill="#070B14" stroke="#D6AD60" stroke-opacity=".5" />
-                    <path d="M14 16h82M14 27h52" stroke="#EAF6FF" stroke-opacity=".22" />
-                    <rect x="16" y="43" width="136" height="54" fill="none" stroke="#36BDF8" stroke-opacity=".28" />
-                    <polyline points="22,91 45,71 67,78 89,55 111,61 134,38 148,45" fill="none" stroke="#36BDF8" stroke-opacity=".85" />
-                    <circle cx="45" cy="71" r="3" fill="#D6AD60" />
-                    <circle cx="89" cy="55" r="3" fill="#36BDF8" />
-                    <circle cx="134" cy="38" r="3" fill="#D6AD60" />
-                  </g>
-                  <g class="holo-data-panel" transform="translate(744 324)">
-                    <rect width="158" height="92" rx="9" fill="#070B14" stroke="#36BDF8" stroke-opacity=".45" />
-                    <path d="M14 15h78M14 25h45" stroke="#EAF6FF" stroke-opacity=".22" />
-                    <path d="M16 72h124" stroke="#D6AD60" stroke-opacity=".3" />
-                    <path d="M24 68c25 5 31-30 52-22s28-22 48-30" fill="none" stroke="#36BDF8" stroke-width="3" />
-                    <circle class="holo-node" cx="125" cy="25" r="4" fill="#D6AD60" />
-                  </g>
-                  <g class="holo-data-panel" transform="translate(39 322)">
-                    <rect width="144" height="86" rx="9" fill="#070B14" stroke="#D6AD60" stroke-opacity=".4" />
-                    <path d="M14 15h68M14 25h43" stroke="#EAF6FF" stroke-opacity=".22" />
-                    <rect class="holo-chart-bar" x="18" y="57" width="16" height="14" fill="#36BDF8" />
-                    <rect class="holo-chart-bar" x="43" y="43" width="16" height="28" fill="#D6AD60" />
-                    <rect class="holo-chart-bar" x="68" y="34" width="16" height="37" fill="#36BDF8" />
-                    <rect class="holo-chart-bar" x="93" y="49" width="16" height="22" fill="#EAF6FF" />
-                  </g>
-
-                  <!-- Data connections and floating electric particles -->
-                  <path d="M480 258V365m-68-71v105m68-71v105m68-71v105M263 310c-78 25-132 64-157 113m434-113c78 25 132 64 157 113" fill="none" stroke="url(#holoBlue)" stroke-opacity=".55" stroke-width="1.3" />
-                  <path d="M480 365l-55 54m55-54 55 54M412 419h136" fill="none" stroke="#D6AD60" stroke-opacity=".45" />
-                  <path d="M186 203h49M725 208h45M184 354h45M730 348h35" fill="none" stroke="#36BDF8" stroke-opacity=".35" />
-                  <circle class="holo-spark" cx="185" cy="117" r="3" fill="#36BDF8" />
-                  <circle class="holo-spark" cx="742" cy="137" r="4" fill="#D6AD60" />
-                  <circle class="holo-spark" cx="783" cy="327" r="3" fill="#EAF6FF" />
-                  <circle class="holo-spark" cx="171" cy="337" r="4" fill="#36BDF8" />
-                  <circle class="holo-spark" cx="537" cy="82" r="3" fill="#D6AD60" />
-                  <circle class="holo-spark" cx="326" cy="374" r="2" fill="#EAF6FF" />
-                  <circle class="holo-spark" cx="901" cy="255" r="3" fill="#36BDF8" />
-                  <circle class="holo-spark" cx="59" cy="270" r="3" fill="#D6AD60" />
-                </svg>
-              </div>
+            <div class="hero-trust" aria-label="Highlights">
+              <span class="hero-trust-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud Learning</span>
+              <span class="hero-trust-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Asgard Experience</span>
+              <span class="hero-trust-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Student Workspace</span>
             </div>
           </div>
 
@@ -1970,7 +2017,7 @@
             <div class="id-card">
               <div class="id-head">
                 <span class="id-head-txt"><b>Digital Library</b><span>Student ID Card</span></span>
-                                <button class="id-edit-btn" id="id-edit" type="button" title="Edit ID Card" hidden><i class="fa-solid fa-pen" aria-hidden="true"></i><span class="sr-only">Edit ID Card</span> Edit</button>
+                <button class="id-edit-btn" id="id-edit" type="button" title="Edit ID Card" hidden><i class="fa-solid fa-pen" aria-hidden="true"></i><span class="sr-only">Edit ID Card</span> Edit</button>
                 <button class="id-delete-btn" id="id-delete" type="button" title="Delete ID Card" hidden><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="sr-only">Delete ID Card</span> Delete</button>
               </div>
               <div class="id-body">
@@ -2202,7 +2249,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <div class="logo-text">Digital<span class="brand-blue">Library</span></div>
-            <p class="footer-tagline">Knowledge Without Limits — a cinematic learning realm for students worldwide.</p>
+            <p class="footer-tagline">Knowledge Without Limits Ã¢â‚¬â€ a cinematic learning realm for students worldwide.</p>
             <div class="footer-socials">
               <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
               <a href="#" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -2250,12 +2297,13 @@
   </main>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/thunderstorm.js"></script>
   <script>
     (function () {
       "use strict";
 
       /* ------------------------------------------------------------------
-         Student ID card — existing profile data and optional saved fields
+         Student ID card Ã¢â‚¬â€ existing profile data and optional saved fields
          ------------------------------------------------------------------ */
       const readValue = function (keys, fallback) {
         for (let i = 0; i < keys.length; i++) {
