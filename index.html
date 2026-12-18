@@ -272,14 +272,21 @@
       text-shadow: 0 18px 60px rgba(0, 0, 0, 0.62);
       max-width: 10.5ch;
     }
-    .hero-title-line { display: block; }
-    .hero-title-line:first-child {
+    .hero-title.hero-title-cloud-main {
+      max-width: none;
+      white-space: nowrap;
+    }
+    .hero-title-line { display: inline-block; }
+    .hero-title-line:first-child,
+    .hero-title-line.hero-title-computing {
       font-size: 0.58em;
       letter-spacing: 0.08em;
-      color: #F3F8FF;
-      margin-bottom: 0.18em;
       line-height: 1.08;
       max-width: none;
+    }
+    .hero-title-line:first-child {
+      color: #F3F8FF;
+      margin-right: 0.28em;
     }
 
     .hero-title-accent {
@@ -1923,7 +1930,7 @@
     [data-theme="light"] .id-card { box-shadow: none; }
     @media (max-width: 1180px) { .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; } .hero-content { max-width: 100%; } .hero-title { max-width: 12ch; } .hero-card { max-width: 520px; justify-self: start; } .hero-hologram .holo-svg { max-height: 320px; } }
     @media (max-width: 768px) { .hero { min-height: auto; border-radius: 22px; } .hero-inner { padding: 1.25rem; gap: 1.25rem; } .hero-title { font-size: clamp(2rem, 9vw, 3.2rem); max-width: 100%; } .hero-subtitle { max-width: 100%; } .hero-search { max-width: 100%; } .hero-actions { gap: 0.7rem; } .hero-btn { width: 100%; justify-content: center; } .hero-admin-link { margin-left: 0; padding: 0.5rem 0; } .hero-hologram { margin-top: 1rem; } .hero-hologram .holo-svg { max-height: 250px; } .hero-card { max-width: 100%; } .id-row { grid-template-columns: 1fr; gap: 2px; } .id-head { padding: 16px 16px 12px; flex-wrap: wrap; } .id-body, .id-foot { padding-left: 16px; padding-right: 16px; } .id-profile-link { margin-left: 16px; margin-right: 16px; } .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .section-head { flex-direction: column; align-items: flex-start; } }
-    @media (max-width: 420px) { .hero-inner { padding: 1rem; } .hero-brand-text { letter-spacing: 0.22em; font-size: 0.76rem; } .hero-title-line:first-child { font-size: 0.52em; } .hero-pillar { width: 100%; justify-content: flex-start; } .hero-search { padding: 0.35rem 0.35rem 0.35rem 0.9rem; } .hero-search-btn { padding: 0.75rem 0.9rem; } .stat-strip { grid-template-columns: 1fr 1fr !important; gap: 0.5rem; padding: 0.8rem; } .home-stat-value { font-size: 1.7rem; } .quick-card { min-height: 118px; padding: 1rem; } }
+    @media (max-width: 420px) { .hero-inner { padding: 1rem; } .hero-brand-text { letter-spacing: 0.22em; font-size: 0.76rem; } .hero-title-line:first-child, .hero-title-line.hero-title-computing { font-size: 0.52em; } .hero-pillar { width: 100%; justify-content: flex-start; } .hero-search { padding: 0.35rem 0.35rem 0.35rem 0.9rem; } .hero-search-btn { padding: 0.75rem 0.9rem; } .stat-strip { grid-template-columns: 1fr 1fr !important; gap: 0.5rem; padding: 0.8rem; } .home-stat-value { font-size: 1.7rem; } .quick-card { min-height: 118px; padding: 1rem; } }
     @media (max-width: 360px) { .hero-title { font-size: 1.9rem; } .hero-search { flex-wrap: wrap; border-radius: 18px; padding: 0.75rem; } .hero-search input { min-width: 0; width: calc(100% - 28px); order: 1; } .hero-search > i { order: 0; } .hero-search-btn { width: 100%; order: 2; } .stat-strip { grid-template-columns: 1fr !important; } }
 
     }
@@ -1975,7 +1982,6 @@
         <div class="hero-inner">
           <div class="hero-content slide-up">
             <p class="hero-brand-label"><span class="hero-brand-mark" aria-hidden="true"></span>DIGITAL LIBRARY</p>
-            <p class="hero-tagline">Knowledge Without Limits</p>
 
             <h1 class="hero-title hero-title-cloud-main" id="heroTitle">
               <span class="hero-title-line hero-title-cloud">Cloud</span>
